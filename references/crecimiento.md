@@ -1,0 +1,61 @@
+# Manual de crecimiento: de 0 a monetizar
+
+## Las 3 palancas (en este orden)
+1. **Suscriptores** → vienen sobre todo de Shorts frecuentes y de series.
+2. **Horas de reproducción** → vienen de videos largos con buena retención (8–12 min cuando el tema lo aguante).
+3. **Clic en la miniatura (CTR)** → miniatura + título. Sin clics no hay nada más.
+
+## Nichos que funcionan sin cara (elige uno y mantenlo)
+- "¿Por qué…?" de la vida diaria (ciencia, economía, negocios, transporte, comida).
+- Historia contada como misterio ("¿por qué pasó…?"), desastres y fraudes reales, empresas que cayeron.
+- Dinero explicado (cómo funciona X, sin aconsejar) — paga más por vista, pero con reglas estrictas.
+- Geografía y mapas curiosos; tecnología explicada; "cómo se fabrica"; comparaciones entre países.
+Evitar: dramas inventados, rescates de animales, compilaciones, noticias de famosos, temas médicos.
+
+## Ritmo semanal recomendado
+1 video largo + 6 Shorts (3 cortados del largo + 3 nativos). Constancia > perfección. No subir 2 cosas a la misma hora.
+
+## Guion que retiene
+- Gancho en los primeros 15 s: dato que sorprende o pregunta + promesa concreta ("en 5 minutos vas a entender…").
+- Abre con un clip real llamativo (movimiento, escala, contraste).
+- Estructura numerada (5 razones / 3 actos) con mini-cliffhanger al final de cada parte ("pero la razón 4 es la más rara").
+- Cada 20–40 s algo nuevo en pantalla: clip, cifra grande, mapa, comparación.
+- Cierre: resumen en 1 frase + suscribirse en 5 s + pregunta concreta para comentarios.
+- Shorts: primera frase = gancho, sin saludo; 25–45 s; final que conecte con el inicio (bucle).
+
+## Títulos
+≤ 60 caracteres, curiosidad + palabra que la gente busca: "¿Por qué X hace Y?", "La razón real de X", "Nadie te dice esto de X".
+Nunca prometer lo que el video no cumple. Probar el título con 3 variantes y elegir la más concreta.
+
+## Miniaturas (scripts/miniatura.py)
+Un solo objeto grande, fondo saturado, contraste (X vs ✓, antes/después, flecha), 2–4 palabras ENORMES con borde negro
+que no repitan el título. Revisar la versión de 320x180. Si un video tiene muchas menos vistas que el promedio en 7 días,
+cambiar la miniatura (update_post thumbnailUrl) y anotarlo.
+
+## Tendencias y temporada
+Cada semana: buscar qué se busca/comenta en la audiencia y fechas en 1–3 semanas. Lo de temporada se publica 1–2 semanas
+ANTES (Navidad, Año Nuevo, regreso a clases, Mundial, elecciones con tono neutral, Black Friday, Día de la Madre…). Después
+de la fecha, no.
+
+## Embudo TikTok → YouTube (TikTok da más vistas al inicio, YouTube es el que paga)
+- Bio de TikTok: "Videos completos en YouTube: <nombre> 👇"; enlace directo cuando la cuenta lo permita.
+- En el video/texto de TikTok: "Video completo en mi perfil 👆" (no la palabra YouTube).
+- Series en 3 partes: 1 y 2 en ambas redes, la 3 primero solo en YouTube.
+- Cada Short de YouTube remite al largo del mismo tema (descripción o "video relacionado").
+
+## Comunidad
+Responder comentarios en las primeras 24–48 h (corto, amable, sin pedir suscripción cada vez). Usar pedidos de temas de
+los comentarios. Fijar un comentario con la pregunta del video.
+
+## Lo que solo puede hacer el dueño en YouTube Studio (pedirlo 1 vez cuando haga falta)
+- Verificar teléfono (al inicio). Listas de reproducción por tema. Pantallas finales con "video sugerido" (plantilla).
+- Mandar 1 vez al mes un pantallazo de Estadísticas: CTR, duración media, retención y países → afinar.
+- Al acercarse a 500 / 1.000 suscriptores: Ganar dinero > postular al YPP, conectar AdSense, revisar los módulos.
+
+## Medir y decidir (cada lunes)
+Con menos de ~4 videos, los datos son ruido: seguir buenas prácticas. Desde ahí, comparar por tema, formato, voz, duración,
+clips vs animación, temporada, red. Cambiar 2–3 cosas por semana, nunca todo a la vez, y anotar el resultado en la bitácora.
+
+## Expectativas honestas
+La mayoría de canales tarda meses en monetizar; muchos no llegan. Lo que más ayuda: un nicho claro, constancia, mejorar
+miniaturas/ganchos con datos y que 1–2 videos peguen. No prometer ingresos ni fechas.
