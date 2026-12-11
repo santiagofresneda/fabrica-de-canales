@@ -5,7 +5,9 @@ Claude investiga, escribe, narra con voz IA, anima en código, mezcla clips real
 y Shorts, publica con Antwork y ajusta la estrategia con los datos cada semana.
 
 ## Cómo se usa
-1. Descarga `fabrica-de-canales.skill` (lo comparte el dueño de este repositorio) y súbelo en Claude como skill.
+1. En Claude escribe: «Instala la skill de github.com/santiagofresneda/fabrica-de-canales siguiendo su INSTALAR.md».
+   Claude te devuelve el archivo `fabrica-de-canales.skill` con la opción de guardarlo como skill.
+   (También sirve subir a mano el archivo `.skill` que te compartan.)
 2. Necesitas Claude Pro o superior, ejecución de código con acceso a internet (gestores de paquetes y GitHub) y una
    cuenta gratis de Antwork conectada a Claude, con tu YouTube (y TikTok si quieres).
 3. En un chat nuevo escribe «quiero crear mi canal».
