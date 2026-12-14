@@ -5,7 +5,9 @@
 import math, random, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS = 1080, 1920, 30
+import os as _os
+W, H = (1920, 1080) if _os.environ.get("FORMATO") == "horizontal" else (1080, 1920)
+FPS = 30
 K = 2  # se dibuja al doble y se reduce con LANCZOS = bordes suaves
 FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 OUT = (18, 18, 24)
@@ -106,7 +108,7 @@ def personaje(expr="normal", brazo=20, ropa=(31, 58, 107), piel=(246, 206, 170),
               color_acc=None, bigote=None, pelo=None, insignia=(240, 190, 60)):
     """Muñequito de cuerpo entero (sprite RGBA ~450x750). Pies en el borde inferior.
     expr: normal, orgullo, susto, furia, triste, quemado.  brazo: ángulo del brazo derecho (0 abajo, 90 horizontal, 150 arriba).
-    accesorio: gorra, casco, boina, moño, nada.  bigote/pelo: color RGB o None."""
+    accesorio: gorra, casco, boina, copa, moño, nada.  bigote/pelo: color RGB o None."""
     key = (expr, int(brazo) // 4 * 4, ropa, piel, accesorio, color_acc, bigote, pelo, insignia)
     if key in _pc: return _pc[key]
     im = Image.new("RGBA", (900, 1500), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -167,6 +169,13 @@ def personaje(expr="normal", brazo=20, ropa=(31, 58, 107), piel=(246, 206, 170),
     elif accesorio == "boina":
         d.ellipse([200, 200, 640, 360], fill=ca, outline=OUT, width=L)
         d.ellipse([400, 180, 440, 220], fill=ca, outline=OUT, width=10)
+    elif accesorio == "copa":  # sombrero alto de copa plana con hebilla (estilo siglo XVII)
+        d.rounded_rectangle([170, 300, 730, 350], 22, fill=ca, outline=OUT, width=L)
+        d.polygon([(285, 310), (615, 310), (585, 40), (315, 40)], fill=ca, outline=OUT)
+        d.line([(285, 310), (315, 40)], fill=OUT, width=L); d.line([(615, 310), (585, 40)], fill=OUT, width=L)
+        d.line([(315, 40), (585, 40)], fill=OUT, width=L)
+        d.rectangle([298, 230, 602, 290], fill=(60, 50, 40))
+        d.rounded_rectangle([405, 222, 495, 298], 10, fill=None, outline=insignia, width=14)
     elif accesorio == "moño":
         d.ellipse([370, 130, 530, 290], fill=pelo or (60, 40, 30), outline=OUT, width=L)
     if expr == "furia":  # vapor de rabia
