@@ -37,7 +37,16 @@ las tareas programadas corren en sesiones nuevas y sí lo toman.
 Opcional: claves gratis de Pexels (pexels.com/api) o Pixabay (pixabay.com/api/docs) como variables
 `PEXELS_API_KEY` / `PIXABAY_API_KEY` dan más y mejores clips; sin ellas se usa Wikimedia Commons.
 
-## 5. Publicación automática (Antwork)
+## 5. Publicación automática (gratis: Antwork Free + Buffer Free)
+Plan gratis recomendado (no pagar): **Antwork Free** (2 cuentas, 10 publicaciones/mes, sin analíticas) solo para los
+videos LARGOS de YouTube (unos 4–5 al mes), y **Buffer Free** (3 canales, 10 programados por canal a la vez, hasta
+2 Shorts/día en YouTube; solo Shorts, no videos largos) para los Shorts de YouTube y TikTok. Si el dueño ya paga
+Antwork Pro, todo puede ir por Antwork. Anota en la bitácora qué va por cada herramienta y los ids.
+- Buffer: conector Buffer en Claude (si no está, sugiérelo); 👤 el dueño conecta su YouTube y su TikTok en buffer.com.
+  `get_account` → organizationId; `list_channels` → ids. Publicar: `upload_client_file` o `upload_asset` (MP4) →
+  `create_post` con channelId, assets y `dueAt` con hora fija (no la cola). Métricas: `get_aggregated_post_metrics`.
+  Buffer Free añade #PoweredByBuffer al texto y no pone miniatura propia en Shorts.
+- Con Antwork Free no hay analíticas de los largos: pídele al dueño un pantallazo mensual de YouTube Studio.
 - Conector Antwork en Claude (si no está: búscalo en el registro de conectores y sugiérelo).
 - `get_connection_urls` → 👤 el dueño abre el enlace de YouTube (elige el canal correcto) y el de TikTok.
 - `list_social_accounts` para guardar los ids de cada cuenta.

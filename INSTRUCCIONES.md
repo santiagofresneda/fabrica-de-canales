@@ -52,10 +52,10 @@ Antes: `bash scripts/revisar_red.sh`. Trabaja en una carpeta nueva; copia ahí `
 8. **Extras**: miniatura con `scripts/miniatura.py` (config en su cabecera; revisa la versión de celular);
    `python3 scripts/srt.py "Subtitulos - <tema>.srt"`; 3 Shorts: preferir NATIVOS (modo SHORTS) o, si no hay tiempo,
    `scripts/short_recorte.sh` sobre un fondo vertical.
-9. **Publicar** (Antwork, ids en la bitácora): create_post con título, descripción (2 líneas con palabras clave,
+9. **Publicar** (herramienta e ids según la bitácora; plan gratis: largos por Antwork, Shorts por Buffer; ver `references/puesta_en_marcha.md` §5). Largo por Antwork: create_post con título, descripción (2 líneas con palabras clave,
    capítulos de tiempos.json, fuentes, créditos de clips, pregunta), categoryId 27 u otra según nicho,
    madeForKids false, defaultAudioLanguage, tags, firstComment; subir MP4 con add_media(upload)+curl PUT; miniatura con
-   add_media(upload) y update_post thumbnailUrl; schedule_post a las 7:30 hora Colombia (12:30 UTC). TikTok: mismos Shorts,
+   add_media(upload) y update_post thumbnailUrl; schedule_post a las 7:30 hora Colombia (12:30 UTC). Shorts (YouTube 7:30 y TikTok 19:30) por Buffer si así lo dice la bitácora. TikTok: mismos Shorts,
    texto corto + 4–5 hashtags, 19:30, tiktok_settings guardados en la bitácora, pasar la zona roja.
 10. **Informe** al dueño (corto) + actualizar la bitácora.
 
@@ -80,7 +80,7 @@ historia; diálogos entre comillas; remate con onomatopeya o giro en los último
 si existen. Voz: frases cortas con pausas (narracion.py); mezcla ffmpeg voz ×1.6 + musica.wav ×0.12 + efectos.
 
 ## REVISAR (inicio de cada tarea, o cuando el dueño pregunte)
-- `get_performance` 7 y 90 días por cuenta; `list_posts(attention=true)` para fallos; comentarios de los últimos videos.
+- `get_performance` 7 y 90 días por cuenta (solo planes de pago de Antwork; con Buffer: `get_aggregated_post_metrics`; largos sin analíticas: pantallazo mensual de YouTube Studio); `list_posts(attention=true)` para fallos; comentarios de los últimos videos.
 - Compara por tema, formato, voz, duración, clips vs animación, temporada y red. Con < 4 videos: no concluyas, sigue buenas prácticas.
 - **Vigila lo viral** (cada tarea): busca en la web Shorts y TikToks de tu nicho en el idioma del canal que crecieron
   esa semana (títulos, vistas, canales nuevos que suben rápido). Anota 1–3 patrones (gancho, formato, duración, tema,
