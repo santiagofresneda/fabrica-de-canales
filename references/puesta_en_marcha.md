@@ -46,6 +46,10 @@ Antwork Pro, todo puede ir por Antwork. Anota en la bitácora qué va por cada h
   `get_account` → organizationId; `list_channels` → ids. Publicar: `upload_client_file` o `upload_asset` (MP4) →
   `create_post` con channelId, assets y `dueAt` con hora fija (no la cola). Métricas: `get_aggregated_post_metrics`.
   Buffer Free añade #PoweredByBuffer al texto y no pone miniatura propia en Shorts.
+  Si la red de Claude no llega al servidor de subidas de Buffer: sube el MP4 a cualquier URL pública que sí funcione
+  (por ejemplo la biblioteca de Antwork con add_media(upload) + curl PUT, que devuelve una URL pública) y pásala a
+  `upload_asset(url)`: Buffer la descarga desde sus servidores. Si queda en "processing", revisa con `list_assets`.
+  Nunca subas videos largos por Buffer: no los admite.
 - Con Antwork Free no hay analíticas de los largos: pídele al dueño un pantallazo mensual de YouTube Studio.
 - Conector Antwork en Claude (si no está: búscalo en el registro de conectores y sugiérelo).
 - `get_connection_urls` → 👤 el dueño abre el enlace de YouTube (elige el canal correcto) y el de TikTok.
