@@ -59,3 +59,12 @@ clips vs animación, temporada, red. Cambiar 2–3 cosas por semana, nunca todo 
 ## Expectativas honestas
 La mayoría de canales tarda meses en monetizar; muchos no llegan. Lo que más ayuda: un nicho claro, constancia, mejorar
 miniaturas/ganchos con datos y que 1–2 videos peguen. No prometer ingresos ni fechas.
+
+## Audiencia que más paga dentro del idioma (aprendido en un canal real, dic 2026)
+- Lo que paga es el país del espectador, no el idioma: en español, los hispanos en EE. UU. pagan bastante más por vista
+  que Latinoamérica. Dedica 1 de cada 3 temas a ese público (vida y dinero en EE. UU. vistos desde Latinoamérica:
+  propinas, crédito, impuestos fuera del precio, millas/libras, grandes cadenas) y mide el % de vistas desde EE. UU.
+  en YouTube Studio. Si no sube en 6–8 semanas, plan B: un canal aparte en inglés (nunca mezclar idiomas en uno).
+- Sin 1.000 suscriptores YouTube no paga anuncios: con pocos suscriptores, prioriza lo que los convierte (series en
+  2–3 partes con el final primero en YouTube, cada Short remite a un largo, llamado corto a suscribirse) y mide
+  suscriptores ganados por video.
