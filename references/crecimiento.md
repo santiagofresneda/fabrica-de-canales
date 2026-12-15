@@ -68,3 +68,10 @@ miniaturas/ganchos con datos y que 1–2 videos peguen. No prometer ingresos ni 
 - Sin 1.000 suscriptores YouTube no paga anuncios: con pocos suscriptores, prioriza lo que los convierte (series en
   2–3 partes con el final primero en YouTube, cada Short remite a un largo, llamado corto a suscribirse) y mide
   suscriptores ganados por video.
+
+## Analíticas sin pagar y retención de los largos (dic 2026)
+- Si el dueño tiene Supermetrics conectado a Claude, su fuente YouTube (YT2) da vistas, retención
+  (averageViewPercentage) y suscriptores por video, y países (Geo), aun sin suscripción: pocas consultas al día, solo
+  datos recientes y 2–3 días de retraso. Úsala con 1–2 consultas por tarea; si no, pantallazos de YouTube Studio.
+- Lo típico en un canal nuevo: los Shorts retienen 40–50% y los largos muy poco (5–25%). Hasta que suba, los largos
+  abren con la pregunta en los primeros 5 s, cambian de plano cada 2–4 s y duran 3–5 min.
