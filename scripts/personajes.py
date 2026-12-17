@@ -225,7 +225,8 @@ def trozos_subtitulos(tiempos, reemplazos=None, n=3):
         for a, b in (reemplazos or {}).items(): f = f.replace(a, b)
         ws = f.split(); m = n if len(ws) > 6 else len(ws)
         g = [ws[i:i + m] for i in range(0, len(ws), m)]
-        if len(g) > 1 and len(g[-1]) == 1: g[-2] += g.pop()
+        if len(g) > 1 and len(g[-1]) == 1:
+            ultima = g.pop(); g[-1] += ultima  # (g[-2] += g.pop() duplicaba un trozo o fallaba con 2 trozos)
         tot = sum(len(" ".join(x)) for x in g); t = s
         for x in g:
             txt = " ".join(x); dt = (e - s) * len(txt) / tot; out.append((t, t + dt, txt)); t += dt
