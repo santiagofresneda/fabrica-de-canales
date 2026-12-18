@@ -105,3 +105,11 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Constancia > todo. Tener lote adelantado para no frenar si los primeros salen en cero. Él subía 5/día; aquí primero se valida el formato narrativo y luego se sube el volumen (límite Buffer Free: 10 en cola por canal).
 - Activar funciones avanzadas del canal (verificación por teléfono) para que YouTube no lo trate como bot.
 - Si YouTube marca un video: NUNCA borrarlo; apelar (borrar elimina la apelación y bloquea la placa un año).
+
+## Acabado de Shorts (tutorial "30 Shorts con Claude Code", dic 2026)
+- Cierre en BUCLE: la última frase empalma con la primera para que al repetirse parezca continuar (sube el tiempo visto).
+- Gancho visual en el primer segundo (zoom rápido, texto grande o sonido); nunca imagen quieta al inicio.
+- Subtítulos grandes al centro, apareciendo palabra a palabra con la palabra clave en otro color (mucha gente ve sin sonido).
+- Golpe de sonido grave en el giro; música muy baja.
+- Antes de producir el lote, hacer 1 Short, revisarlo y solo entonces los demás con el mismo estilo.
+- Variar los ganchos de un Short a otro para no parecer plantilla.
