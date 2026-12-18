@@ -98,3 +98,10 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Con la meta de 8.000 h (2027) los largos deben crecer a 8–12 min cuando la retención del formato nuevo lo aguante; no antes.
 - No analizar métricas con 100 vistas: publicar constante (~4 largos/semana es su ritmo) y analizar cuando haya miles.
 - Descartado: herramientas pagas (Viralit), videos de 2–6 h de relleno (riesgo de contenido no auténtico) y caras falsas de IA.
+
+## Shorts: volumen, llamada a suscribirse y strikes (canal de Shorts que monetizó en <1 mes, 2025)
+- Mitad de los Shorts solo para viralidad (sin pedir suscripción). La otra mitad con llamada a suscribirse ATADA al contenido y colocada ANTES de la revelación («suscríbete si crees que… ») para que no rompa la retención; nunca al inicio.
+- Nicho general: que lo entienda un niño de 9 y un abuelo de 80, sin contexto previo.
+- Constancia > todo. Tener lote adelantado para no frenar si los primeros salen en cero. Él subía 5/día; aquí primero se valida el formato narrativo y luego se sube el volumen (límite Buffer Free: 10 en cola por canal).
+- Activar funciones avanzadas del canal (verificación por teléfono) para que YouTube no lo trate como bot.
+- Si YouTube marca un video: NUNCA borrarlo; apelar (borrar elimina la apelación y bloquea la placa un año).
