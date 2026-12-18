@@ -120,3 +120,10 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Volumen: el primer mes probar varios formatos, quedarse con el que retiene y subir cantidad (~200 videos hasta el primer viral es normal).
 - Ingresos orientativos: Shorts ~100 M vistas/mes ≈ 3–4 mil €; largos ~10 M vistas/mes ≈ 8–15 mil €. Shorts sirven de embudo hacia largos.
 - Nada de sangre ni violencia ni en animación: Facebook le cerró una cuenta que pagaba 1.000 €/día por sangre en una animación 3D. Evitar escenas de heridas en los personajes.
+
+## Shorts educativos que monetizan (análisis Higgsfield/vidIQ, dic 2026)
+- Duración: los virales de esos canales duran 61 s o más; los de 30 s fracasaban. Apuntar a 55–65 s (~140–160 palabras) con re-gancho cada ~10 s.
+- Temas que monetizan y son perennes: ciencia (biología, psicología, experimentos reales o «¿qué pasaría si…?»), CÓMO FUNCIONAN las cosas cotidianas («¿por qué las ventanas del avión son redondas?» contado como historia: los Comet que se partían) e historia.
+- Estilos visuales que más pegan: personajes 2D en mundo 3D, 8-bit (pixel art, 100 % código y gratis) y 3D. Probar 8-bit como variante A/B de nuestro estilo.
+- Enlazar cada Short a un video largo del mismo tema con «video relacionado» en YouTube Studio (se hace a mano en la app al publicar).
+- Juzgar el canal por lotes de 10 videos, no por uno.
