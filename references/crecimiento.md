@@ -90,3 +90,11 @@ Modelo real (Reanimatoon, «¿Por qué los trenes hacen trac-trac?», 200 mil+ v
 Fórmula de guion para Short narrativo (canal con 300 M de vistas en 2 meses, dic 2026): historia REAL poco conocida con fuente comprobable + un OBJETO visible (cubo, palo, jeringa) + giro final. 110–120 palabras, frases cortas, máximo 3 cifras, primera frase = alguien haciendo algo en menos de 15 palabras, última frase corta y citable. Lo que la voz nombra aparece en pantalla en ese segundo. Su mediana de vistas se multiplicó ×18 al pasar de memes a historias con animación propia.
 Identidad: un personaje propio y recurrente del canal (no el stickman genérico de todos) + variedad de escenarios y tono: protege contra «contenido no auténtico».
 Control de calidad antes de publicar: revisar fotogramas de cada escena buscando zonas quemadas (blanco puro), texto cortado y manos que no tocan lo que agarran.
+
+## Nicho, RPM y empaque (entrevista a operador de 15 canales automatizados, 2026)
+- Nicho validado = canales con MÁS vistas que suscriptores (pequeños, <250 mil subs, con videos de cientos de miles/millones subidos hace pocos meses: "outliers"). Buscar en inglés y adaptar al español (no copiar: inspirarse y cambiar).
+- RPM alto: salud, finanzas, público adulto. En "Ah, por eso" el puente es CUERPO/SALUD cotidiana (ya es lo que mejor funciona: dedos arrugados).
+- Empaque primero: título + miniatura antes de producir; si el empaque no convence, no se hace el video.
+- Con la meta de 8.000 h (2027) los largos deben crecer a 8–12 min cuando la retención del formato nuevo lo aguante; no antes.
+- No analizar métricas con 100 vistas: publicar constante (~4 largos/semana es su ritmo) y analizar cuando haya miles.
+- Descartado: herramientas pagas (Viralit), videos de 2–6 h de relleno (riesgo de contenido no auténtico) y caras falsas de IA.
