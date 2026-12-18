@@ -136,3 +136,8 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Voz propia: evitar las voces prefabricadas más usadas; mantener siempre la misma voz del canal.
 - Guardar prueba del trabajo humano: carpeta por video con borradores del guion, versión final, fuentes y archivos del montaje. Si llega desmonetización hay 21 días para apelar con un video corto mostrando el proceso. No borrar videos antes.
 - Carpeta de "aprendizaje": anotar tras cada video qué gustó y qué no, y leerla antes del siguiente (equivale a esta bitácora).
+
+## Investigación 2026-12-17 (política y nichos)
+- Política de contenido no auténtico (aclarada jul-2026): no monetiza (1) contenido genérico, repetitivo o de plantilla —aunque cada video sea "distinto", cuenta el PATRÓN del canal—; (2) contenido desagradable o manipulador (p. ej. animales sufriendo/rescates); (3) personas o "expertos" de IA hablando de temas sensibles (salud, finanzas). Para "Ah, por eso": el narrador nunca se presenta como médico/experto; temas de cuerpo contados como curiosidad con fuente, no como consejo de salud.
+- Ficción narrada e historias reales con misterio son de las categorías faceless que mejor retienen; un narrador o avatar constante retiene más que stock + voz genérica.
+- RPM orientativo: finanzas/tecnología/salud altos; historias y curiosidades bajos pero mucho volumen → nuestros Shorts son volumen y los largos de cuerpo/dinero cotidiano suben el RPM.
