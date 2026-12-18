@@ -73,3 +73,10 @@ lo viejo cuando se llene). Las tareas la leen al empezar y la actualizan al term
 ## 8. Checklist final (díselo en 5 líneas)
 Canal verificado · ícono y banner puestos · descripción y palabras clave · Antwork conectado (YT/TikTok) · red OK ·
 bitácora creada · 2 tareas activas · primer video programado.
+
+## Preparar la cuenta antes del primer video ("trust score")
+- Una cuenta de Google propia para cada canal (si cae un canal, no arrastra los demás). Mejor si la cuenta tiene meses de antigüedad; nunca comprar cuentas viejas.
+- Verificar el teléfono (youtube.com/verify). Las funciones avanzadas (con documento o video de la cara) ayudan pero son opcionales.
+- 3–5 días usando YouTube como persona normal (ver, dar like, suscribirse) antes de subir; sin enlaces externos.
+- Primer video de prueba de 2–3 min: si en Analytics tiene <100 impresiones, la cuenta está "fría" (calentar más días); 100–300 normal; >300 buena.
+- Al empezar, NO programar 10 videos de golpe en YouTube: máximo 1 por día, programando con poca anticipación. Nunca comprar suscriptores ni vistas.
