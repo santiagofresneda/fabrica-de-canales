@@ -75,3 +75,14 @@ miniaturas/ganchos con datos y que 1–2 videos peguen. No prometer ingresos ni 
   datos recientes y 2–3 días de retraso. Úsala con 1–2 consultas por tarea; si no, pantallazos de YouTube Studio.
 - Lo típico en un canal nuevo: los Shorts retienen 40–50% y los largos muy poco (5–25%). Hasta que suba, los largos
   abren con la pregunta en los primeros 5 s, cambian de plano cada 2–4 s y duran 3–5 min.
+
+## Guion de Shorts que viralizan (estudio de 750 Shorts, dic 2026)
+En parejas del mismo canal, el Short viral y el fracaso difieren en CUÁNDO se responde la pregunta, no en la animación.
+1. **Primera frase = acción rara, no dato.** Nada de «¿Sabías que…?» ni el dato de entrada (eso suena a Wikipedia y se desliza). Empieza en el momento más extraño: alguien haciendo algo que no se entiende.
+2. **La respuesta va al final** (último 10–15 %). Si hay que responder algo antes, que ya esté abierta otra pregunta más grande. Escribe el guion al revés: primero la frase final que sorprende, luego la primera, luego el medio.
+3. **Un giro cada 10–15 s** (algo empeora, cambia o sube lo que está en juego). Nunca más de 20 s sin algo nuevo. Si la historia no tiene 3–4 giros, no da para un Short: busca otra.
+Prueba antes de publicar: cronometra en qué segundo se responde la pregunta inicial; si es antes del 80 %, reescribe.
+Para «porqués»: no abras con «¿Por qué X?» + respuesta; abre con la escena rara («En 1920 un hombre pintó de rojo a…») y guarda el porqué para el final.
+
+## Requisitos de monetización desde el 1-feb-2027
+Entrada a YPP: 1.000 suscriptores + 8.000 horas de visualización en 12 meses o 20 M de vistas de Shorts en 90 días (antes 4.000 h / 10 M). Para seguir cobrando por Shorts: 10 M de vistas cada 90 días. Ruta realista para canal nuevo: videos largos (horas) + Shorts como embudo de suscriptores. Ojo: política de «contenido no auténtico» (ene-2026) tumbó canales de IA repetitivos: cada video debe aportar guion investigado y variado, no plantillas en serie.
