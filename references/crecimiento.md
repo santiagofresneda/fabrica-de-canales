@@ -113,3 +113,10 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Golpe de sonido grave en el giro; música muy baja.
 - Antes de producir el lote, hacer 1 Short, revisarlo y solo entonces los demás con el mismo estilo.
 - Variar los ganchos de un Short a otro para no parecer plantilla.
+
+## Lecciones de un creador de Shorts (3 M subs, entrevista dic 2026)
+- Un solo formato/nicho bien definido encadena virales; mezclar temas sueltos se queda en 5–10 mil.
+- Métricas a pulir: retención, tasa de deslizamiento (Shorts) o CTR de miniatura (largos) y likes (pedirlos una vez, sin cansar).
+- Volumen: el primer mes probar varios formatos, quedarse con el que retiene y subir cantidad (~200 videos hasta el primer viral es normal).
+- Ingresos orientativos: Shorts ~100 M vistas/mes ≈ 3–4 mil €; largos ~10 M vistas/mes ≈ 8–15 mil €. Shorts sirven de embudo hacia largos.
+- Nada de sangre ni violencia ni en animación: Facebook le cerró una cuenta que pagaba 1.000 €/día por sangre en una animación 3D. Evitar escenas de heridas en los personajes.
