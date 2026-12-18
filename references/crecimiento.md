@@ -127,3 +127,12 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Estilos visuales que más pegan: personajes 2D en mundo 3D, 8-bit (pixel art, 100 % código y gratis) y 3D. Probar 8-bit como variante A/B de nuestro estilo.
 - Enlazar cada Short a un video largo del mismo tema con «video relacionado» en YouTube Studio (se hace a mano en la app al publicar).
 - Juzgar el canal por lotes de 10 videos, no por uno.
+
+## Que YouTube no desmonetice (casos 2026)
+- "Si desaparecieras, ¿alguien te echaría de menos?": no ser uno de 10 canales iguales.
+- Miniaturas: se repite la MARCA (2–3 colores, una letra, el personaje); cambia la ESCENA en cada una. No la misma composición siempre.
+- Títulos: variar la forma. No todos empiezan igual («¿Por qué…?» en todos = plantilla). Alternar: pregunta, afirmación sorprendente, historia, «El día que…», cifra.
+- La imagen obedece a la voz; sin fotos quietas; que se entienda sin sonido.
+- Voz propia: evitar las voces prefabricadas más usadas; mantener siempre la misma voz del canal.
+- Guardar prueba del trabajo humano: carpeta por video con borradores del guion, versión final, fuentes y archivos del montaje. Si llega desmonetización hay 21 días para apelar con un video corto mostrando el proceso. No borrar videos antes.
+- Carpeta de "aprendizaje": anotar tras cada video qué gustó y qué no, y leerla antes del siguiente (equivale a esta bitácora).
