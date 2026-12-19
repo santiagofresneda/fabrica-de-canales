@@ -1,23 +1,62 @@
-// Servicio de imágenes gratis (Cloudflare Workers AI, modelo FLUX.1 schnell).
+// Servicio de imágenes gratis (Cloudflare Workers AI, modelos alojados por Cloudflare → cuota gratis diaria).
+//  - "rapido":      FLUX.1 schnell (Apache-2.0), 1024x1024, solo texto.
+//  - "consistente": FLUX.2 [klein] 4B (Apache-2.0), tamaño libre (vertical), hasta 4 imágenes de referencia
+//                   para mantener el MISMO personaje entre escenas.
+// Las referencias son rutas dentro del repo público fabrica-de-canales (p. ej. "servicios/imagenes/referencias/policia.jpg"),
+// máx. 512x512 cada una.
 // Rutas (todas exigen la clave secreta KEY al inicio del camino):
 //   POST /<KEY>/mcp            -> servidor MCP con la herramienta generate_image
-//   GET  /<KEY>/img?prompt=... -> devuelve la imagen JPG directamente
-const MODELO = "@cf/black-forest-labs/flux-1-schnell";
+//   GET  /<KEY>/img?prompt=... -> devuelve la imagen JPG directamente (mismos parámetros)
+const RAPIDO = "@cf/black-forest-labs/flux-1-schnell";
+const CONSISTENTE = "@cf/black-forest-labs/flux-2-klein-4b";
+const REPO_RAW = "https://raw.githubusercontent.com/santiagofresneda/fabrica-de-canales/main/";
 
-async function generar(env, prompt, steps) {
-  const s = Math.min(Math.max(parseInt(steps || 6, 10) || 6, 1), 8);
-  const out = await env.AI.run(MODELO, { prompt, steps: s });
-  return out.image; // base64 JPEG
+function lado(v, def) {
+  const n = parseInt(v || def, 10) || def;
+  return Math.min(Math.max(Math.round(n / 16) * 16, 256), 1536);
+}
+
+async function generar(env, a) {
+  const refs = (a.referencias || []).slice(0, 4);
+  const modelo = a.modelo === "consistente" || refs.length ? "consistente" : "rapido";
+  if (modelo === "rapido") {
+    const s = Math.min(Math.max(parseInt(a.steps || 6, 10) || 6, 1), 8);
+    const p = { prompt: a.prompt, steps: s };
+    if (a.seed !== undefined) p.seed = parseInt(a.seed, 10);
+    return (await env.AI.run(RAPIDO, p)).image;
+  }
+  const form = new FormData();
+  form.append("prompt", a.prompt);
+  form.append("width", String(lado(a.ancho, 768)));
+  form.append("height", String(lado(a.alto, 1344)));
+  if (a.seed !== undefined) form.append("seed", String(parseInt(a.seed, 10)));
+  for (let i = 0; i < refs.length; i++) {
+    const ruta = String(refs[i]).replace(/^\/+/, "");
+    if (ruta.includes("..")) throw new Error("Ruta de referencia inválida");
+    const r = await fetch(REPO_RAW + ruta);
+    if (!r.ok) throw new Error("No encontré la referencia " + ruta);
+    form.append("input_image_" + i, await r.blob());
+  }
+  const resp = new Response(form);
+  const out = await env.AI.run(CONSISTENTE, {
+    multipart: { body: resp.body, contentType: resp.headers.get("content-type") }
+  });
+  return out.image;
 }
 
 const TOOL = {
   name: "generate_image",
-  description: "Genera una imagen (1024x1024 JPG) con FLUX.1 schnell a partir de un prompt en inglés.",
+  description: "Genera una imagen JPG. modelo 'rapido' (FLUX.1 schnell, 1024x1024) o 'consistente' (FLUX.2 klein 4B, tamaño libre, acepta hasta 4 imágenes de referencia del repo fabrica-de-canales para repetir el mismo personaje). Prompt en inglés.",
   inputSchema: {
     type: "object",
     properties: {
-      prompt: { type: "string", description: "Descripción de la imagen, en inglés." },
-      steps: { type: "integer", description: "Pasos de difusión 1–8 (más = mejor detalle). Por defecto 6." }
+      prompt: { type: "string", description: "Descripción de la imagen, en inglés. Con referencias, nómbralas: 'the character from image 1'." },
+      modelo: { type: "string", enum: ["rapido", "consistente"], description: "Por defecto 'rapido'; si hay referencias se usa 'consistente'." },
+      referencias: { type: "array", items: { type: "string" }, description: "Rutas en el repo (máx. 4, ≤512x512), p. ej. servicios/imagenes/referencias/policia.jpg" },
+      ancho: { type: "integer", description: "Solo 'consistente'. Por defecto 768." },
+      alto: { type: "integer", description: "Solo 'consistente'. Por defecto 1344 (vertical)." },
+      seed: { type: "integer", description: "Semilla para repetir un resultado." },
+      steps: { type: "integer", description: "Solo 'rapido': pasos 1–8 (por defecto 6)." }
     },
     required: ["prompt"]
   }
@@ -25,7 +64,7 @@ const TOOL = {
 
 async function rpc(msg, env) {
   const { id, method, params } = msg;
-  if (id === undefined) return null; // notificación
+  if (id === undefined) return null;
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   const err = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   switch (method) {
@@ -33,7 +72,7 @@ async function rpc(msg, env) {
       return ok({
         protocolVersion: (params && params.protocolVersion) || "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "imagenes-ah-por-eso", version: "1.0.0" }
+        serverInfo: { name: "imagenes-ah-por-eso", version: "2.0.0" }
       });
     case "ping":
       return ok({});
@@ -44,7 +83,7 @@ async function rpc(msg, env) {
       const a = params.arguments || {};
       if (!a.prompt) return ok({ isError: true, content: [{ type: "text", text: "Falta el prompt" }] });
       try {
-        const b64 = await generar(env, a.prompt, a.steps);
+        const b64 = await generar(env, a);
         return ok({ content: [{ type: "image", data: b64, mimeType: "image/jpeg" }] });
       } catch (e) {
         return ok({ isError: true, content: [{ type: "text", text: "Error generando: " + e.message }] });
@@ -64,9 +103,10 @@ export default {
     const ruta = url.pathname.slice(env.KEY.length + 1);
 
     if (ruta === "/img" && req.method === "GET") {
-      const prompt = url.searchParams.get("prompt");
-      if (!prompt) return new Response("Falta prompt", { status: 400 });
-      const b64 = await generar(env, prompt, url.searchParams.get("steps"));
+      const q = Object.fromEntries(url.searchParams);
+      if (!q.prompt) return new Response("Falta prompt", { status: 400 });
+      if (q.referencias) q.referencias = q.referencias.split(",");
+      const b64 = await generar(env, q);
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
       return new Response(bytes, { headers: { "content-type": "image/jpeg" } });
     }
