@@ -79,6 +79,16 @@ plano distinto cada 1–2 s (general → detalle → primer plano → acción �
 historia; diálogos entre comillas; remate con onomatopeya o giro en los últimos 2 s; 20–45 s; mezclar 1–2 clips reales
 si existen. Voz: frases cortas con pausas (narracion.py); mezcla ffmpeg voz ×1.6 + musica.wav ×0.12 + efectos.
 
+**Formato PRINCIPAL desde dic-2026: "personaje 3D animado"** (si el servicio de imágenes gratis está disponible; ver
+`servicios/imagenes/README.md`). Personaje recurrente del canal con ficha ≤512 px en `servicios/imagenes/referencias/`.
+Por escena: fondo 3D vacío (modelo «rapido», «no people, no text, no signs») + 2–4 poses del personaje generadas con
+«consistente» + referencia sobre «solid pure green background (#00FF00), full body», recortadas con
+`scripts/recortar_verde.py`, y animadas en código como `references/ejemplo_personaje3d_animado.py` (gelatina, respiración,
+saltitos, cambio de pose con «pop», sombra, cámara, desenfoque). Planos de reacción a pantalla completa pueden ser una
+imagen «consistente» con fondo, siempre con movimiento encima (zoom, sacudida, humo, luz): nunca foto quieta. Guion de
+historia (escena rara al inicio, giro cada ~10 s, respuesta al final, cierre en bucle), 55–65 s. Miniatura con Flux.
+Si el servicio no responde, usa el formato de muñequitos en código de arriba.
+
 ## REVISAR (inicio de cada tarea, o cuando el dueño pregunte)
 - `get_performance` 7 y 90 días por cuenta (solo planes de pago de Antwork; con Buffer: `get_aggregated_post_metrics`; largos sin analíticas: pantallazo mensual de YouTube Studio); `list_posts(attention=true)` para fallos; comentarios de los últimos videos.
 - Compara por tema, formato, voz, duración, clips vs animación, temporada y red. Con < 4 videos: no concluyas, sigue buenas prácticas.
