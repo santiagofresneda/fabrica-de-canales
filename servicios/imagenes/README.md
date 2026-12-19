@@ -11,3 +11,5 @@ Nunca publiques la KEY.
 - Evitar letreros en el prompt (inventa texto sin sentido): añadir «no signs, no text».
 - Salida cuadrada 1024×1024: para vertical, ampliar con desenfoque o recortar el centro.
 - Personajes con Flux (prueba 2026-12-19): pidiendo «two visible arms with white gloved hands» salen bien y con mucha calidad, PERO el mismo personaje cambia de cara, sombrero y uniforme entre escenas, y son fotos quietas (video de fotos con zoom = riesgo de contenido no auténtico). Decisión: Flux para MINIATURAS y el primer fotograma-gancho; el cuerpo del video va con personajes animados en código sobre fondos Flux.
+- v2 (2026-12-19): modelo «consistente» = FLUX.2 [klein] 4B (alojado por Cloudflare, Apache-2.0). Con `referencias: ["servicios/imagenes/referencias/policia.jpg"]` repite el MISMO personaje en otras escenas y poses (probado: misma cara, bigote, casco y uniforme). Admite vertical (ancho 768, alto 1344). Guardar cada personaje del canal como ficha ≤512 px en `referencias/`.
+- No hace video (los modelos de video de Cloudflare son de terceros y se cobran aparte).
