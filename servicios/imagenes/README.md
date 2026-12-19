@@ -4,3 +4,9 @@ Instalar: Cloudflare → Workers → Crear → Importar repositorio → este rep
 - Conector MCP para Claude: `https://<worker>.workers.dev/<KEY>/mcp`
 - Imagen directa: `https://<worker>.workers.dev/<KEY>/img?prompt=...`
 Nunca publiques la KEY.
+
+## Uso desde Claude (probado 2026-12-19)
+- Conector «Glitchgoblin_MCP» → herramienta `generate_image(prompt, steps)`. Cada imagen queda además guardada como archivo en la carpeta de resultados de herramientas (la ruta aparece en «Image source»): copiarla a la carpeta del video.
+- Calidad: excelente para FONDOS vacíos (calles, cocinas, interiores) con steps=8. Para personajes no: salen sin brazos y cambian de un video a otro; los personajes se siguen dibujando con código.
+- Evitar letreros en el prompt (inventa texto sin sentido): añadir «no signs, no text».
+- Salida cuadrada 1024×1024: para vertical, ampliar con desenfoque o recortar el centro.
