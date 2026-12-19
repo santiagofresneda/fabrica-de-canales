@@ -17,7 +17,11 @@ function lado(v, def) {
 }
 
 async function generar(env, a) {
-  const refs = (a.referencias || []).slice(0, 4);
+  let refs = a.referencias || [];
+  if (typeof refs === "string") {
+    try { refs = JSON.parse(refs); } catch { refs = refs.split(","); }
+  }
+  refs = (Array.isArray(refs) ? refs : [refs]).map((x) => String(x).trim()).filter(Boolean).slice(0, 4);
   const modelo = a.modelo === "consistente" || refs.length ? "consistente" : "rapido";
   if (modelo === "rapido") {
     const s = Math.min(Math.max(parseInt(a.steps || 6, 10) || 6, 1), 8);
