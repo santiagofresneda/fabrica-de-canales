@@ -10,3 +10,4 @@ Nunca publiques la KEY.
 - Calidad: excelente para FONDOS vacíos (calles, cocinas, interiores) con steps=8. Para personajes no: salen sin brazos y cambian de un video a otro; los personajes se siguen dibujando con código.
 - Evitar letreros en el prompt (inventa texto sin sentido): añadir «no signs, no text».
 - Salida cuadrada 1024×1024: para vertical, ampliar con desenfoque o recortar el centro.
+- Personajes con Flux (prueba 2026-12-19): pidiendo «two visible arms with white gloved hands» salen bien y con mucha calidad, PERO el mismo personaje cambia de cara, sombrero y uniforme entre escenas, y son fotos quietas (video de fotos con zoom = riesgo de contenido no auténtico). Decisión: Flux para MINIATURAS y el primer fotograma-gancho; el cuerpo del video va con personajes animados en código sobre fondos Flux.
