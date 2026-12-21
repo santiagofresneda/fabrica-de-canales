@@ -89,6 +89,15 @@ imagen «consistente» con fondo, siempre con movimiento encima (zoom, sacudida,
 historia (escena rara al inicio, giro cada ~10 s, respuesta al final, cierre en bucle), 55–65 s. Miniatura con Flux.
 Si el servicio no responde, usa el formato de muñequitos en código de arriba.
 
+**Atajo probado (2026-12-21): `scripts/motor3d.py`** hace largos y Shorts con las MISMAS imágenes: genera 25–40 escenas
+cuadradas de 1344x1344 con «consistente» + referencia, personaje CENTRADO y fondo amplio («one single character alone,
+exactly two arms, centered medium-wide shot, no text»), y escribe `v.py` como lista de planos por frase
+(`references/ejemplo_short_3d.py`). Incluye cámara, cabeza que respira, nieve/polvo/hojas, rótulos, barras, calendario y
+subtítulos palabra a palabra. Render: ~1 min por Short y ~5 min por largo de 4,5 min con 2 núcleos. Audio con efectos:
+`scripts/audio3d.py`. Revisa cada imagen antes de usarla (brazos de más, letras inventadas) y mira la hoja de contacto:
+ningún rótulo encima de la cara (en horizontal, mueve la cámara con x = 0.38–0.62). En fondos desenfocados usa imágenes SIN
+personaje, o se ve doble. Buffer acepta máx. 100 MB: recomprime el largo a ~2300k.
+
 ## REVISAR (inicio de cada tarea, o cuando el dueño pregunte)
 - `get_performance` 7 y 90 días por cuenta (solo planes de pago de Antwork; con Buffer: `get_aggregated_post_metrics`; largos sin analíticas: pantallazo mensual de YouTube Studio); `list_posts(attention=true)` para fallos; comentarios de los últimos videos.
 - Compara por tema, formato, voz, duración, clips vs animación, temporada y red. Con < 4 videos: no concluyas, sigue buenas prácticas.

@@ -151,3 +151,9 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Si llega un AVISO previo: apelar en 7 días pausa la suspensión (respuesta en ≤14 días). Correos de YouTube a la bandeja principal. Nunca abrir otro canal para esquivar: YouTube puede cerrar todos.
 - Temas: «traslado de tema» = tomar un título ganador de otro nicho y llevarlo al nuestro (p. ej. un «¿por qué los gatos…?» viral → versión cuerpo humano). Antes de producir, buscar el tema en YouTube: si ya hay >3 videos iguales y no tenemos ángulo nuevo, descartarlo.
 - Caso real (canal de cartoons IA gratis, monetizado en 45 días): elenco FIJO de personajes en un mismo «barrio», historia nueva cada episodio, temas atados a fechas del momento; lo monetizó UN largo de 5–10 min con 200 mil vistas, y un Short de 500 mil le dio 1.000 subs en 3–4 días. Para nosotros: dar a la mascota 2–3 personajes secundarios recurrentes.
+
+## Aprendido 2026-12-21
+- Un tema de temporada puede ser una EMOCIÓN de la fecha («este año se me pasó volando»), no solo una costumbre: sirve también después.
+- Largo = 3 experimentos o casos reales distintos; cada uno se vuelve un Short con historia propia. Un guion, cuatro videos.
+- Buffer Free: YouTube acepta 1 video cada 24 h por canal (Short o largo cuentan igual) y 10 en cola; programar en escalera (+5 min por día) y dejar libre el día antes del largo.
+- Wikimedia limita (429) tras 2–3 descargas seguidas: busca y baja los clips al EMPEZAR, con pausas, y no reintentes en bucle.
