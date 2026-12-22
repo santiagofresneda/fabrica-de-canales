@@ -81,7 +81,10 @@ si existen. Voz: frases cortas con pausas (narracion.py); mezcla ffmpeg voz ×1.
 
 **PRIMERA OPCIÓN desde 22-dic-2026: mascota 3D real.** Usa `mascota3d/README.md` (personaje con huesos en three.js, labios
 sincronizados, luces y sombras reales). Tiene prioridad sobre el formato de poses recortadas de abajo, que queda como respaldo
-si Chrome o npm fallan o si el tiempo no alcanza. Empieza por 1 Short de la tanda con este formato y compara retención.
+si Chrome o npm fallan o si el tiempo no alcanza. Va en TODOS los Shorts. En los largos: apertura, giros
+y cierre con la mascota 3D real; el resto con motor3d.py. Reutiliza utilería y escenas entre videos, pero con historia,
+escenario y planos distintos en cada uno. Render: ~25 min por cada 60 s (tandas de <10 min, un video a la vez). Si el tiempo
+no alcanza, termina primero los Shorts y avisa cuáles salieron con el formato de respaldo.
 
 **Formato PRINCIPAL desde dic-2026: "personaje 3D animado"** (si el servicio de imágenes gratis está disponible; ver
 `servicios/imagenes/README.md`). Personaje recurrente del canal con ficha ≤512 px en `servicios/imagenes/referencias/`.
