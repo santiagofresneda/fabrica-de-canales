@@ -1,4 +1,5 @@
 # Mascota 3D real (three.js) — formato preferido desde 22-dic-2026
+**Para un Short completo usa `estudio/README.md`** (varios fondos, sombreros, utilería, partículas, voz, subtítulos, sonido y montaje listos). Lo de abajo es la referencia del personaje.
 Personaje con huesos: camina con los pies plantados, mueve brazos, dedos, párpados, cejas y boca (sincronizada con la voz), recibe luces y sombras reales y es idéntico en todos los videos. Reemplaza la «gelatina» sobre imágenes generadas.
 ## Uso (copiar esta carpeta a la del video)
 1. `npm init -y && npm i three@0.188.0 esbuild`

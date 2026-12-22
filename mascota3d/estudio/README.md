@@ -1,0 +1,16 @@
+# Estudio 3D: un Short completo con la mascota en ~10 min de render
+Probado el 22-dic-2026 con cuatro Shorts (uvas, bola, diciembre, helado). Es la forma preferida de hacer TODOS los Shorts.
+**Preparar:** copia la carpeta `mascota3d` a la del video; en `mascota3d/`: `npm init -y && npm i three@0.188.0 esbuild`. Trabaja dentro de `estudio/`. Variable `REPO` = carpeta de este repositorio.
+1. **Guion y voz** (`voces.py`): 12–14 frases cortas, una por plano, 34–60 s. `python3 voces.py` → `<video>.wav` y `<video>.json` (tiempos de cada frase y volumen para los labios).
+2. **Subtítulos** (`textos.py`): los mismos bloques, `|` separa y `*` da color. Cifras en números.
+3. **Fondos** (`fondos/*.jpg`): imágenes verticales 864x1536 SIN personas ni texto, con piso vacío delante. Hay 10 listos. Fondo nuevo: añade su horizonte en `HOR` de `estudio.js` (fracción desde arriba).
+4. **Escena** (`<video>.js`): copia un ejemplo. Un plano por frase: `(h,p,t)=>{...}` con h = segundos del plano y p = 0–1. Todo arranca oculto; solo aparece lo que enciendes: `X.fondo(nombre,luz)` (luz: dia, noche, interior, frio), `m.act({...},sombrero)` (copa, paja, marino, corona, laurel, policia, sensores), `m.toma(objeto,mano)`, `X.pon(objeto,x,y,z,escala,rx,ry,rz)`, `X.cam([ojo],[mira],{sac})`, `X.habla(t)`, `X.confeti`, `X.fuegos`, `X.cae` (nieve/ceniza), `X.nube`, `X.vapor`. Más actores: `X.actor('azul'|'verde'|'mostaza'|'morada')`.
+5. **Revisar:** `npx esbuild <video>.js --bundle --minify --outfile=<video>.b.js` y `python3 corto.py <video> hoja` → hoja con dos momentos por frase. Corregir hasta que quede bien.
+6. **Render, sonido y montaje:** `./render_todo.sh <video>` (en segundo plano), `python3 sonido_corto.py <video>` (añadir su bloque de efectos), `./montar.sh <video> "Nombre final"`. Mirar `rev_<video>.jpg`.
+## Aprendido
+- El cuadro es angosto: a distancia 7 se ven ~2,1 unidades de ancho. Mascota en x −0,5 y objeto en +0,5, tamaño ≤1,2; nunca tapar la cara. Tres personajes: distancia 8 o más.
+- Nada importante por debajo del 70 % de la altura: ahí van los subtítulos.
+- Cejas: enojo negativo = bravo, positivo = triste o asustado.
+- Nieve, ceniza y fuegos necesitan partículas grandes (0,3–0,4) para verse en el celular.
+- El objeto que miente, sufre o se enoja debe tener ojos: el calendario con nariz de mentiroso y el cerebro con gafas son los mejores planos.
+- Reutilizar personaje y utilería, NO planos ni guiones: cada Short con otra historia, otros lugares y otro ritmo.
