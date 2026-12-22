@@ -13,6 +13,7 @@ for k,((a,b,f),c) in enumerate(zip(J['T'],C[V])):
     fin=J['T'][k+1][0]-.04 if k+1<len(J['T']) else DUR
     for i,(x,m) in enumerate(zip(q,n)): e=t+(b-a)*m/s;CAP.append((t,fin if i==len(q)-1 else e,x));t=e
 def cap(im,t):
+    if modo=='foto':return im  # fotograma limpio para miniaturas
     for a,b,s in CAP:
         if a<=t<b:
             q=min(1,(t-a)/.14);sc=(.74+.26*M.back(q))*W/1080;fo=M.fnt(92);ls=[];cur=[]
@@ -36,6 +37,7 @@ if modo=='hoja':
     t0=time.time();main(ts,lambda a:ims.append(cv2.resize(a,(270,480),interpolation=cv2.INTER_AREA)));print('s/fotograma',(time.time()-t0)/len(ts))
     n=9 if len(ims)>8 else len(ims);ims+=[np.zeros_like(ims[0])]*(-len(ims)%n)
     cv2.imwrite(f'hoja_{V}.jpg',np.vstack([np.hstack(ims[i:i+n]) for i in range(0,len(ims),n)]),[1,88])
+elif modo=='foto':main([float(sys.argv[3])],lambda a:cv2.imwrite(f'foto_{V}.jpg',a,[1,95]))
 else:
     k,n=int(sys.argv[3]),int(sys.argv[4]);N=int(DUR*FPS);a,b=N*k//n,N*(k+1)//n;o=f'{V}_{k:02d}.mp4'
     p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p tmp_{o}',shell=True,stdin=subprocess.PIPE)

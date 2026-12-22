@@ -7,6 +7,7 @@ Probado el 22-dic-2026 con cuatro Shorts (uvas, bola, diciembre, helado). Es la 
 4. **Escena** (`<video>.js`): copia un ejemplo. Un plano por frase: `(h,p,t)=>{...}` con h = segundos del plano y p = 0–1. Todo arranca oculto; solo aparece lo que enciendes: `X.fondo(nombre,luz)` (luz: dia, noche, interior, frio), `m.act({...},sombrero)` (copa, paja, marino, corona, laurel, policia, sensores), `m.toma(objeto,mano)`, `X.pon(objeto,x,y,z,escala,rx,ry,rz)`, `X.cam([ojo],[mira],{sac})`, `X.habla(t)`, `X.confeti`, `X.fuegos`, `X.cae` (nieve/ceniza), `X.nube`, `X.vapor`. Más actores: `X.actor('azul'|'verde'|'mostaza'|'morada')`.
 5. **Revisar:** `npx esbuild <video>.js --bundle --minify --outfile=<video>.b.js` y `python3 corto.py <video> hoja` → hoja con dos momentos por frase. Corregir hasta que quede bien.
 6. **Render, sonido y montaje:** `./render_todo.sh <video>` (en segundo plano), `python3 sonido_corto.py <video>` (añadir su bloque de efectos), `./montar.sh <video> "Nombre final"`. Mirar `rev_<video>.jpg`.
+7. **Miniatura:** `python3 corto.py <video> foto <segundo>` y `python3 miniatura.py …` (instrucciones en el archivo). El usuario la sube a mano en YouTube Studio.
 ## Aprendido
 - El cuadro es angosto: a distancia 7 se ven ~2,1 unidades de ancho. Mascota en x −0,5 y objeto en +0,5, tamaño ≤1,2; nunca tapar la cara. Tres personajes: distancia 8 o más.
 - Nada importante por debajo del 70 % de la altura: ahí van los subtítulos.
