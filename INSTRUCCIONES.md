@@ -79,6 +79,10 @@ plano distinto cada 1–2 s (general → detalle → primer plano → acción �
 historia; diálogos entre comillas; remate con onomatopeya o giro en los últimos 2 s; 20–45 s; mezclar 1–2 clips reales
 si existen. Voz: frases cortas con pausas (narracion.py); mezcla ffmpeg voz ×1.6 + musica.wav ×0.12 + efectos.
 
+**PRIMERA OPCIÓN desde 22-dic-2026: mascota 3D real.** Usa `mascota3d/README.md` (personaje con huesos en three.js, labios
+sincronizados, luces y sombras reales). Tiene prioridad sobre el formato de poses recortadas de abajo, que queda como respaldo
+si Chrome o npm fallan o si el tiempo no alcanza. Empieza por 1 Short de la tanda con este formato y compara retención.
+
 **Formato PRINCIPAL desde dic-2026: "personaje 3D animado"** (si el servicio de imágenes gratis está disponible; ver
 `servicios/imagenes/README.md`). Personaje recurrente del canal con ficha ≤512 px en `servicios/imagenes/referencias/`.
 Por escena: fondo 3D vacío (modelo «rapido», «no people, no text, no signs») + 2–4 poses del personaje generadas con
