@@ -79,6 +79,8 @@ plano distinto cada 1–2 s (general → detalle → primer plano → acción �
 historia; diálogos entre comillas; remate con onomatopeya o giro en los últimos 2 s; 20–45 s; mezclar 1–2 clips reales
 si existen. Voz: frases cortas con pausas (narracion.py); mezcla ffmpeg voz ×1.6 + musica.wav ×0.12 + efectos.
 
+**Antes de grabar la voz:** cada guion de Short y la apertura del largo pasan por el juez ciego (`references/juez_ciego.md`).
+
 **PRIMERA OPCIÓN desde 22-dic-2026: mascota 3D real.** Para cada Short usa `mascota3d/estudio/README.md` (probado con cuatro Shorts; ~10 min de render cada uno). Referencia del personaje: `mascota3d/README.md` (personaje con huesos en three.js, labios
 sincronizados, luces y sombras reales). Tiene prioridad sobre el formato de poses recortadas de abajo, que queda como respaldo
 si Chrome o npm fallan o si el tiempo no alcanza. Va en TODOS los Shorts. En los largos: apertura, giros
