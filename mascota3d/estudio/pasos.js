@@ -8,7 +8,7 @@ const luna=t=>{X.punto.color.set(0xffc070);X.punto.intensity=8;X.punto.position.
 const vuelta=(w,o={})=>{const x=.78*sin(w),zz=-.55+.95*cos(w),dx=.78*cos(w),dz=-.95*sin(w);m.act({x,z:zz,ry:Math.atan2(dx,dz),paso:w*.86+9,pasoLargo:.5,entre:.45,ceja:[.5,.8],boca:{abre:.18+.1*sin(w*9),ancho:.7,risa:-.5},incl:.14,cabG:[.35*cos(w)*0,.12,.06*sin(w*9)],cola:.4,...o},'dormir')};
 return[
  // 0 vueltas al sofá
- (h,p,t)=>{X.fondo('sala','noche');luna(t);X.pon(so,0,0,-.6,1.0);vuelta(-.55+h*2.05);X.foco=[0,.9,-.3];X.cam([.25-.5*p,1.75,7.4-.8*p],[0,1.3,-.2])},
+ (h,p,t)=>{X.fondo('sala','noche');luna(t);X.pon(so,0,0,-.6,1.0);vuelta(-.55+h*2.05);X.foco=[0,.9,-.3];X.cam([.2-.2*p,1.75,8.5-.5*p],[0,1.3,-.2])},
  // 1 le faltan 200 pasos
  (h,p,t)=>{X.fondo('sala','noche');luna(t);const n=9800+Math.min(9,Math.floor(Math.max(0,h-.2)*1.9)),k=h>2.4;X.pon(pa,0,2.66,-.2,1.05*X.pop(h,1.9,.3),.05,.04*sin(t*2));pa.pinta('PASOS',String(n).replace(/(\d)(\d{3})$/,'$1.$2'),'#ff5a50');m.act({x:0,ry:-.25+.1*sin(t*3),paso:h*1.0+2,pasoLargo:.5,mi:k?[-.15,1.2,.42]:null,md:k?null:null,dedos:[.8,.6],entre:.5+.25*Math.max(0,sin(t*1.7)),ceja:[.4,1],mira:[k?-.3:0,k?-.5:.0],cabG:[.15,.12,.1*sin(t*3)],incl:.12,boca:{abre:.2+.25*Math.max(0,sin(t*1.7)),ancho:.7,risa:-.6}},'dormir');X.pon(so,.75,0,-1.5,1.0,0,-.3);X.cam([-.2+.3*p,1.45,6.2-.5*p],[0,1.7,0])},
  // 2 ¿quién le puso esa meta?
@@ -37,5 +37,5 @@ return[
  // 13 ya se puede acostar
  (h,p,t)=>{X.fondo('sala','noche');luna(t);X.pon(so,0,0,-.35,1.05);const e=suave((h-1.0)*2);m.act({x:0,z:.25,ry:.15,mi:[-.3,1.0,.25],md:[.25,1.45,.42],dedos:[.4,.4],entre:.55+.3*Math.max(0,sin(t*2)),cabG:[.05,.08+.1*e,.16*e],ceja:[.4,.8],boca:{abre:.75*Math.max(0,sin((h-.3)*1.9)),ancho:.7,risa:0},lado:.06*sin(t*2)},'dormir');z.forEach((o,i)=>{const u=((t*.6+i/3)%1);X.pon(o,.42+.25*u,1.95+.95*u,.1,.5+.9*u,0,.3*sin(t*2+i),.2)});X.cam([-.15+.2*p,1.5,5.9-.3*p],[.05,1.65,0])},
  // 14 bucle: sigue dando vueltas
- (h,p,t,L)=>{X.fondo('sala','noche');luna(t);X.pon(so,0,0,-.6,1.0);vuelta(-.55+(h-L)*2.05);X.foco=[0,.9,-.3];X.cam([.25,1.75,7.4],[0,1.3,-.2])}
+ (h,p,t,L)=>{X.fondo('sala','noche');luna(t);X.pon(so,0,0,-.6,1.0);vuelta(-.55+(h-L)*2.05);X.foco=[0,.9,-.3];X.cam([.2,1.75,8.5],[0,1.3,-.2])}
 ]}});
