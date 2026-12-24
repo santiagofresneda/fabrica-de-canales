@@ -16,7 +16,7 @@ const suelo=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMateri
 const key=new THREE.SpotLight(0xffffff,95,24,.5,.7,1.8);key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.normalBias=.02;key.shadow.radius=5;S.add(key,key.target);
 const rA=new THREE.DirectionalLight(0xffffff,2),rB=new THREE.DirectionalLight(0xffffff,2);rA.position.set(3,3,-4);rB.position.set(-4,2,-3);const hem=new THREE.HemisphereLight(0xffffff,0x4a2a18,1);const punto=new THREE.PointLight(0xffffff,0,12,1.5);S.add(rA,rB,hem,punto);
 const LUZ={noche:[0xffd9a8,95,0x6f9dff,2.6,0xffa552,1.7,0x5f7fc0,.55,.2,1.05],dia:[0xffe9c8,92,0xfff2d0,2.0,0xffdca0,1.9,0xbcd8ff,.85,.24,.98],interior:[0xffe0b8,84,0xbfe0ff,2,0xffc8a0,1.7,0xffe8d8,.78,.24,.98],frio:[0xe6ecff,95,0xcfdcff,2.2,0xd8dcff,1.6,0xc4d0e8,1.1,.3,1.0]};
-const HOR={azotea:.58,calle:.638,puerto:.48,roma:.59,heladeria:.55,vinedo:.41,vinedo2:.45,estudio:.6,lab:.55,otono:.52,plaza:.66,...(video.hor||{})};
+const HOR={azotea:.58,calle:.638,puerto:.48,roma:.59,heladeria:.55,vinedo:.41,vinedo2:.45,estudio:.6,lab:.55,otono:.52,plaza:.66,cocina:.53,consultorio:.55,castillo:.55,comedor:.54,sala:.54,tokio:.575,relojeria:.55,teatro:.57,...(video.hor||{})};
 // --- utilería ---
 const obj=[],mete=(g,p=S)=>{p.add(g);if(p===S){g.visible=false;obj.push(g)}return g};
 const M=(g,mt,x=0,y=0,z=0,p=null)=>{const q=new THREE.Mesh(g,mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;if(p)p.add(q);return q};

@@ -1,5 +1,5 @@
 # Estudio 3D: un Short completo con la mascota en ~10 min de render
-Probado el 22-dic-2026 con cuatro Shorts (uvas, bola, diciembre, helado). Es la forma preferida de hacer TODOS los Shorts.
+Probado con siete Shorts (22-dic: uvas, bola, diciembre, helado; 24-dic: dedos, rosca, pasos). Es la forma preferida de hacer TODOS los Shorts.
 **Preparar:** copia la carpeta `mascota3d` a la del video; en `mascota3d/`: `npm init -y && npm i three@0.188.0 esbuild`. Trabaja dentro de `estudio/`. Variable `REPO` = carpeta de este repositorio.
 1. **Guion y voz** (`voces.py`): 12–14 frases cortas, una por plano, 34–60 s. `python3 voces.py` → `<video>.wav` y `<video>.json` (tiempos de cada frase y volumen para los labios).
 2. **Subtítulos** (`textos.py`): los mismos bloques, `|` separa y `*` da color. Cifras en números.
@@ -15,3 +15,10 @@ Probado el 22-dic-2026 con cuatro Shorts (uvas, bola, diciembre, helado). Es la 
 - Nieve, ceniza y fuegos necesitan partículas grandes (0,3–0,4) para verse en el celular.
 - El objeto que miente, sufre o se enoja debe tener ojos: el calendario con nariz de mentiroso y el cerebro con gafas son los mejores planos.
 - Reutilizar personaje y utilería, NO planos ni guiones: cada Short con otra historia, otros lugares y otro ritmo.
+
+## Utilería extra (`extras.js`, 24-dic-2026)
+`import {extras} from './extras.js'` y dentro de `montar`: `const E=extras(X)`. Trae manos gigantes con cara, articulación por dentro, haba, pan, rosca, muñequito, cuenta que se desenrolla, olla de tamales, mesa, cuchillo, sofá, podómetro con piernas, signo 万 que camina, barras, panel con números, medalla, brócoli, lupa y destello. Gorros nuevos: mama, abuela, cientifica, canas, bigote, dormir, chef, herodes, capucha. `E.cara(grupo,x,y,z,escala)` le pone ojos y boca a cualquier objeto. Fondos nuevos: cocina, consultorio, castillo, comedor, sala, tokio, relojeria, teatro.
+- Rótulos 3D: con luz de día salen lavados; usar `X.texto(s,color,alto,{roughness:.55,clearcoat:0,envMapIntensity:.25,emissive:color,emissiveIntensity:.3})`.
+- Todo número en pantalla debe ser cierto también a mitad de la animación (un contador de 50 años pasa por la cifra real a los 10 y a los 30).
+- La mano izquierda del personaje es `md` (a la derecha de la pantalla).
+- Bucle: que la última frase deje la pose y el lugar del primer fotograma.

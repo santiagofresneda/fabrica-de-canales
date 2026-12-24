@@ -26,3 +26,11 @@ Lo que enseñó:
 - Palabras que cambian por país: «pitillo» es cigarrillo en España; «bombillo» es foco, bombilla o lamparita. Usar una neutra («luces») o mostrarlo sin nombrarlo.
 - «Entonces pasa algo que nadie esperaba» es relleno: decir algo concreto.
 - Si a mitad del guion algo es sospecha, el cierre no puede darlo por hecho.
+
+## Segunda prueba (24-dic-2026, tres guiones, ronda 1 → ronda 2)
+Notas gancho/ritmo/claridad/final: dedos 7/6/8/5 → 8/7/7/6, rosca 7/6/6/6 → 8/6/6/6, pasos 7/6/6/6 → 7/6/7/6.
+- El dato más fuerte va en la frase 1 («una sola mano… durante cincuenta años»), no escondido en la 3.
+- Tras resolver la duda principal, nada de «clase de historia» («con el tiempo…», «en otro estudio…») suelta: une esa frase con la siguiente o abre otra pregunta.
+- El remate se busca en la fuente: una cita real (lo que el protagonista dijo al ganar) sube más el final que un resumen con «ah, por eso».
+- Si la voz dice «así» o «este», el objeto tiene que estar en pantalla en ese segundo.
+- La última sugerencia de la ronda 2 se puede aplicar sin otro juez solo si acorta o une frases y no agrega datos.

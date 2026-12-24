@@ -157,3 +157,8 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Largo = 3 experimentos o casos reales distintos; cada uno se vuelve un Short con historia propia. Un guion, cuatro videos.
 - Buffer Free: YouTube acepta 1 video cada 24 h por canal (Short o largo cuentan igual) y 10 en cola; programar en escalera (+5 min por día) y dejar libre el día antes del largo.
 - Wikimedia limita (429) tras 2–3 descargas seguidas: busca y baja los clips al EMPEZAR, con pausas, y no reintentes en bucle.
+
+## Aprendido 2026-12-24
+- Primer Short con la mascota 3D real en un canal nuevo: ~1.300 vistas y 20 me gusta en 25 h (los 2D del mismo canal con vistas parecidas tenían 4–11 me gusta). Un solo video: sigue como hipótesis, pero con buena señal.
+- Lo que más se vio hasta ahora: mito + desmentido, origen de una fecha y cuerpo humano. Combinar dos en un mismo guion («tu mamá decía que…»).
+- TikTok: si el guion afirma algo de salud, aunque sea curiosidad con fuente, publicarlo solo en YouTube.
