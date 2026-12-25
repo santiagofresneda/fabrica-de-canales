@@ -162,3 +162,10 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Primer Short con la mascota 3D real en un canal nuevo: ~1.300 vistas y 20 me gusta en 25 h (los 2D del mismo canal con vistas parecidas tenían 4–11 me gusta). Un solo video: sigue como hipótesis, pero con buena señal.
 - Lo que más se vio hasta ahora: mito + desmentido, origen de una fecha y cuerpo humano. Combinar dos en un mismo guion («tu mamá decía que…»).
 - TikTok: si el guion afirma algo de salud, aunque sea curiosidad con fuente, publicarlo solo en YouTube.
+
+## Largos en un canal nuevo: lección del 25-dic-2026
+- Datos: 4 largos sumaron ~26 vistas en total; los Shorts del mismo canal, más de 7.000. Con 2 vistas no se puede juzgar si un video engancha: primero hay que lograr que llegue gente.
+- El largo no se elige por temporada ni por gusto: AMPLÍA un Short que ya funcionó (800+ vistas), con la misma pregunta. Así hay prueba de interés y un Short de donde traer gente.
+- Enlazar a mano en YouTube Studio el Short con su largo («video relacionado») el mismo día, cuando el Short está recibiendo vistas.
+- Apertura: mostrar ya lo raro y dar el primer giro antes de 0:20.
+- Regla de poda: si 2 largos seguidos hechos así no llegan a 50 vistas en 7 días, pausar los largos hasta 100 suscriptores y usar ese día para otro Short.
