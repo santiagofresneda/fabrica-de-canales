@@ -169,3 +169,9 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Enlazar a mano en YouTube Studio el Short con su largo («video relacionado») el mismo día, cuando el Short está recibiendo vistas.
 - Apertura: mostrar ya lo raro y dar el primer giro antes de 0:20.
 - Regla de poda: si 2 largos seguidos hechos así no llegan a 50 vistas en 7 días, pausar los largos hasta 100 suscriptores y usar ese día para otro Short.
+
+## Retención = distribución: diagnosticar cada Short con datos (dic 2026, canal real, 12 videos)
+- La vista media (% del Short que se ve, en Estadísticas o Supermetrics YT2 averageViewPercentage) decide si YouTube lo reparte: con ≥65 % visto los Shorts llegaron a ~1.000+ vistas; con ≤43 % se quedaron entre 3 y 230. Los que murieron abrían con el dato o la respuesta («¿X? Falso», título en mayúsculas); los que pegaron abrían con una escena rara.
+- Antes de culpar a YouTube por un Short con pocas vistas, mirar su % visto: casi siempre es el guion, no una falla de la plataforma.
+- Un Short con 0–5 vistas a las 2–3 h no prueba nada (el contador tarda y YouTube primero lo muestra a un grupo de prueba): juzgarlo a las 48 h.
+- Diagnóstico de un Short flojo, en este orden: % visto; en qué segundo se responde la pregunta inicial; primera frase (acción rara vs dato); duración; tema frente a los que ya funcionaron. Anotar la causa en la bitácora para que el siguiente lote la corrija. Meta de guion: ≥65 % visto.
