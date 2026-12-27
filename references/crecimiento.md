@@ -26,6 +26,7 @@ Evitar: dramas inventados, rescates de animales, compilaciones, noticias de famo
 ## Títulos
 ≤ 60 caracteres, curiosidad + palabra que la gente busca: "¿Por qué X hace Y?", "La razón real de X", "Nadie te dice esto de X".
 Nunca prometer lo que el video no cumple. Probar el título con 3 variantes y elegir la más concreta.
+El título nunca da la conclusión del video («¿X? Falso», «X empezó como Y»): si ya la dice, nadie necesita verlo. Mejor una escena rara o una pregunta abierta («Les pone ropa a sus uvas… ¿está loco?»). En el canal real, 3 Shorts con título-conclusión se quedaron en 3–89 vistas (24–39 % visto) y los de título-escena pasaron de 1.000.
 
 ## Miniaturas (scripts/miniatura.py)
 Un solo objeto grande, fondo saturado, contraste (X vs ✓, antes/después, flecha), 2–4 palabras ENORMES con borde negro
