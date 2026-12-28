@@ -88,6 +88,9 @@ y cierre con la mascota 3D real; el resto con motor3d.py. Reutiliza utilería y 
 escenario y planos distintos en cada uno. Render: ~25 min por cada 60 s (tandas de <10 min, un video a la vez). Si el tiempo
 no alcanza, termina primero los Shorts y avisa cuáles salieron con el formato de respaldo.
 
+**Largos enteros en 3D real (desde 28-dic-2026):** ya no hace falta motor3d.py para el cuerpo si hay ~1 h de render:
+`mascota3d/estudio/README.md`, sección «Largo horizontal y biblioteca de escenas».
+
 **Formato PRINCIPAL desde dic-2026: "personaje 3D animado"** (si el servicio de imágenes gratis está disponible; ver
 `servicios/imagenes/README.md`). Personaje recurrente del canal con ficha ≤512 px en `servicios/imagenes/referencias/`.
 Por escena: fondo 3D vacío (modelo «rapido», «no people, no text, no signs») + 2–4 poses del personaje generadas con

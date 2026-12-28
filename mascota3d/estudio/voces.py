@@ -109,13 +109,16 @@ G={
  "Alguien dígale que ya se puede acostar.",
  "Porque es casi medianoche, y…"])}
 import sys
+try:
+    from guiones import G as G2;G.update(G2)
+except ImportError:pass
 for n,(v,fr) in G.items():
     if len(sys.argv)>1 and n not in sys.argv[1:]:continue
     out=[np.zeros(int(.15*24000))];T=[];t=.15
     for f in fr:
         a,sr=k.create(f,voice=v,speed=1.1,lang="es")
         i=np.where(np.abs(a)>.012)[0];a=a[max(0,i[0]-400):i[-1]+1200]
-        g=.12 if not f.endswith(('?','…')) else .22
+        g=(.12 if not f.endswith(('?','…')) else .22)+(.13 if n.startswith('largo') else 0)
         T.append([round(t,3),round(t+len(a)/sr,3),f]);out+= [a,np.zeros(int(g*sr))];t+=len(a)/sr+g
     x=np.concatenate(out+[np.zeros(int(.25*24000))]);sf.write(f"{n}.wav",x,24000)
     h=800;e=[float(np.sqrt(np.mean(x[i:i+h]**2))) for i in range(0,len(x),h)];m=np.percentile(e,95)

@@ -34,3 +34,11 @@ Notas gancho/ritmo/claridad/final: dedos 7/6/8/5 → 8/7/7/6, rosca 7/6/6/6 → 
 - El remate se busca en la fuente: una cita real (lo que el protagonista dijo al ganar) sube más el final que un resumen con «ah, por eso».
 - Si la voz dice «así» o «este», el objeto tiene que estar en pantalla en ese segundo.
 - La última sugerencia de la ronda 2 se puede aplicar sin otro juez solo si acorta o une frases y no agrega datos.
+
+## Tercera prueba (28-dic-2026, tres Shorts y un largo, ronda 1 → ronda 2)
+Notas gancho/ritmo/claridad/final: A 7/6/6/7 → 8/7/6/7, B 7/6/5/6 → 8/6/6/7, C 7/6/6/6 → 8/7/6/5, largo 8/6/6/6 → 8/6/6/6.
+- En un largo, pregúntale en qué frase lo abandonaría: las dos veces señaló el mismo tipo de sitio, el cambio de lugar o de época que empieza con cuentas. Entra a cada lugar nuevo por la trampa o el conflicto, y deja la cifra para después.
+- Los desvíos deben dar pistas del misterio, no aplazarlo («el error seguía creciendo»).
+- Cuando la respuesta sale, queda poco margen: después del culpable, máximo un cuarto del video.
+- Si abres con una persona, di quién era al final.
+- Una operación con el calendario o con dinero se dice con la acción visible («quitar un día cada cuatro años»), no con el sistema.

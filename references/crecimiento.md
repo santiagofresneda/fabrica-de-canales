@@ -183,3 +183,9 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Antes de adoptar un formato de moda, contar cuántos canales usan ya la misma estructura de título en los últimos 90 días (ej.: «Cómo vive la gente en…» ya tenía ~80 canales: llegar tarde = imitador número 100).
 - Ocultar no limpia: los Shorts privados no suman vistas para el YPP, los largos privados u ocultos no suman horas públicas, y hacerlos privados no impide que el revisor los tenga en cuenta. Igual que con borrar: no esconder videos flojos, corregir los siguientes.
 - Calendario: solicitudes recibidas hasta el 31-ene-2027 se juzgan con la barra vieja (4.000 h o 10 M Shorts); desde el 1-feb, la nueva. Desde el 1-feb todo canal debe tener actividad mínima (2 largos o 5 Shorts cada 90 días) para no perder el estado.
+
+## Aprendido 2026-12-28
+- Un creador que midió sus Shorts perdía a la gente a MITAD del video, no en el gancho: los que llegaron a millones conservaban 74–83 % en ese punto y los flojos 45–60 % (datos de un solo canal: aprendeacrearlo.com). Pon un «pero» o giro cerca del 50 %.
+- Series: un largo se diseña junto con sus Shorts. Cada historia dentro del largo tiene su propio comienzo raro y su propio final; así cada Short se entiende solo y sale de las mismas escenas.
+- El límite de «1 video cada 24 h» no obliga a dejar libre el día antes del largo: basta seguir la escalera (+5 min) y poner el largo en su turno.
+- Buffer Free y YouTube (28-dic-2026): además del límite de 1 video cada 24 h por canal, hay una cuota diaria compartida por todos los usuarios de Buffer. Cuando se agota, los canales del plan Free quedan en pausa hasta las 08:00 UTC: no se puede programar («maximum number of posts… (0)») y lo programado antes de esa hora falla. No reconectar el canal ni cambiar horas: subir los videos, esperar al reinicio y programar entonces. Lo fallido se reintenta a mano. Estado: status.buffer.com.

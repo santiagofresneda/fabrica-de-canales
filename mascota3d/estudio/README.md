@@ -22,3 +22,13 @@ Probado con siete Shorts (22-dic: uvas, bola, diciembre, helado; 24-dic: dedos, 
 - Todo número en pantalla debe ser cierto también a mitad de la animación (un contador de 50 años pasa por la cifra real a los 10 y a los 30).
 - La mano izquierda del personaje es `md` (a la derecha de la pantalla).
 - Bucle: que la última frase deje la pose y el lugar del primer fotograma.
+
+## Largo horizontal y biblioteca de escenas (28-dic-2026)
+Un largo de 3:40 hecho ENTERO con la mascota 3D real (sin motor3d.py), más 3 Shorts sacados de las mismas escenas.
+- **Biblioteca** (`escenas.js`): cada escena es una función con nombre `(h,p,t,L)` que se adapta sola a vertical u horizontal (`v`). Un video es una lista de nombres: ver `noche.js` (Short) y `largo.js` (50 escenas). Se escribe una vez y sirve para el largo y sus Shorts.
+- **Horizontal:** todo video cuyo nombre empiece por `largo` sale a 1920x1080, con fondos de `fondosh/` (1536x864) y su horizonte en `hor:{…}`. Los subtítulos van más abajo (88 % del alto): nada importante por debajo del 80 %; sube los objetos pequeños a un pedestal (`ped`).
+- **Utilería** (`calend.js`): cama, vela que se apaga, reloj-villano con patas, flor, pastel, cruz, bandera, pergamino, pedestal. Gorros: papa, velo, sacer, medico, peluca. `dorm()` acuesta al personaje.
+- **Sonido por escena** (`fxesc.py`): efectos por nombre de escena y fracción de la frase; el largo cambia de música cada ~30 s.
+- **Guiones** en `guiones.py`; los subtítulos del largo se cortan solos (función `largo` de `textos.py`, con las cifras en `NUM`).
+- Revisa siempre la hoja con dos momentos por frase: los fallos típicos son un rótulo tapado por el sombrero, una mano delante de la cara y un letrero claro sobre cielo claro.
+- Render: ~12 s por segundo de video con 2 procesos (Short de 45 s ≈ 9 min; largo de 3:40 ≈ 45 min, en 16 trozos).

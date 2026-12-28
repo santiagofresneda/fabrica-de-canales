@@ -11,12 +11,12 @@ export function crear(W,H,imgs,env,video){
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
 const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
 // fondos: nítido + 2 desenfoques
-const F={};for(const n in imgs){F[n]=[0,5,12].map((b,i)=>{const c=document.createElement('canvas');c.width=864;c.height=1536;const x=c.getContext('2d');x.filter=b?`blur(${b}px)`:'none';x.drawImage(imgs[n],-b*2,-b*2,864+b*4,1536+b*4);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1536/864),new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,depthWrite:false}));m.renderOrder=-10+i;S.add(m);return m})}
+const F={};for(const n in imgs){F[n]=[0,5,12].map((b,i)=>{const c=document.createElement('canvas'),iw=imgs[n].width,ih=imgs[n].height;c.width=iw;c.height=ih;const x=c.getContext('2d');x.filter=b?`blur(${b}px)`:'none';x.drawImage(imgs[n],-b*2,-b*2,iw+b*4,ih+b*4);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(1,ih/iw),new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,depthWrite:false}));m.renderOrder=-10+i;m.asp=iw/ih;S.add(m);return m})}
 const suelo=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.5}));suelo.rotation.x=-PI/2;suelo.receiveShadow=true;S.add(suelo);
 const key=new THREE.SpotLight(0xffffff,95,24,.5,.7,1.8);key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.normalBias=.02;key.shadow.radius=5;S.add(key,key.target);
 const rA=new THREE.DirectionalLight(0xffffff,2),rB=new THREE.DirectionalLight(0xffffff,2);rA.position.set(3,3,-4);rB.position.set(-4,2,-3);const hem=new THREE.HemisphereLight(0xffffff,0x4a2a18,1);const punto=new THREE.PointLight(0xffffff,0,12,1.5);S.add(rA,rB,hem,punto);
 const LUZ={noche:[0xffd9a8,95,0x6f9dff,2.6,0xffa552,1.7,0x5f7fc0,.55,.2,1.05],dia:[0xffe9c8,92,0xfff2d0,2.0,0xffdca0,1.9,0xbcd8ff,.85,.24,.98],interior:[0xffe0b8,84,0xbfe0ff,2,0xffc8a0,1.7,0xffe8d8,.78,.24,.98],frio:[0xe6ecff,95,0xcfdcff,2.2,0xd8dcff,1.6,0xc4d0e8,1.1,.3,1.0]};
-const HOR={azotea:.58,calle:.638,puerto:.48,roma:.59,heladeria:.55,vinedo:.41,vinedo2:.45,estudio:.6,lab:.55,otono:.52,plaza:.66,cocina:.53,consultorio:.55,castillo:.55,comedor:.54,sala:.54,tokio:.575,relojeria:.55,teatro:.57,...(video.hor||{})};
+const HOR={azotea:.58,calle:.638,puerto:.48,roma:.59,heladeria:.55,vinedo:.41,vinedo2:.45,estudio:.6,lab:.55,otono:.52,plaza:.66,cocina:.53,consultorio:.55,castillo:.55,comedor:.54,sala:.54,tokio:.575,relojeria:.55,teatro:.57,alcoba:.56,pueblo:.66,papal:.65,palacio:.62,campamento:.5,trigal:.53,templo:.77,romanoche:.65,estocolmo:.5,...(video.hor||{})};
 // --- utilería ---
 const obj=[],mete=(g,p=S)=>{p.add(g);if(p===S){g.visible=false;obj.push(g)}return g};
 const M=(g,mt,x=0,y=0,z=0,p=null)=>{const q=new THREE.Mesh(g,mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;if(p)p.add(q);return q};
@@ -78,7 +78,7 @@ X.nube=(u,p,{esc=1,color=0xffffff,op=.8}={})=>{if(u<0||u>1)return;HU.forEach(([q
 X.vapor=(t,p,{n=10,esc=1,color=0xffffff,op=.4}={})=>{HU.slice(0,n).forEach(([q,a,b,c],i)=>{q.visible=true;const e=(t*.5+i/n)%1;q.position.set(p.x+(a-.5)*.3*esc+sin(e*5+a*6)*.07,p.y+e*.7*esc,p.z+(b-.5)*.2);q.scale.setScalar((.14+.4*e)*esc);q.material.opacity=op*sin(e*PI);q.material.color.set(color).multiplyScalar(1.9);q.material.rotation=a*6+e})};
 // personajes
 X.actor=lana=>{const m=new Mascota(lana?{lana:LANA[lana]}:{});mete(m.root);m.gorros={};m.gorro=(n)=>{for(const k in m.gorros)m.gorros[k].visible=k===n;if(n&&!m.gorros[n]){m.gorros[n]=X.sombrero(n);m.sombrero.add(m.gorros[n])}return m.gorros[n]};
- m.act=(o,g=null)=>{m.root.visible=true;m.root.scale.setScalar(o.esc||1);m.gorro(g);m.pose({boca:{abre:0,ancho:1,risa:.7},ceja:[.1,0],...o});return m};
+ m.act=(o,g=null)=>{m.root.visible=true;m.root.rotation.set(0,0,0);m.root.scale.setScalar(o.esc||1);m.gorro(g);m.pose({boca:{abre:0,ancho:1,risa:.7},ceja:[.1,0],...o});return m};
  // objeto en la mano i (0 izq, 1 der), sigue al personaje
  m.toma=(p,i,off=[0,0,0],rot=[0,0,0],esc=1)=>{p.visible=true;m.root.updateMatrixWorld(true);const q=m.manos[i].position.clone().add(V(...off)).applyMatrix4(m.root.matrixWorld);p.position.copy(q);p.rotation.set(rot[0],rot[1]+m.root.rotation.y,rot[2]);p.scale.setScalar(esc);return p};return m};
 X.pon=(p,x,y,z,esc=1,rx=0,ry=0,rz=0)=>{p.visible=true;p.position.set(x,y,z);p.scale.setScalar(Math.max(.0001,esc));p.rotation.set(rx,ry,rz);return p};
@@ -95,7 +95,7 @@ return t=>{
   let i=0;while(i<B.length-1&&t>=B[i+1]-.06)i++;const a=i?B[i]-.06:0,b=i<B.length-1?B[i+1]-.06:D,h=t-a;CF=null;planos[i](h,h/(b-a),t,b-a);
   const{pc,mc,bl,sac,fov}=CF;cam.fov=fov;cam.position.copy(pc).add(V(sin(t*61)*sac+sin(t*.9)*.012,sin(t*73+1)*sac+sin(t*1.3)*.008,0));cam.lookAt(mc.clone().add(V(sin(t*83)*sac*.6,cos(t*67)*sac*.6,0)));cam.updateProjectionMatrix();cam.updateMatrixWorld();
   for(const n in F)F[n].forEach(f=>f.visible=n===X.fn);
-  const DD=16,mg=1.4,alt=2*DD*Math.tan(fov*PI/360)*mg,dir=V(0,0,0);cam.getWorldDirection(dir);const up=V(0,1,0).applyQuaternion(cam.quaternion),de=V(1,0,0).applyQuaternion(cam.quaternion),lm=alt*(1-1/mg)/2,la=alt*864/1536,lx=la*(1-1/mg)/2*.96;
+  const DD=16,mg=1.4,alt=2*DD*Math.tan(fov*PI/360)*mg,dir=V(0,0,0);cam.getWorldDirection(dir);const up=V(0,1,0).applyQuaternion(cam.quaternion),de=V(1,0,0).applyQuaternion(cam.quaternion),lm=alt*(1-1/mg)/2,la=alt*F[X.fn][0].asp,lx=la*(1-1/mg)/2*.96;
   F[X.fn].forEach((f,j)=>{f.scale.setScalar(la);const oy=Math.max(-lm,Math.min(lm,-DD*dir.y/Math.hypot(dir.x,dir.z)-alt*(.5-HOR[X.fn]))),ox=Math.max(-lx,Math.min(lx,-dir.x*DD*.55));f.position.copy(cam.position).addScaledVector(dir,DD).addScaledVector(up,oy).addScaledVector(de,ox);f.quaternion.copy(cam.quaternion);f.material.opacity=j===0?1:lim(bl-(j-1))});
   key.target.position.set(...X.foco);key.position.set(X.foco[0]-2.6,X.foco[1]+3.6,X.foco[2]+4.2);
   r.render(S,cam);return r.domElement.toDataURL('image/jpeg',.93)};
