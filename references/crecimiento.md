@@ -190,3 +190,7 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 - Series: un largo se diseña junto con sus Shorts. Cada historia dentro del largo tiene su propio comienzo raro y su propio final; así cada Short se entiende solo y sale de las mismas escenas.
 - El límite de «1 video cada 24 h» no obliga a dejar libre el día antes del largo: basta seguir la escalera (+5 min) y poner el largo en su turno.
 - Buffer Free y YouTube (28-dic-2026): además del límite de 1 video cada 24 h por canal, hay una cuota diaria compartida por todos los usuarios de Buffer. Cuando se agota, los canales del plan Free quedan en pausa hasta las 08:00 UTC: no se puede programar («maximum number of posts… (0)») y lo programado antes de esa hora falla. No reconectar el canal ni cambiar horas: subir los videos, esperar al reinicio y programar entonces. Lo fallido se reintenta a mano. Estado: status.buffer.com.
+
+## Noticias de guerra y tragedias (regla, 2026-12-29)
+- No subirse a un ataque, guerra o tragedia en curso para ganar vistas. YouTube deja sin anuncios el contenido que explota un evento delicado o usa sus palabras clave para atraer tráfico (support.google.com/youtube/answer/6162278); hablar del tema con respeto y sin imágenes gráficas sí puede monetizar, pero en un canal nuevo se compite con noticieros y los datos caducan en horas.
+- Alternativa: un porqué permanente del mismo lugar (historia, costumbres, objetos), sin mencionar el ataque en título, descripción ni etiquetas, y publicado cuando baje la noticia.
