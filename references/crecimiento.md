@@ -194,3 +194,7 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 ## Noticias de guerra y tragedias (regla, 2026-12-29)
 - No subirse a un ataque, guerra o tragedia en curso para ganar vistas. YouTube deja sin anuncios el contenido que explota un evento delicado o usa sus palabras clave para atraer tráfico (support.google.com/youtube/answer/6162278); hablar del tema con respeto y sin imágenes gráficas sí puede monetizar, pero en un canal nuevo se compite con noticieros y los datos caducan en horas.
 - Alternativa: un porqué permanente del mismo lugar (historia, costumbres, objetos), sin mencionar el ataque en título, descripción ni etiquetas, y publicado cuando baje la noticia.
+
+## Buffer Free ya no publica solo en YouTube (29-dic-2026)
+- Aviso oficial (status.buffer.com/history): por el límite que Google le da a Buffer, el plan Free solo permite «Notify Me» en YouTube; lo que ya estaba en automático falla. Es temporal y sin fecha. No reintentar ni reconectar.
+- Mientras tanto: el dueño sube los videos en la app de YouTube y los deja PROGRAMADOS allí, varios de una vez. Al confirmar cada uno, pasar a borrador su copia en Buffer para que no salga repetido si vuelve el servicio.
