@@ -197,4 +197,4 @@ Control de calidad antes de publicar: revisar fotogramas de cada escena buscando
 
 ## Buffer Free ya no publica solo en YouTube (29-dic-2026)
 - Aviso oficial (status.buffer.com/history): por el límite que Google le da a Buffer, el plan Free solo permite «Notify Me» en YouTube; lo que ya estaba en automático falla. Es temporal y sin fecha. No reintentar ni reconectar.
-- Mientras tanto: el dueño sube los videos en la app de YouTube y los deja PROGRAMADOS allí, varios de una vez. Al confirmar cada uno, pasar a borrador su copia en Buffer para que no salga repetido si vuelve el servicio.
+- Mientras tanto, programar YouTube con schedulingType "notification": al dueño le llega un aviso al celular y termina la publicación desde la app de Buffer hacia la de YouTube (probado con un Short; necesita la app de Buffer con sesión y notificaciones). Los ya programados se cambian con edit_post(schedulingType="notification"). Si un video no aparece en YouTube, recordárselo al dueño; no reintentar.
