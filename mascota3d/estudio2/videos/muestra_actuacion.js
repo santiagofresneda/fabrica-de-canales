@@ -1,0 +1,4 @@
+import {arrancar,V,sin,PI} from './estudio2.js';
+const L=['neutral','curiosidad','sorpresa','miedo','dolor','picardia','enojo','descubrimiento','verguenza','felicidad'],SE=['cocina','heladeria','sala','habitacion','bano','laboratorio','oficina','calle','parque','estudio'];
+const v={T:[...Array(20)].map((_,i)=>[i*2,i*2+2,'']),dur:40,palabras:[],hdri:['apartment','lobby','night','studio','lab','park','sunset','warehouse','dawn'],elenco:{},montar:X=>{v.elenco.p=X.actor();
+ return[...L.map((e,i)=>X.dirige({set:SE[i],toma:{tipo:i%2?'pp':'pm'},actores:[{id:'p',emo:[[0,e,1]]}]})),...['caminar','correr','rascarse','celebrar','sentarse','taparOjos','sujetarCabeza','explicar','pensar','saltar'].map((a,i)=>X.dirige({set:SE[(i+3)%10],toma:{tipo:'pe',sigue:'p'},actores:[{id:'p',emo:[[0,'felicidad',.7]],acc:[[a,.3]]}]}))]}};arrancar(v);

@@ -1,0 +1,679 @@
+{
+ "titulo": "Cerebro congelado, audio original",
+ "nota": "Prueba A: mismo audio y duración que el video publicado",
+ "planos": [
+  {
+   "n": 1,
+   "set": "heladeria",
+   "toma": {
+    "tipo": "pm",
+    "az": 0.12,
+    "mov": "golpe",
+    "t": 1.5,
+    "f": 0.2
+   },
+   "actores": [
+    {
+     "id": "p",
+     "emo": [
+      [
+       0,
+       "felicidad",
+       1
+      ],
+      [
+       1.45,
+       "sorpresa",
+       1,
+       0.12
+      ]
+     ],
+     "acc": [
+      [
+       "morder",
+       0,
+       1.45
+      ],
+      [
+       "sujetarCabeza",
+       1.5
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "escarcha",
+     1.5,
+     {}
+    ],
+    [
+     "destello",
+     1.5,
+     {
+      "k": 0.5
+     }
+    ],
+    [
+     "onda",
+     1.5,
+     {
+      "color": "#bfe8ff"
+     }
+    ],
+    [
+     "vaho",
+     0,
+     {
+      "y": 1.3,
+      "x": 0.3,
+      "n": 5,
+      "esc": 0.4,
+      "op": 0.25,
+      "hasta": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "set": "heladeria",
+   "luz": "frio",
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.2
+   },
+   "actores": [
+    {
+     "id": "p",
+     "emo": [
+      [
+       0,
+       "miedo",
+       0.9
+      ]
+     ],
+     "acc": [
+      [
+       "sujetarCabeza",
+       0
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0.5
+       ]
+      ],
+      [
+       0.8,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "escarcha",
+     0,
+     {}
+    ],
+    [
+     "nieve",
+     0,
+     {
+      "n": 120,
+      "tam": 0.05
+     }
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "set": "heladeria",
+   "toma": {
+    "caja": [
+     0.3,
+     2.55
+    ],
+    "fov": 28,
+    "mov": "dolly_in",
+    "f": 0.1
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "pos": {
+      "x": -0.3,
+      "ry": 0.12
+     },
+     "emo": [
+      [
+       0,
+       "picardia",
+       0.8
+      ],
+      [
+       2.2,
+       "confusion",
+       0.9
+      ]
+     ],
+     "acc": [
+      [
+       "senalar",
+       0,
+       0.8,
+       {
+        "a": [
+         0.05,
+         1.75,
+         0.45
+        ]
+       }
+      ],
+      [
+       "senalar",
+       0.9,
+       2.1,
+       {
+        "a": [
+         0.4,
+         1.45,
+         0.4
+        ]
+       }
+      ],
+      [
+       "encoger",
+       2.35
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.9,
+       [
+        0.7,
+        0.2
+       ]
+      ],
+      [
+       2.2,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "set": "laboratorio",
+   "toma": {
+    "tipo": "pa",
+    "az": -0.2,
+    "mov": "dolly_in",
+    "f": 0.14
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "pos": {
+      "x": 0
+     },
+     "emo": [
+      [
+       0,
+       "concentracion",
+       0.9
+      ],
+      [
+       2.6,
+       "picardia",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "inspeccionar",
+       0,
+       2.3
+      ],
+      [
+       "cuartaPared",
+       2.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "set": "laboratorio",
+   "toma": {
+    "caja": [
+     0.4,
+     2.35
+    ],
+    "fov": 28,
+    "az": 0.15,
+    "mov": "paneo",
+    "f": 0.2
+   },
+   "actores": [
+    {
+     "id": "v",
+     "pos": {
+      "x": -0.28,
+      "ry": 0.2
+     },
+     "emo": [
+      [
+       0,
+       "curiosidad",
+       0.7
+      ],
+      [
+       1.6,
+       "sorpresa",
+       0.8
+      ]
+     ],
+     "acc": [
+      [
+       "sostener",
+       0,
+       1,
+       {
+        "a": [
+         0.12,
+         1.05,
+         0.46
+        ]
+       }
+      ],
+      [
+       "beber",
+       1,
+       2.8
+      ]
+     ]
+    },
+    {
+     "id": "c",
+     "pos": {
+      "x": 0.55,
+      "z": -0.75,
+      "ry": -0.35
+     },
+     "emo": [
+      [
+       0,
+       "concentracion",
+       0.9
+      ]
+     ],
+     "acc": [
+      [
+       "pensar",
+       0
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        -0.6,
+        -0.1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "set": "laboratorio",
+   "luz": "misterio",
+   "toma": {
+    "caja": [
+     0.5,
+     2.95
+    ],
+    "fov": 29,
+    "mov": "dolly_in",
+    "f": 0.16
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "pos": {
+      "x": -0.42,
+      "ry": 0.35
+     },
+     "emo": [
+      [
+       0,
+       "curiosidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "inspeccionar",
+       0
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0.6,
+        0.6
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "set": "cuerpo",
+   "toma": {
+    "caja": [
+     0.72,
+     2.78
+    ],
+    "fov": 27,
+    "az": -0.4,
+    "mov": "golpe",
+    "t": 1.62,
+    "f": 0.24,
+    "bl": 0.5
+   },
+   "fx": [
+    [
+     "calor",
+     1.62,
+     {
+      "k": 0.7
+     }
+    ],
+    [
+     "onda",
+     1.62,
+     {
+      "y": 1.9,
+      "color": "#ffb08a"
+     }
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "set": "cuerpo",
+   "toma": {
+    "caja": [
+     0.9,
+     2.9
+    ],
+    "fov": 30,
+    "az": 0.25,
+    "mov": "orbita",
+    "f": -0.4,
+    "bl": 0.4
+   },
+   "fx": [
+    [
+     "calor",
+     0,
+     {
+      "k": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "set": "cuerpo",
+   "toma": {
+    "caja": [
+     0.72,
+     2.78
+    ],
+    "fov": 27,
+    "mov": "tiembla",
+    "bl": 0.5
+   }
+  },
+  {
+   "n": 10,
+   "set": "heladeria",
+   "luz": "dramatica",
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.3
+   },
+   "actores": [
+    {
+     "id": "p",
+     "emo": [
+      [
+       0,
+       "dolor",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "sujetarCabeza",
+       0
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "calor",
+     0,
+     {
+      "k": 0.5
+     }
+    ],
+    [
+     "estrellas",
+     1.8,
+     {}
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "set": "heladeria",
+   "toma": {
+    "tipo": "pm",
+    "az": -0.2,
+    "mov": "dolly_out"
+   },
+   "actores": [
+    {
+     "id": "p",
+     "emo": [
+      [
+       0,
+       "dolor",
+       0.8
+      ],
+      [
+       0.9,
+       "confusion",
+       0.7,
+       0.3
+      ],
+      [
+       1.5,
+       "alivio",
+       1,
+       0.35
+      ]
+     ],
+     "acc": [
+      [
+       "sujetarCabeza",
+       0,
+       0.85
+      ],
+      [
+       "encoger",
+       1.3,
+       1.9
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.9,
+       [
+        -0.6,
+        0
+       ]
+      ],
+      [
+       1.4,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "set": "estudio",
+   "setOp": {
+    "color": "#e9804d"
+   },
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.1
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "emo": [
+      [
+       0,
+       "descubrimiento",
+       1
+      ],
+      [
+       1.8,
+       "felicidad",
+       0.9,
+       0.3
+      ]
+     ],
+     "acc": [
+      [
+       "descubrir",
+       0,
+       1.5
+      ],
+      [
+       "explicar",
+       1.7
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "estrellas",
+     0.1,
+     {}
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "set": "heladeria",
+   "toma": {
+    "tipo": "pm",
+    "az": 0.12,
+    "mov": "dolly_in",
+    "f": 0.1
+   },
+   "actores": [
+    {
+     "id": "p",
+     "emo": [
+      [
+       0,
+       "picardia",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "sostener",
+       0,
+       99,
+       {
+        "a": [
+         0.34,
+         1.02,
+         0.46
+        ]
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.6,
+       [
+        0.4,
+        -0.35
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

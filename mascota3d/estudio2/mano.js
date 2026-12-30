@@ -1,0 +1,19 @@
+// Studio 2.0 · Mano derecha articulada vista como la propia (dedos hacia el fondo), con caras y versión transparente con tendones.
+import * as THREE from 'three';import {mat,liso,cristal} from './materiales.js';const {PI,sin,cos}=Math;
+export function mano(X,{ve=false}={}){const g=X.grupo(),M=X.M,pi=ve?new THREE.MeshPhysicalMaterial({color:0xffe9da,transparent:true,opacity:.3,roughness:.15,clearcoat:1,depthWrite:false}):new THREE.MeshPhysicalMaterial({color:0xcf9670,roughness:.58,sheen:.5,sheenRoughness:.5,sheenColor:new THREE.Color(0xd09a7c)}),
+ un=new THREE.MeshPhysicalMaterial({color:0xd8a58c,roughness:.25,clearcoat:.6}),be=(r=>{const q=new THREE.SphereGeometry(1,48,32),p=q.attributes.position;for(let i=0;i<p.count;i++){const f=v=>Math.sign(v)*Math.abs(v)**.62;p.setXYZ(i,f(p.getX(i))*.47,f(p.getY(i))*.13,f(p.getZ(i))*.5)}q.computeVertexNormals();return q})();
+ const s=(m)=>{if(ve)m.castShadow=false;return m};s(M(be,pi,0,.2,.02,g));const br=M(new THREE.CapsuleGeometry(.24,1.1,10,28),ve?pi:mat('tela','#101114',{rep:[6,4],bump:2}),0,.2,1.12,g);br.rotation.x=PI/2;br.scale.set(1,1,.72);s(br);if(!ve){const pu=M(new THREE.TorusGeometry(.25,.07,14,40),mat('tela','#c4161c',{rep:[14,3],bump:3}),0,.2,.55,g);pu.scale.set(1,.72,1)}
+ const D={};const dedo=(n,x,z,L,r,ry)=>{const k=new THREE.Group();k.position.set(x,.2,z);k.rotation.order='YXZ';k.rotation.y=ry;g.add(k);let p=k;const J=[];[.44,.32,.24].forEach((q,i)=>{const j=new THREE.Group();if(i)j.position.z=-L*[.44,.32][i-1];p.add(j);const m=M(new THREE.CapsuleGeometry(r*(1-.07*i),L*q,10,22),pi,0,0,-L*q/2,j);m.rotation.x=PI/2;s(m);J.push(j);p=j});
+  const u=M(new THREE.SphereGeometry(r*.62,20,14),un,0,r*.62,-L*.2,J[2]);u.scale.set(1,.4,1.35);u.visible=!ve;
+  const ca=new THREE.Group();ca.position.set(0,r*.9,-L*.2);J[1].add(ca);const oj=[-1,1].map(q=>{const o=new THREE.Group();o.position.set(q*r*.46,r*.12,0);ca.add(o);M(new THREE.SphereGeometry(r*.44,22,16),liso('brillante',0xffffff),0,0,0,o);const pu=M(new THREE.SphereGeometry(r*.21,16,12),liso('brillante',0x101014),0,r*.3,r*.16,o);return{o,pu}});const bo=M(new THREE.TorusGeometry(r*.3,r*.075,8,20,PI),liso('mate',0x40161a),0,r*.02,r*.62,ca);bo.rotation.set(-PI/2,0,0);ca.visible=false;
+  D[n]={k,J,ca,oj,bo,r,L}};
+ dedo('indice',-.34,-.4,.92,.118,.09);dedo('medio',-.115,-.46,1.02,.122,.02);dedo('anular',.115,-.44,.94,.118,-.05);dedo('menique',.335,-.36,.74,.1,-.14);dedo('pulgar',-.42,.12,.7,.125,.95);
+ // sube: 0 plano → 1 levantado · dobla: 1 escondido debajo de la palma
+ g.d=(n,sube=0,dobla=0,tiem=0,t=0)=>{const d=D[n],q=tiem*.035*sin(t*47);d.J[0].rotation.x=-.14+.12+sube*.62-dobla*.62+q;d.J[1].rotation.x=-.05-dobla*1.95+sube*.08;d.J[2].rotation.x=-.05-dobla*.55+sube*.05};
+ g.cara=(n,v,{mx=0,mz=0,feliz=1,ab=1}={})=>{const d=D[n];d.ca.visible=v;d.oj.forEach(({o,pu})=>{o.scale.set(1,1,Math.max(.12,ab));pu.position.x=mx*d.r*.16;pu.position.z=d.r*(.1+.14*mz)});d.bo.rotation.z=feliz>0?PI:0;d.bo.position.z=d.r*(feliz>0?.58:.78)};
+ g.D=D;g.ve=ve;
+ if(ve){const or=liso('brillante',0xffc23a),ro=liso('brillante',0xe8303a),ex=liso('brillante',0x3fd0a0);g.tend={};const ln=(pts,r,m)=>M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),30,r,10),m,0,0,0,g);
+  const Y=.33;[['indice',-.34],['medio',-.115],['anular',.115],['menique',.335]].forEach(([n,x])=>{g.tend[n]=ln([[x*.28,Y,1.5],[x*.32,Y,.6],[x*.8,Y+.02,0],[x,Y+.01,-.42]],.026,or.clone());const d=D[n],b=M(new THREE.CapsuleGeometry(.021,d.L*.38,8,12),g.tend[n].material,0,d.r*.95,-d.L*.22,d.J[0]);b.rotation.x=PI/2});
+  g.lazo=[ln([[-.1,Y+.03,-.12],[.0,Y+.04,-.2],[.1,Y+.03,-.28]],.034,ro),ln([[.12,Y+.03,-.26],[.21,Y+.04,-.2],[.3,Y+.03,-.12]],.026,ro)];
+  g.extra=[ln([[-.02,Y-.03,1.5],[-.05,Y-.02,.6],[-.2,Y,.0],[-.28,Y,-.42]],.026,ex),ln([[.16,Y-.03,1.5],[.2,Y-.02,.6],[.34,Y,.0],[.39,Y,-.36]],.024,ex)]}
+ return g}

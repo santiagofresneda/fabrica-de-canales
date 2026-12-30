@@ -1,0 +1,15 @@
+*.b.js
+*.mp4
+*.wav
+*.m4a
+asr/
+*.onnx
+*.bin
+*.log
+*.seg
+*.sello
+*.info.json
+hoja_*
+revision_*
+calidad_*.json
+l_*.txt

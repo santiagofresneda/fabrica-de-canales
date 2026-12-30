@@ -1,3 +1,5 @@
+> Archivo histórico de aprendizajes. Para «Ah, por eso» lo vigente está en la tabla `estrategia` y en `sistema/MANUAL.md`; no agregar reglas aquí sin pasarlas también allá.
+
 # Manual de crecimiento: de 0 a monetizar
 
 ## Las 3 palancas (en este orden)

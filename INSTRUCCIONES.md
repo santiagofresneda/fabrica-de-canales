@@ -1,5 +1,9 @@
 # Fábrica de canales: de cero a monetizar, gratis
 
+> **¿Es el canal «Ah, por eso»?** Entonces manda `sistema/MANUAL.md` (sistema autónomo, base D1 y Studio 2.0). Lo de abajo es la guía general
+> para canales nuevos; donde se contradigan (largos, duración de 55–65 s, bitácoras de Antwork, motor de `mascota3d/estudio/`), gana el manual.
+> **Motor audiovisual recomendado para cualquier canal desde 30-dic-2026: `mascota3d/estudio2/README.md`.**
+
 > Rutas: `scripts/` y `references/` son relativas a la carpeta CARPETA que fijó el paso 0 de la skill (el repositorio
 > descargado o la copia local). Ejecuta los scripts como `python3 $CARPETA/scripts/...` o copia lo que necesites a tu carpeta de trabajo.
 
