@@ -38,10 +38,7 @@
    "voz": "Puedes hacerme desaparecer. Ahora mismo.",
    "sub": "Puedes hacerme|*desaparecer|*Ahora mismo",
    "objetivo": "Promesa imposible que se cumple en la pantalla",
-   "set": "estudio",
-   "setOp": {
-    "color": "#1f8f7f"
-   },
+   "set": "sala",
    "toma": {
     "tipo": "pm",
     "mov": "dolly_in",
@@ -325,10 +322,7 @@
    "voz": "¿Desaparecí? Si no, al final lo repetimos.",
    "sub": "¿*Desaparecí?|Si no, al final|lo *repetimos",
    "tono": 1,
-   "set": "estudio",
-   "setOp": {
-    "color": "#1f8f7f"
-   },
+   "set": "sala",
    "toma": {
     "tipo": "pp",
     "mov": "golpe",
@@ -405,18 +399,16 @@
    "n": 7,
    "voz": "¿Y por qué nunca notas ese hueco? Porque tu cerebro lo rellena… con lo que hay alrededor.",
    "sub": "¿Y por qué|nunca *notas|ese *hueco?|Porque tu *cerebro|lo *rellena…|con lo que hay|*alrededor",
-   "set": "estudio",
-   "setOp": {
-    "color": "#1f8f7f"
-   },
+   "set": "salon",
    "toma": {
     "caja": [
-     0.62,
-     2.2
+     0.72,
+     2.35
     ],
     "fov": 29,
     "mov": "dolly_in",
-    "f": 0.14
+    "f": 0.14,
+    "bl": 0.12
    },
    "sfx": [
     [
@@ -444,16 +436,14 @@
      3.9,
      0.7
     ]
-   ]
+   ],
+   "luz": "interior"
   },
   {
    "n": 8,
    "voz": "Ah, por eso: no viste un hoyo negro. Viste más fondo verde… ¡inventado!",
    "sub": "Ah, por *eso:|no viste un|hoyo *negro|Viste más|fondo *verde…|¡*inventado!",
-   "set": "estudio",
-   "setOp": {
-    "color": "#1f8f7f"
-   },
+   "set": "sala",
    "toma": {
     "tipo": "pm",
     "mov": "dolly_in",

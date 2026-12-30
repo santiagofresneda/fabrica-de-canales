@@ -60,7 +60,7 @@
    "sub": "Tienes un *dedo|que *no te va|a *obedecer",
    "objetivo": "Reto personal inmediato",
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.6,
@@ -125,7 +125,7 @@
    "sub": "*Mano en la mesa",
    "pausa": 0.04,
    "set": "sala",
-   "k": 0.55,
+   "k": 0.64,
    "toma": {
     "caja": [
      0.35,
@@ -151,7 +151,7 @@
    "sub": "*Dobla el dedo|del *medio|hacia *adentro",
    "pausa": 0.05,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.66,
@@ -179,7 +179,7 @@
    "sub": "Y los demás…|bien *pegados",
    "pausa": 0.15,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.62,
@@ -219,7 +219,7 @@
    "sub": "Sube el *índice|Fácil",
    "pausa": 0.12,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.62,
@@ -275,7 +275,7 @@
    "sub": "El *meñique…|también",
    "pausa": 0.15,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.62,
@@ -323,7 +323,7 @@
    "vel": 0.96,
    "pausa": 0.35,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.7,
@@ -349,7 +349,7 @@
    "n": 8,
    "dur": 2.3,
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.62,
@@ -417,9 +417,9 @@
   },
   {
    "n": 9,
-   "dur": 1.7,
+   "dur": 2.1,
    "set": "sala",
-   "k": 0.55,
+   "k": 0.64,
    "toma": {
     "caja": [
      0.3,
@@ -525,7 +525,8 @@
      0.95,
      0.9
     ]
-   ]
+   ],
+   "k": 0.55
   },
   {
    "n": 12,
@@ -552,7 +553,8 @@
      0.5,
      0.6
     ]
-   ]
+   ],
+   "k": 0.55
   },
   {
    "n": 13,
@@ -583,7 +585,8 @@
      1.6,
      0.4
     ]
-   ]
+   ],
+   "k": 0.55
   },
   {
    "n": 14,
@@ -619,14 +622,15 @@
      2.1,
      0.7
     ]
-   ]
+   ],
+   "k": 0.55
   },
   {
    "n": 15,
    "voz": "Ah, por eso: tu dedo no es flojo. Está mal acompañado.",
    "sub": "Ah, por *eso:|tu dedo|no es *flojo|Está *mal|*acompañado",
    "set": "sala",
-   "k": 0.62,
+   "k": 0.76,
    "toma": {
     "caja": [
      0.58,

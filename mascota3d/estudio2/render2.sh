@@ -1,6 +1,7 @@
 #!/bin/bash
 # render2.sh <video> "<nombre final>" [perfil]  → render en trozos con 2 procesos (se puede interrumpir y retomar), sonido y montaje
 set -e; cd "$(dirname "$0")"; V=$1; F=$2; P=${3:-produccion}; N=8; T0=$(date +%s)
+[ -s "$V.wav" ] && [ "$V.json" -nt "$V.sb.json" ] || [ -n "$AUDIO" ] || python3 voz2.py "$V"
 [ -f "$V.sello" ] && [ "$(cat $V.sello)" = "$(cat $V.js $V.json $V.sb.json *.js 2>/dev/null | grep -v '^$' | md5sum)$P" ] || rm -f ${V}_0?.mp4 ${V}_0?.info.json
 python3 - "$V" <<'X'
 import sys;sys.argv=['x',sys.argv[1],'nada'];import corto2;corto2.compila()

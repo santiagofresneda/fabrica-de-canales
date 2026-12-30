@@ -24,7 +24,7 @@
  "nota_critico": "ronda 1: 8/6/6/7 · ronda 2: 8/6/6/8 (pasa; se dio más tiempo y salida si no funciona)",
  "hipotesis_id": 1,
  "grupo": "retos",
- "motor_version": "2.0 / produccion / 30 fps",
+ "motor_version": "2.1 / produccion / 30 fps",
  "fuentes": "PLOS ONE 0254195; PMC8568268; Scientific American",
  "ganchos": [
   "Puedes hacerme desaparecer. Ahora mismo.",
@@ -33,5 +33,5 @@
   "Mira esta cruz y despídete de mí.",
   "Hay algo en esta pantalla que tu cerebro se está inventando."
  ],
- "notas": "Recursos nuevos: cerebro pintor, demostración calibrada de punto ciego"
+ "notas": "Recursos nuevos: ojo en corte con nervio óptico, demostrador en la parte baja, cerebro pintor"
 }

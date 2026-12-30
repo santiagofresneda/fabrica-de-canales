@@ -34,7 +34,7 @@ export function mano(X,{interna=false,piel=0xd99a72,manga='#17181d',puno='#c4161
  const A=DD.map(()=>[0,0,0,0]),tm=[0,0,0];
  // ---- interior ----
  let IN=null;if(interna){const hu=new THREE.MeshPhysicalMaterial({color:0xcbb68e,roughness:.55,clearcoat:.2,bumpMap:poros(X),bumpScale:.5});
-  const hueso=(l,ra,rb,p,cab=1)=>{const c=.5*(ra+rb)*.56,q=X.torno([[0,0],[ra*.62,.0],[ra*.98,l*.05],[ra*.9,l*.13],[c,l*.32],[c*.94,l*.55],[rb*.72,l*.8],[rb*.94,l*.9],[rb*.8*cab,l*.98],[0,l]].reverse().map(([a,z])=>[a,z]),28),m=M(q,hu,0,0,0,p);m.rotation.x=-PI/2;m.scale.set(1,1,.86);return m};
+  const hueso=(l,ra,rb,p,cab=1)=>{const c=.5*(ra+rb)*.56,q=X.torno([[0,0],[ra*.62,.0],[ra*.98,l*.05],[ra*.9,l*.13],[c,l*.32],[c*.94,l*.55],[rb*.72,l*.8],[rb*.94,l*.9],[rb*.8*cab,l*.98],[0,l]],28),m=M(q,hu,0,0,0,p);m.rotation.x=-PI/2;m.scale.set(1,1,.86);return m};
   DD.forEach(d=>{const J=E[d.n].J,f=d.n==='pulgar';d.L.forEach((l,i)=>{if(f&&i===2)return;const u=(f?i===1:i===2);const m=hueso(l*(u?.86:.95),d.R[i]*.62,d.R[i+1]*(u?.42:.6),J[i],u?.8:1);m.position.z=-l*.025});
    const o=f?new THREE.Vector3(-.17,-.07,.5):new THREE.Vector3(d.m[0]*.5,.0,.42),e=new THREE.Vector3(...d.m),l=o.distanceTo(e),c=new THREE.Group();c.position.copy(o);c.lookAt(e.x+(o.x-e.x)*2,e.y+(o.y-e.y)*2,e.z+(o.z-e.z)*2);g.add(c);c.up.set(0,1,0);const h=hueso(l*.96,.085,d.R[0]*.68,c)});
   [[-.13,.0,.5,.075,.06,.07],[-.03,.015,.49,.07,.06,.075],[.06,.01,.5,.062,.06,.07],[.145,-.005,.5,.065,.055,.065],[-.1,-.01,.62,.08,.06,.065],[.0,.0,.63,.07,.06,.065],[.09,-.005,.62,.062,.055,.06],[.13,-.06,.59,.04,.035,.04]].forEach(([x,y,z,a,b2,c])=>{const m=M(new THREE.SphereGeometry(1,26,18),hu,x,y,z,g);m.scale.set(a,b2,c)});

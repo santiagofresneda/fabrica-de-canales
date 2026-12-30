@@ -1,5 +1,5 @@
 {
- "titulo": "Hay un dedo que NO te va a obedecer",
+ "titulo": "Tienes un dedo que no te va a obedecer",
  "descripcion": "Haz la prueba en la mesa y mira qué dedo se queda pegado.\nFuentes: anatomía de los tendones extensores, PMC4461641; W. S. Forbes, «The liberating of the ring finger, in musicians» (1884), Biblioteca Nacional de Medicina de EE. UU.\n#Shorts #curiosidades #cuerpohumano",
  "tema": "El dedo anular que no se levanta",
  "categoria": "Cuerpo humano",
@@ -9,9 +9,9 @@
  "primera_frase": "Tienes un dedo que no te va a obedecer.",
  "tipo_gancho": "reto con promesa",
  "primer_fotograma": "Reto personal inmediato",
- "duracion_s": 29.1,
+ "duracion_s": 33.3,
  "palabras": 91,
- "escenas": 10,
+ "escenas": 16,
  "formato_visual": "Studio 2.0 · personaje 3D",
  "voz": "em_alex",
  "musica": "curiosidad, suspenso, ciencia, descubrimiento, comedia",
@@ -24,7 +24,7 @@
  "nota_critico": "ronda 1: 8/7/6/8 · ronda 2: 8/6/7/8 (pasa; se quitó la frase de 1884 y se aclaró la instrucción)",
  "hipotesis_id": 1,
  "grupo": "retos",
- "motor_version": "2.0 / produccion / 30 fps",
+ "motor_version": "2.1 / produccion / 30 fps",
  "fuentes": "PMC4461641; Forbes 1884 (NLM)",
  "ganchos": [
   "Tienes un dedo que no te va a obedecer.",
@@ -33,5 +33,5 @@
   "Pon la mano en la mesa: uno de tus dedos te va a fallar.",
   "Hace más de cien años operaban a los pianistas por este dedo."
  ],
- "notas": "Recursos nuevos: mano articulada con caras y versión transparente con tendones, piano"
+ "notas": "Recursos nuevos: mano anatómica con falanges, huesos y tendones; escritorio con utilería; ayudante cómico"
 }

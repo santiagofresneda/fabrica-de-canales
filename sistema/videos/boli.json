@@ -24,7 +24,7 @@
  "nota_critico": "ronda 1: 6/5/7/6 · ronda 2: 6/6/8/7 (gancho bajo 7: se usó la frase que propuso el crítico y se quitó la norma; sin tercera ronda)",
  "hipotesis_id": 1,
  "grupo": "historias",
- "motor_version": "2.0 / produccion / 30 fps",
+ "motor_version": "2.1 / produccion / 30 fps",
  "fuentes": "ISO 11540; BS 7272; Snopes; Mental Floss",
  "ganchos": [
   "Este huequito te puede salvar la vida. Y lo muerdes todos los días.",
@@ -33,5 +33,5 @@
   "¿Muerdes la tapa? Alguien ya contaba con eso.",
   "La tapa de tu bolígrafo está rota a propósito."
  ],
- "notas": "Recursos nuevos: tapa y bolígrafo, garganta en corte con partículas de aire, medidor"
+ "notas": "Recursos nuevos: vía respiratoria anatómica, tapa y bolígrafo"
 }
