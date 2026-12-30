@@ -1,12 +1,472 @@
-{"titulo":"Puedes hacerme desaparecer. Ahora mismo","voces":"em_alex","vel":1.08,"inicio":0.15,"final":0.1,"semilla":5,
-"musica":[[0,"curiosidad"],[1,"suspenso"],[4,"comedia"],[5,"ciencia"],[7,"descubrimiento"],[8,"curiosidad"]],"ambiente":[],
-"planos":[
-{"n":1,"voz":"Puedes hacerme desaparecer. Ahora mismo.","sub":"Puedes hacerme|*desaparecer|*Ahora mismo","objetivo":"Promesa imposible que se cumple en la pantalla","set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"tipo":"pm","mov":"dolly_in","f":0.12},"actores":[{"id":"p","habla":true,"emo":[[0,"picardia",1]],"acc":[["senalar",0,1.3,{"a":[0.2,1.55,0.7]}],["encoger",1.4]]}],"sfx":[["brillo",0.7,0.6]]},
-{"n":2,"voz":"Tápate el ojo izquierdo. Y mira solo la cruz.","sub":"Tápate el|ojo *izquierdo|Y mira|solo la *cruz","pausa":0.2,"set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"caja":[8.1,12.3],"fov":26,"mov":"quieta","bl":0},"actores":[{"id":"p","esc":0.4,"emo":[[0,"felicidad",0.8]],"acc":[["taparOjos",0,0.01]]}],"sfx":[["fiu",0,0.7],["pop",1.7,0.9]]},
-{"n":3,"voz":"Aleja el celular… y acércalo despacito, sin dejar de mirar la cruz.","sub":"*Aleja el celular…|y *acércalo|despacito,|sin dejar de|mirar la *cruz","vel":0.95,"pausa":0.15,"set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"caja":[8.1,12.3],"fov":26,"mov":"quieta","bl":0},"actores":[{"id":"p","esc":0.4,"emo":[[0,"felicidad",0.8]],"acc":[["saludar",0]]}],"sfx":[["suspenso",2,0.6,1.4]]},
-{"n":4,"voz":"Cuando yo desaparezca… para ahí.","sub":"Cuando yo|*desaparezca…|*para ahí","vel":0.92,"pausa":2.4,"set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"caja":[8.1,12.3],"fov":26,"mov":"quieta","bl":0},"actores":[{"id":"p","esc":0.4,"emo":[[0,"felicidad",1]],"acc":[["saludar",0]]}],"sfx":[["tic",2.2,0.6],["tic",2.9,0.6],["tic",3.6,0.6]]},
-{"n":5,"voz":"¿Me viste? No, ¿cierto?","sub":"¿Me *viste?|No, ¿cierto?","tono":1,"set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"tipo":"pp","mov":"golpe","f":0.2},"actores":[{"id":"p","habla":true,"emo":[[0,"felicidad",1],[0.8,"picardia",1,0.2]],"acc":[["cuartaPared",0]]}],"sfx":[["risa",0.9,0.4]]},
-{"n":6,"voz":"Por ahí salen los cables de tu ojo hacia el cerebro. Y justo ahí… no hay con qué ver.","sub":"Por ahí *salen|los *cables de tu ojo|hacia el cerebro|Y justo *ahí…|no hay con|qué *ver","set":"cuerpo","toma":{"caja":[0.75,2.75],"fov":27,"az":-0.5,"mov":"orbita","f":0.5,"bl":0.4},"sfx":[["fiu",0.1,0.5],["brillo",0.8,0.5],["golpe",3.0,0.7]]},
-{"n":7,"voz":"¿Y por qué nunca notas ese hueco? Porque tu cerebro lo rellena… con lo que hay alrededor.","sub":"¿Y por qué|nunca *notas|ese *hueco?|Porque tu *cerebro|lo *rellena…|con lo que hay|*alrededor","set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"caja":[0.35,2.5],"fov":29,"mov":"dolly_in","f":0.08},"sfx":[["boing",0.4,0.5],["tela",2.3,0.8],["tela",2.8,0.8],["tela",3.3,0.8],["brillo",3.9,0.7]]},
-{"n":8,"voz":"Ah, por eso: no viste un hoyo negro. Viste más fondo verde… ¡inventado!","sub":"Ah, por *eso:|no viste un|hoyo *negro|Viste más|fondo *verde…|¡*inventado!","set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"tipo":"pm","mov":"dolly_in","f":0.14},"actores":[{"id":"p","habla":true,"emo":[[0,"descubrimiento",1],[2.5,"sorpresa",0.9,0.2]],"acc":[["descubrir",0,1.3],["explicar",1.4]]}],"fx":[["estrellas",0.1,{}]],"sfx":[["ahporeso",0,0.9]]},
-{"n":9,"voz":"¿Otra vez? Mira la cruz.","sub":"¿Otra *vez?|Mira la *cruz","set":"estudio","setOp":{"color":"#1f8f7f"},"toma":{"caja":[8.1,12.3],"fov":26,"mov":"quieta","bl":0},"actores":[{"id":"p","esc":0.4,"emo":[[0,"picardia",1]],"acc":[["saludar",0]]}],"sfx":[["fiu",0,0.6]]}]}
+{
+ "titulo": "Puedes hacerme desaparecer. Ahora mismo",
+ "voces": "em_alex",
+ "vel": 1.08,
+ "inicio": 0.15,
+ "final": 0.1,
+ "semilla": 5,
+ "musica": [
+  [
+   0,
+   "curiosidad"
+  ],
+  [
+   1,
+   "suspenso"
+  ],
+  [
+   4,
+   "comedia"
+  ],
+  [
+   5,
+   "ciencia"
+  ],
+  [
+   7,
+   "descubrimiento"
+  ],
+  [
+   8,
+   "curiosidad"
+  ]
+ ],
+ "ambiente": [],
+ "planos": [
+  {
+   "n": 1,
+   "voz": "Puedes hacerme desaparecer. Ahora mismo.",
+   "sub": "Puedes hacerme|*desaparecer|*Ahora mismo",
+   "objetivo": "Promesa imposible que se cumple en la pantalla",
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.12
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "emo": [
+      [
+       0,
+       "picardia",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "senalar",
+       0,
+       1.3,
+       {
+        "a": [
+         0.2,
+         1.55,
+         0.7
+        ]
+       }
+      ],
+      [
+       "encoger",
+       1.4
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "brillo",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "voz": "Tápate el ojo izquierdo. Y mira solo la cruz.",
+   "sub": "Tápate el|ojo *izquierdo|Y mira|solo la *cruz",
+   "pausa": 0.2,
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "caja": [
+     8.1,
+     12.3
+    ],
+    "fov": 26,
+    "mov": "quieta",
+    "bl": 0
+   },
+   "actores": [
+    {
+     "id": "p",
+     "esc": 0.4,
+     "emo": [
+      [
+       0,
+       "felicidad",
+       0.8
+      ]
+     ],
+     "acc": [
+      [
+       "taparOjos",
+       0,
+       0.01
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "fiu",
+     0,
+     0.7
+    ],
+    [
+     "pop",
+     1.7,
+     0.9
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "voz": "Estira el brazo. Ahora acerca el celular… lento, sin soltar la cruz.",
+   "sub": "*Estira el brazo|Ahora *acerca|el celular…|*lento, sin soltar|la *cruz",
+   "vel": 0.95,
+   "pausa": 0.15,
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "caja": [
+     8.1,
+     12.3
+    ],
+    "fov": 26,
+    "mov": "quieta",
+    "bl": 0
+   },
+   "actores": [
+    {
+     "id": "p",
+     "esc": 0.4,
+     "emo": [
+      [
+       0,
+       "felicidad",
+       0.8
+      ]
+     ],
+     "acc": [
+      [
+       "saludar",
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "suspenso",
+     2,
+     0.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "voz": "Cuando yo desaparezca… para ahí.",
+   "sub": "Cuando yo|*desaparezca…|*para ahí",
+   "vel": 0.92,
+   "pausa": 3.4,
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "caja": [
+     8.1,
+     12.3
+    ],
+    "fov": 26,
+    "mov": "quieta",
+    "bl": 0
+   },
+   "actores": [
+    {
+     "id": "p",
+     "esc": 0.4,
+     "emo": [
+      [
+       0,
+       "felicidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "saludar",
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "tic",
+     2.2,
+     0.6
+    ],
+    [
+     "tic",
+     3.1,
+     0.6
+    ],
+    [
+     "tic",
+     4.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "voz": "¿Desaparecí? Si no, al final lo repetimos.",
+   "sub": "¿*Desaparecí?|Si no, al final|lo *repetimos",
+   "tono": 1,
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "tipo": "pp",
+    "mov": "golpe",
+    "f": 0.2
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "emo": [
+      [
+       0,
+       "felicidad",
+       1
+      ],
+      [
+       0.8,
+       "picardia",
+       1,
+       0.2
+      ]
+     ],
+     "acc": [
+      [
+       "cuartaPared",
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "risa",
+     0.9,
+     0.4
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "voz": "Por ahí salen los cables de tu ojo hacia el cerebro. Y justo ahí… no ves nada.",
+   "sub": "Por ahí *salen|los *cables de tu ojo|hacia el cerebro|Y justo *ahí…|no ves *nada",
+   "set": "cuerpo",
+   "toma": {
+    "caja": [
+     0.75,
+     2.75
+    ],
+    "fov": 27,
+    "az": -0.5,
+    "mov": "orbita",
+    "f": 0.5,
+    "bl": 0.4
+   },
+   "sfx": [
+    [
+     "fiu",
+     0.1,
+     0.5
+    ],
+    [
+     "brillo",
+     0.8,
+     0.5
+    ],
+    [
+     "golpe",
+     3.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "voz": "¿Y por qué nunca notas ese hueco? Porque tu cerebro lo rellena… con lo que hay alrededor.",
+   "sub": "¿Y por qué|nunca *notas|ese *hueco?|Porque tu *cerebro|lo *rellena…|con lo que hay|*alrededor",
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "caja": [
+     0.35,
+     2.5
+    ],
+    "fov": 29,
+    "mov": "dolly_in",
+    "f": 0.08
+   },
+   "sfx": [
+    [
+     "boing",
+     0.4,
+     0.5
+    ],
+    [
+     "tela",
+     2.3,
+     0.8
+    ],
+    [
+     "tela",
+     2.8,
+     0.8
+    ],
+    [
+     "tela",
+     3.3,
+     0.8
+    ],
+    [
+     "brillo",
+     3.9,
+     0.7
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "voz": "Ah, por eso: no viste un hoyo negro. Viste más fondo verde… ¡inventado!",
+   "sub": "Ah, por *eso:|no viste un|hoyo *negro|Viste más|fondo *verde…|¡*inventado!",
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.14
+   },
+   "actores": [
+    {
+     "id": "p",
+     "habla": true,
+     "emo": [
+      [
+       0,
+       "descubrimiento",
+       1
+      ],
+      [
+       2.5,
+       "sorpresa",
+       0.9,
+       0.2
+      ]
+     ],
+     "acc": [
+      [
+       "descubrir",
+       0,
+       1.3
+      ],
+      [
+       "explicar",
+       1.4
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "estrellas",
+     0.1,
+     {}
+    ]
+   ],
+   "sfx": [
+    [
+     "ahporeso",
+     0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "voz": "¿Otra vez? Mira la cruz.",
+   "sub": "¿Otra *vez?|Mira la *cruz",
+   "set": "estudio",
+   "setOp": {
+    "color": "#1f8f7f"
+   },
+   "toma": {
+    "caja": [
+     8.1,
+     12.3
+    ],
+    "fov": 26,
+    "mov": "quieta",
+    "bl": 0
+   },
+   "actores": [
+    {
+     "id": "p",
+     "esc": 0.4,
+     "emo": [
+      [
+       0,
+       "picardia",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "saludar",
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "fiu",
+     0,
+     0.6
+    ]
+   ]
+  }
+ ]
+}

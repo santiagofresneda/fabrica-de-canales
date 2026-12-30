@@ -25,7 +25,7 @@ class Subt:
     def pinta(s,im,t):
         for b in s.L:
             if not b['a']-.02<=t<b['b']:continue
-            ws=b['w'];tam=96;f=fuente(int(tam*s.k));sp=.31*tam*s.k;mx=.84*s.W
+            ws=b['w'];tam=96;f=fuente(int(tam*s.k));sp=.4*tam*s.k;mx=.84*s.W
             def parte(f):
                 ls=[[]];an=0
                 for w in ws:
@@ -35,7 +35,7 @@ class Subt:
                 return ls
             ls=parte(f)
             while len(ls)>2 or any(f.getlength(w[0])>mx for w in ws):
-                tam-=6;f=fuente(int(tam*s.k));sp=.31*tam*s.k;ls=parte(f)
+                tam-=6;f=fuente(int(tam*s.k));sp=.4*tam*s.k;ls=parte(f)
             sal=min(1,max(0,(b['b']-t)/.07));y0=s.H*b.get('y',s.Y)-(len(ls)-1)*tam*.6*s.k
             for i,l in enumerate(ls):
                 tot=sum(f.getlength(w[0]) for w in l)+sp*(len(l)-1);x=s.W/2-tot/2

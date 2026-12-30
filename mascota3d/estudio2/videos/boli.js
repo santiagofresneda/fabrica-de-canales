@@ -18,7 +18,6 @@ const v={T:J.T,dur:J.dur,palabras:J.palabras,hdri:['lobby','studio','lab','sunse
  1:(h,q,t)=>boca(t1,.012*sin(t*13),PI/2+.09*sin(t*13)),2:(h,q,t)=>{if(h<1.78)boca(t1,.012*sin(t*13)+(h>.9?.02*sin(t*30):0),PI/2+.09*sin(t*13),-.5*suave((h-1.66)/.12))},
  3:(h,q,t)=>gar(h,t,t2,false,suave(lim(h/.95))**2),4:(h,q,t)=>gar(h,t,t1,true,1),
  5:(h,q,t)=>E.d.toma(t1,1,[0,.05,.05],[0,0,0],.6),
- 6:(h,q,t)=>{const k=rebote(lim((h-.5)/1.9))*.8,a=PI*1.2-k*10*PI*.14/1;X.pon(med,.42,1.75,-.1,1.0,0,-.12);ag.rotation.z=a+.03*sin(t*31);const z=X.pop(h,2.5,.3);X.pon(oc,.3,1.0,.15,1.4*z);X.pon(li,.3,.84,.15,.78*z)},
- 7:(h,q,t)=>{if(h<2.6)p.toma(t1,1,[0,.12,.05],[.2,0,.1],.6);else boca(t1,.012*sin(t*13),PI/2+.09*sin(t*13))},
- 8:(h,q,t)=>{const c=Math.max(0,h-.72);boca(t1,-4.6*c*c,PI/2+5*c,.6*c)}};
+ 6:(h,q,t)=>{if(h<2.6)p.toma(t1,1,[0,.12,.05],[.2,0,.1],.6);else boca(t1,.012*sin(t*13),PI/2+.09*sin(t*13))},
+ 7:(h,q,t)=>{const c=Math.max(0,h-.72);boca(t1,-4.6*c*c,PI/2+5*c,.6*c)}};
  return SB.planos.map((P,i)=>X.dirige(P,{anima:A[i]}))}};arrancar(v);
