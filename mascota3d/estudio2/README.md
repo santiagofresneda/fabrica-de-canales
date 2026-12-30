@@ -12,6 +12,8 @@ python3 calidad.py clave "Short - Nombre.mp4" # control del archivo terminado
 Render: 15–35 min por Short con 2 núcleos y sin tarjeta gráfica. Uno a la vez, en segundo plano. `AUDIO=archivo.m4a` conserva un audio ya hecho.
 Ejemplos completos para copiar: `videos/` (dedo, punto, boli, helado_b). Copia los dos archivos de un ejemplo a esta carpeta y cámbialos.
 
+`calidad.py` rechaza: tamaño distinto de 1080×1920, detalle de imagen reescalada, negros, volumen, voz tapada, blanco quemado, composición igual > 5 s, reto sin tiempo, parecido con otro video y acabado < 60 % de Helado B (`referencia_helado_b.json`).
+
 ## Storyboard (`clave.sb.json`) = lo que se renderiza
 Raíz: `voces, vel, inicio, final, semilla, musica:[[plano,"curiosidad"]], ambiente:[[plano,"cocina"]], planos:[]`.
 Plano: `voz` (o `dur` si no habla), `sub` (`|` corta, `*palabra` resalta, `{frio|rapido|crece|chico}`), `vel, tono, pausa, objetivo, set, setOp, luz, toma, actores, fx, sfx`.
@@ -23,12 +25,15 @@ Plano: `voz` (o `dur` si no habla), `sub` (`|` corta, `*palabra` resalta, `{frio
 - **Acciones (~40)**: caminar caminarHacia correr saltar tropezar caerse levantarse sentarse agacharse mirarAlrededor mirarCamara senalar pensar rascarse sorprenderse asustarse reir frustrarse celebrar levantar empujar jalar morder beber dormir despertarse inspeccionar abrirPuerta herramienta descubrir cuartaPared saludar contar taparOjos taparNariz sujetarCabeza explicar encoger sostener paralizado.
 - **Escenarios (19)**: cocina heladeria sala habitacion bano laboratorio consultorio oficina calle parque supermercado restaurante salon bosque playa gimnasio estudio(setOp.color) boca cuerpo.
 - **Luces**: manana mediodia atardecer noche interior laboratorio hospital misterio dramatica comica frio cuerpo descubrimiento tormenta…
-- **Ciencia**: cabezaTransparente neurona ojoCorte ondas pulmones estomago; `mano.js`: mano articulada con caras y versión transparente con tendones.
+- **Ciencia**: cabezaTransparente neurona ojoCorte ondas pulmones estomago.
 - **Efectos**: escarcha onda estrellas vaho polvo haces confeti nieve destello velo calor vineta pulso.
 - **Sonidos**: paso golpe pop fiu subida mordida masticar hielo latido zumbido chispa boing error brillo suspenso tela puerta agua cristal tic teclas risa **ahporeso** (firma del canal). Música: curiosidad suspenso comedia ciencia descubrimiento silencio…
+- **Anatomía esculpida** (malla continua hecha con `esculpe_*.py`): `mano.js` (falanges articuladas, uñas, huesos, tendones, bandas, `apoya`, `dedo`, `cara`, `fuerza`), `respira.js` (laringe, tráquea con anillos en C, bronquios, pulmones por lóbulos, `aire`, `respira`), `ojo.js` (corte con retina, vasos, fibras y nervio óptico, `senal`).
+- **Utilería**: `mesa.js` (escritorio con taza, libros, lápices, planta y lámpara: `coloca`).
 Cada pieza nueva se agrega aquí y en el archivo que le toca, para reutilizarla.
 
 ## Trampas conocidas
+Un ayudante pequeño sobre la mesa se descuadra con facilidad: con `az` negativo lo cercano se corre a la derecha; ajusta x en la hoja. Para ver una mano de frente gira la mano (`ry=PI`), no la cámara: el cuarto no tiene pared detrás.
 Superficies horizontales grandes se queman: baja todas las luces (ver `baja()` en dedo.js) o usa colores más oscuros. `X.torno` lleva el perfil de arriba hacia abajo por fuera; al revés sale volteado. No edites los archivos del motor mientras hay un render en marcha. Un personaje ocupa ~0,9 de ancho: dos necesitan x = ±0,5.
 
 ## Perfiles y medidas (2 núcleos, sin GPU)

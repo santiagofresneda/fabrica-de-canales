@@ -32,6 +32,18 @@ Papeles separados; **quien crea no aprueba**:
 7. *Control de calidad*: `calidad.py` sobre el MP4 terminado + mirar `revision_<clave>.jpg`. Si el problema es de sonido, `remezcla.sh` lo arregla sin volver a renderizar. Hasta 3 arreglos; si no pasa, no se publica. Nota mínima 80.
 8. *Publicador*: ver abajo. Ficha en `sistema/videos/`, `python3 sistema/fichas.py`, commit y push.
 
+## Dirección y acabado (obligatorio desde 30-dic-2026)
+Referencia mínima: **Helado B** (`videos/helado_b.*`). Antes de renderizar en producción, el director responde por escrito en el storyboard (`objetivo`) y revisa en la hoja:
+1. **Cuerpo**: en primer plano, solo modelos anatómicos (`mano.js`, `respira.js`, `ojo.js`, `ciencia.js`). Si falta uno, se esculpe (ver `esculpe_*.py`) y queda en la biblioteca. Las articulaciones giran; nada se encoge ni desaparece.
+2. **Demostración**: vista propia desde arriba + lateral + frontal. Que se entienda sin sonido.
+3. **Explicación**: capas transparentes, estructuras con volumen y algo que se mueva por dentro (tendón que tira, aire que pasa, señal que viaja). Fuente anatómica en la ficha.
+4. **Ritmo visual**: cambia ángulo, tamaño o acción cada 2–4 s; 5 s es el límite.
+5. **Humor**: el personaje ayuda, estorba o sufre dentro de la demostración, no solo al final.
+6. **Cuadro lleno**: escenario amueblado, utilería cerca de cámara (`mesa.js`), fondo desenfocado. Luz: `k` en el plano baja todas las luces sobre mesas.
+7. **Reto**: `reto:{planos,segundos}` con ≥ 4 s y cuenta visible.
+8. **Resolución**: se renderiza a 1080×1920 reales. El chat reduce los videos que muestra: para evaluar, usar el archivo de la rama `entregas`.
+Un segundo par de ojos: subagente que recibe `revision_<clave>.jpg` y la de Helado B y dice cuál se ve más pobre y por qué; si pierde la nueva, se corrige.
+
 ## PUBLICAR
 Subir el MP4: `sistema/subir.sh <clave> "<archivo.mp4>"` → URL pública gratis en la rama `entregas` (Antwork llegó a su tope de 1 GB: no usarlo). Para Buffer: `upload_asset(url)` con esa URL y esperar a que esté lista. Fila en `cola`: clave, titulo (≤ 60, abre curiosidad, no da la respuesta), descripcion (2 líneas + fuentes + #Shorts), url_mp4, bytes, sha256, programado_utc (12:30 UTC = 7:30 Bogotá), estado 'aprobado'.
 - **Si `config.google_estado` = 'conectado'**: via='youtube_api'. El motor sube, evita duplicados, reintenta 3 veces y verifica que quedó público. No la pongas también en Buffer.

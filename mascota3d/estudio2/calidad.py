@@ -7,6 +7,20 @@ AQ=os.path.dirname(os.path.abspath(__file__))
 def corre(*c):r=subprocess.run(c,capture_output=True,text=True);return r.stdout+r.stderr
 def huella(im):
     g=cv2.resize(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(17,16),interpolation=cv2.INTER_AREA);return ''.join('1' if x else '0' for x in (g[:,1:]>g[:,:-1]).ravel())
+def nitidez(ims):
+    """energía del detalle más fino frente al detalle medio (dB). Un reescalado desde 720p baja de -27; desde 512p, de -31"""
+    r=[]
+    for im in ims:
+        g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)[:int(im.shape[0]*.68)].astype(np.float32);g-=cv2.GaussianBlur(g,(0,0),8);F=np.abs(np.fft.fftshift(np.fft.fft2(g*np.outer(np.hanning(g.shape[0]),np.hanning(g.shape[1])))))**2
+        y,x=np.indices(F.shape);R=np.hypot((y-F.shape[0]/2)/F.shape[0],(x-F.shape[1]/2)/F.shape[1]);r.append(10*np.log10((F[(R>.27)&(R<.42)].mean()+1e-6)/(F[(R>.04)&(R<.12)].mean()+1e-6)))
+    return float(np.median(r))
+def acabado(ims):
+    """medidas de acabado para comparar con la referencia: detalle, contraste, riqueza de color y planos llenos"""
+    d=[];c=[];k=[];v=[]
+    for im in ims:
+        a=cv2.resize(im,(270,480),interpolation=cv2.INTER_AREA)[:340];g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY).astype(np.float32);G=np.hypot(cv2.Sobel(g,cv2.CV_32F,1,0),cv2.Sobel(g,cv2.CV_32F,0,1));d.append(G.mean());c.append(g.std())
+        L=cv2.cvtColor(a,cv2.COLOR_BGR2LAB).astype(np.float32);k.append(np.hypot(L[...,1].std(),L[...,2].std()));v.append((cv2.blur(G,(31,31))>6).mean())
+    return dict(detalle=float(np.mean(d)),contraste=float(np.mean(c)),color=float(np.mean(k)),lleno=float(np.mean(v)))
 def revisa(V,mp4,asr=True):
     E,A,D=[],[],{};J=json.load(open(V+'.json')) if os.path.exists(V+'.json') else {}
     P=json.loads(corre('ffprobe','-v','quiet','-print_format','json','-show_streams','-show_format',mp4));vs=[s for s in P['streams'] if s['codec_type']=='video'];au=[s for s in P['streams'] if s['codec_type']=='audio']
@@ -37,6 +51,37 @@ def revisa(V,mp4,asr=True):
     elif m[1]>.14:A.append(f'mucho blanco ({m[1]:.0%}) en {m[0]:.1f} s')
     dif=[float(cv2.absdiff(cv2.resize(a[1],(108,192)),cv2.resize(b[1],(108,192))).mean()) for a,b in zip(F,F[1:])];D['movimiento']=round(float(np.median(dif)),1)
     if D['movimiento']<2:A.append('muy poco movimiento entre planos')
+    SB=json.load(open(V+'.sb.json')) if os.path.exists(V+'.sb.json') else {}
+    nt=nitidez([im for _,im in F[2::4]]);D['nitidez_dB']=round(nt,1)
+    if nt<-27.5:E.append(f'el detalle fino es de una imagen reescalada ({nt:.1f} dB): renderizar de verdad a 1080x1920')
+    # composición: tramos en los que el cuadro casi no cambia
+    c=cv2.VideoCapture(mp4);Q=[];paso=max(1,round((n/dur)/4))
+    for i in range(n):
+        if not c.grab():break
+        if i%paso==0:
+            ok,im=c.retrieve();q=cv2.resize(im[:int(im.shape[0]*.7)],(24,30),interpolation=cv2.INTER_AREA);q=cv2.cvtColor(q,cv2.COLOR_BGR2LAB).astype(np.float32);Q.append((i/(n/dur),q))
+    ex=[]
+    for i in SB.get('estatico_ok',[]):ex.append(J['T'][i-1][:2])
+    ini=Q[0];peor=(0,0)
+    for t,q in Q[1:]+[(dur,Q[0][1]*0-99)]:
+        if np.abs(q-ini[1]).mean()>9.5:
+            l=t-ini[0];lib=sum(max(0,min(t,b+.6)-max(ini[0],a)) for a,b in ex)
+            if l-lib>peor[0]:peor=(l-lib,ini[0])
+            ini=(t,q)
+    D['composicion_max_s']=round(peor[0],1)
+    if peor[0]>5:E.append(f'la misma composición dura {peor[0]:.1f} s (desde {peor[1]:.1f} s): cambiar de ángulo, tamaño o acción')
+    elif peor[0]>3.8:A.append(f'composición muy parecida durante {peor[0]:.1f} s (desde {peor[1]:.1f} s)')
+    # retos: tiempo real para que la persona lo haga
+    R=SB.get('reto')
+    if R and J.get('T'):
+        k=R['planos'];w=[z for z in J['palabras'] if J['T'][k[0]-1][0]-.05<=z[1]<J['T'][k[0]-1][1]];lb=(J['T'][k[-1]][0] if k[-1]<len(J['T']) else dur)-(w[-1][2] if w else J['T'][k[0]-1][0]);D['tiempo_reto_s']=round(lb,1)
+        if lb<R.get('segundos',4)-.15:E.append(f"solo hay {lb:.1f} s para hacer el reto (mínimo {R.get('segundos',4)})")
+    # acabado frente a la referencia mínima (Helado B)
+    ac=acabado([im for _,im in F]);D['acabado']={k:round(v,2) for k,v in ac.items()};rf=os.path.join(AQ,'referencia_helado_b.json')
+    if V=='helado_b':json.dump(dict(ac,nitidez_dB=nt),open(rf,'w'))
+    elif os.path.exists(rf):
+        b=json.load(open(rf));bajo=[(k,ac[k]/b[k]) for k in ac if ac[k]<b[k]*.8]
+        for k,q in bajo:(E if q<.6 else A).append(f'{k}: {q:.0%} de la referencia Helado B')
     # cabezas: posición proyectada que deja el motor por fotograma
     cort={}
     for f in sorted(glob.glob(V+'_0?.info.json')):
