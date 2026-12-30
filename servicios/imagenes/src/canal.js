@@ -60,8 +60,8 @@ async function subir(env, tk, v) {
   const largo = parseInt(origen.headers.get("content-length") || v.bytes || 0, 10);
   if (!largo) throw new Error("El MP4 no informa su tamaño");
   if (v.bytes && largo !== v.bytes) throw new Error(`El MP4 pesa ${largo} y se aprobó con ${v.bytes}`);
-  const meta = { snippet: { title: v.titulo.slice(0, 100), description: v.descripcion + "\n\nref:" + v.clave, tags: v.etiquetas ? JSON.parse(v.etiquetas) : undefined, categoryId: "27", defaultLanguage: "es", defaultAudioLanguage: "es" }, status: { privacyStatus: "public", selfDeclaredMadeForKids: false, embeddable: true } };
-  const ini = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": "application/json; charset=UTF-8", "x-upload-content-length": String(largo), "x-upload-content-type": "video/mp4" }, body: JSON.stringify(meta) });
+  const meta = { snippet: { title: v.titulo.slice(0, 100), description: v.descripcion + "\n\nref:" + v.clave, tags: v.etiquetas ? JSON.parse(v.etiquetas) : undefined, categoryId: "27", defaultLanguage: "es", defaultAudioLanguage: "es" }, status: { privacyStatus: "public", selfDeclaredMadeForKids: false, embeddable: true }, paidProductPlacementDetails: { hasPaidProductPlacement: false } };
+  const ini = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,paidProductPlacementDetails", { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": "application/json; charset=UTF-8", "x-upload-content-length": String(largo), "x-upload-content-type": "video/mp4" }, body: JSON.stringify(meta) });
   if (!ini.ok) throw new Error("Inicio de subida " + ini.status + ": " + (await ini.text()).slice(0, 300));
   const paso = new FixedLengthStream(largo);
   const envio = origen.body.pipeTo(paso.writable);
@@ -83,6 +83,11 @@ export async function publicar(env, tk) {
         env.DB.prepare("UPDATE cola SET estado='publicado', publicado_utc=?, verificado_utc=?, error=NULL, actualizado=datetime('now') WHERE clave=?").bind(it.snippet.publishedAt, iso(), v.clave),
         env.DB.prepare("UPDATE videos SET youtube_id=?, url=?, publicado_utc=?, titulo=? WHERE clave=?").bind(v.youtube_id, "https://www.youtube.com/shorts/" + v.youtube_id, it.snippet.publishedAt, it.snippet.title, v.clave)]);
       await poner(env, "api_publica_verificada", iso());
+      if (v.miniatura_url) try { // YouTube acepta miniatura propia en Shorts por la API desde nov-2026
+        const m = await fetch(v.miniatura_url);
+        const r = await fetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + v.youtube_id, { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": m.headers.get("content-type") || "image/jpeg" }, body: await m.arrayBuffer() });
+        if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+      } catch (e) { await anotar(env, "miniatura", v.clave + ": " + e.message); }
     } else if (!it || ["failed", "rejected", "deleted"].includes(it.status.uploadStatus) || it.status.privacyStatus !== "public") {
       if (Date.now() - Date.parse(v.bloqueo_utc) > 36e5) {
         await env.DB.prepare("UPDATE cola SET estado='error', error=?, actualizado=datetime('now') WHERE clave=?").bind("No quedó público: " + (it ? it.status.uploadStatus + "/" + it.status.privacyStatus : "no existe"), v.clave).run();
@@ -155,6 +160,24 @@ async function analitica(env, tk) {
       .bind(v.youtube_id, n, (Date.now() - Date.parse(v.publicado_utc)) / 36e5, d0, hoy, ...x, s.r3, s.r5, s.r10, s.r15, s.final, JSON.stringify(tra), JSON.stringify(pai), JSON.stringify(cur)).run();
   }
 }
+// Fichas de video (guion, storyboard, fuentes, variables del experimento): las tareas las suben al repo y aquí entran a la base.
+const RAW = "https://raw.githubusercontent.com/santiagofresneda/fabrica-de-canales/main/sistema/videos/";
+const CAMPOS = ["youtube_id", "url", "publicado_utc", "titulo", "descripcion", "categoria", "tema", "tipo_contenido", "tipo", "guion", "primera_frase", "tipo_gancho", "primer_fotograma", "duracion_s", "palabras", "escenas", "formato_visual", "voz", "musica", "tipo_cierre", "humor", "participacion", "llamada_accion", "serie", "puntuacion_previa", "nota_critico", "hipotesis_id", "grupo", "motor_version", "fuentes", "ganchos", "calidad", "notas"];
+export async function importar(env) {
+  const r = await fetch(RAW + "indice.json", { cf: { cacheTtl: 60 } });
+  if (!r.ok) throw new Error("indice.json " + r.status);
+  const ind = await r.json(), ya = JSON.parse((await leer(env, "fichas_cargadas")) || "{}");
+  const faltan = Object.entries(ind).filter(([k, h]) => /^[\w-]{1,80}$/.test(k) && ya[k] !== h).slice(0, 12);
+  for (const [k, h] of faltan) {
+    const f = await (await fetch(RAW + k + ".json?h=" + h)).json();
+    const c = CAMPOS.filter((x) => f[x] !== undefined && f[x] !== null), v = c.map((x) => (typeof f[x] === "object" ? JSON.stringify(f[x]) : typeof f[x] === "boolean" ? +f[x] : f[x]));
+    // COALESCE: una ficha nunca borra lo que ya registró el publicador (id, fecha pública, enlace).
+    const fijo = new Set(["youtube_id", "url", "publicado_utc"]);
+    await env.DB.prepare(`INSERT INTO videos(clave${c.map((x) => "," + x).join("")}) VALUES(?${",?".repeat(c.length)}) ON CONFLICT(clave) DO UPDATE SET clave=excluded.clave${c.map((x) => fijo.has(x) ? `,${x}=COALESCE(videos.${x},excluded.${x})` : `,${x}=excluded.${x}`).join("")}`).bind(k, ...v).run();
+    ya[k] = h;
+  }
+  if (faltan.length) await poner(env, "fichas_cargadas", JSON.stringify(ya));
+}
 async function respaldar(env) {
   const hoy = iso().slice(0, 10);
   if ((await leer(env, "ultimo_respaldo")) >= iso(new Date(Date.now() - 6.9 * 864e5)).slice(0, 10)) return;
@@ -179,6 +202,7 @@ export async function reloj(env) {
   const cuarto = Math.floor(m.getUTCMinutes() / 15);
   if (cuarto === 0) { try { await medir(env, tk); } catch (e) { await anotar(env, "metricas", e); } }
   if (cuarto === 1 && tk) { try { await analitica(env, tk); } catch (e) { await anotar(env, "analitica", e); } }
+  if (cuarto === 3) { try { await importar(env); } catch (e) { await anotar(env, "fichas", e); } }
   if (cuarto === 2) { try { await respaldar(env); } catch (e) { await anotar(env, "respaldo", e); } }
 }
 

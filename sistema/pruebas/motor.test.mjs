@@ -25,6 +25,7 @@ globalThis.fetch = async (u, o = {}) => { u = String(u);
   if (u.includes("insightTrafficSourceType")) return J({ rows: [["SHORTS", 40]] }); if (u.includes("dimensions=country")) return J({ rows: [["MX", 20]] });
   if (u.includes("youtubeanalytics")) return J({ rows: [[50, 30, 20, 71.5, 3, 1, 2, 1, 0, 16]] });
   if (u.includes("feeds/videos.xml")) return new Response(fs.readFileSync(new URL("./feed.xml", import.meta.url), "utf8"));
+  if (u.includes("indice.json")) return J({ "v-x": "h1", "c1": "h2", "../malo": "z" }); if (u.includes("/v-x.json")) return J({ titulo: "X", guion: "a", humor: true, ganchos: ["1"] }); if (u.includes("/c1.json")) return J({ youtube_id: "OTRO", tema: "t" });
   throw new Error("fetch inesperado " + u); };
 // cifrado
 assert.equal(await descifrar(env, await cifrar(env, "secreto")), "secreto");
@@ -55,5 +56,6 @@ priv = "private"; ahora += 2 * 36e5; await reloj(env); assert.equal(uno("SELECT 
 // métricas API + analítica + respaldo
 db.exec("UPDATE videos SET duracion_s=30 WHERE clave='c1'"); ahora = RD.parse("2027-01-06T12:01:00Z"); await reloj(env); ahora = RD.parse("2027-01-06T12:16:00Z"); await reloj(env); ahora = RD.parse("2027-01-06T12:31:00Z"); await reloj(env);
 const a = uno("SELECT * FROM mediciones WHERE fuente='YouTube Analytics API'"); assert.equal(a.pct_medio, 71.5); assert.equal(a.r3, 0.8); assert.equal(a.se_quedo, null); assert.ok(res.prepare("SELECT count(*) n FROM copias").get().n >= 10);
+ahora = RD.parse("2027-01-06T12:46:00Z"); await reloj(env); assert.equal(uno("SELECT titulo t FROM videos WHERE clave='v-x'").t, "X"); assert.equal(uno("SELECT youtube_id y FROM videos WHERE clave='c1'").y, "NUEVO1");
 assert.throws(() => db.exec("UPDATE mediciones SET vistas=1")); assert.ok(toca(5, 7) && !toca(100, 7) && toca(100, 6) && !toca(500, 6) && toca(500, 12)); assert.equal(enSegundos([], 30).r3, null); assert.equal(leerFeed("<feed></feed>").length, 0);
 console.log("OK: motor de publicación, verificación, métricas y respaldo");
