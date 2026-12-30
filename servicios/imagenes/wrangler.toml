@@ -4,3 +4,17 @@ compatibility_date = "2026-12-01"
 
 [ai]
 binding = "AI"
+
+# Motor del canal (src/canal.js): publica, verifica y mide cada 15 minutos sin depender de ninguna conversación.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ah-por-eso"
+database_id = "834bf36e-87f2-4670-a8c6-f61b395410f2"
+
+[[d1_databases]]
+binding = "RESPALDO"
+database_name = "ah-por-eso-respaldo"
+database_id = "d82f1393-bd4a-4d9c-817f-4a56f87311a4"

@@ -7,6 +7,7 @@
 // Rutas (todas exigen la clave secreta KEY al inicio del camino):
 //   POST /<KEY>/mcp            -> servidor MCP con la herramienta generate_image
 //   GET  /<KEY>/img?prompt=... -> devuelve la imagen JPG directamente (mismos parámetros)
+import { reloj, rutas } from "./canal.js";
 const RAPIDO = "@cf/black-forest-labs/flux-1-schnell";
 const CONSISTENTE = "@cf/black-forest-labs/flux-2-klein-4b";
 const REPO_RAW = "https://raw.githubusercontent.com/santiagofresneda/fabrica-de-canales/main/";
@@ -99,8 +100,10 @@ async function rpc(msg, env) {
 }
 
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(reloj(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/ah/")) return rutas(req, env, url);
     if (!env.KEY || !url.pathname.startsWith("/" + env.KEY + "/")) {
       return new Response("No encontrado", { status: 404 });
     }
