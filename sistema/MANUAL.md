@@ -29,11 +29,11 @@ Papeles separados; **quien crea no aprueba**:
 4. *Crítico ciego*: subagente nuevo con `references/juez_ciego.md`, solo el guion. Pasa con gancho ≥ 7 y lo demás ≥ 6. Máximo 2 rondas; luego otro tema.
 5. *Director*: storyboard `<clave>.sb.json` (es la fuente real del render) y `<clave>.js` solo para objetos. Al menos un recurso visual nuevo por video, que queda en la biblioteca.
 6. *Productor*: `voz2.py` → `corto2.py hoja` (mirar la hoja y corregir) → `render2.sh`.
-7. *Control de calidad*: `calidad.py` sobre el MP4 terminado + mirar `revision_<clave>.jpg`. Hasta 3 arreglos; si no pasa, no se publica. Nota mínima 80.
+7. *Control de calidad*: `calidad.py` sobre el MP4 terminado + mirar `revision_<clave>.jpg`. Si el problema es de sonido, `remezcla.sh` lo arregla sin volver a renderizar. Hasta 3 arreglos; si no pasa, no se publica. Nota mínima 80.
 8. *Publicador*: ver abajo. Ficha en `sistema/videos/`, `python3 sistema/fichas.py`, commit y push.
 
 ## PUBLICAR
-Subir el MP4: Antwork `add_media(upload:{})` + `curl -X PUT --data-binary` → URL pública (no crea publicación ni gasta cupo). Fila en `cola`: clave, titulo (≤ 60, abre curiosidad, no da la respuesta), descripcion (2 líneas + fuentes + #Shorts), url_mp4, bytes, sha256, programado_utc (12:30 UTC = 7:30 Bogotá), estado 'aprobado'.
+Subir el MP4: `sistema/subir.sh <clave> "<archivo.mp4>"` → URL pública gratis en la rama `entregas` (Antwork llegó a su tope de 1 GB: no usarlo). Para Buffer: `upload_asset(url)` con esa URL y esperar a que esté lista. Fila en `cola`: clave, titulo (≤ 60, abre curiosidad, no da la respuesta), descripcion (2 líneas + fuentes + #Shorts), url_mp4, bytes, sha256, programado_utc (12:30 UTC = 7:30 Bogotá), estado 'aprobado'.
 - **Si `config.google_estado` = 'conectado'**: via='youtube_api'. El motor sube, evita duplicados, reintenta 3 veces y verifica que quedó público. No la pongas también en Buffer.
 - **Si no**: via='buffer_aviso' y Buffer YouTube con `schedulingType:"notification"` (a Santiago le llega un aviso y termina en el celular). Guarda buffer_id.
 - El día que aparezca 'conectado': pasa los YouTube futuros de Buffer a borrador (`edit_post saveToDraft`) y sus filas a 'youtube_api'. TikTok sigue por Buffer automático, 19:30, solo lo que no toque salud.
