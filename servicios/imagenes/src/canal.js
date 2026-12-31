@@ -39,6 +39,9 @@ async function token(env) {
   const j = await r.json();
   if (!j.access_token) { await poner(env, "google_estado", "requiere_reconexion"); throw new Error("Google no renovó el permiso: " + (j.error || r.status)); }
   if ((await leer(env, "google_estado")) !== "conectado") await poner(env, "google_estado", "conectado");
+  // Google solo envía este dato cuando el permiso vence (app en modo «Prueba»: 7 días).
+  const vence = j.refresh_token_expires_in ? iso(new Date(Date.now() + j.refresh_token_expires_in * 1000)) : "sin vencimiento informado";
+  if (((await leer(env, "google_permiso_vence")) || "").slice(0, 13) !== vence.slice(0, 13)) await poner(env, "google_permiso_vence", vence);
   return j.access_token;
 }
 async function api(tk, url) {

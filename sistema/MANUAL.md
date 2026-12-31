@@ -48,7 +48,9 @@ Un segundo par de ojos: subagente que recibe `revision_<clave>.jpg` y la de Hela
 Subir el MP4: `sistema/subir.sh <clave> "<archivo.mp4>"` → URL pública gratis en la rama `entregas` (Antwork llegó a su tope de 1 GB: no usarlo). Para Buffer: `upload_asset(url)` con esa URL y esperar a que esté lista. Fila en `cola`: clave, titulo (≤ 60, abre curiosidad, no da la respuesta), descripcion (2 líneas + fuentes + #Shorts), url_mp4, bytes, sha256, programado_utc (12:30 UTC = 7:30 Bogotá), estado 'aprobado'.
 - **Si `config.google_estado` = 'conectado'**: via='youtube_api'. El motor sube, evita duplicados, reintenta 3 veces y verifica que quedó público. No la pongas también en Buffer.
 - **Si no**: via='buffer_aviso' y Buffer YouTube con `schedulingType:"notification"` (a Santiago le llega un aviso y termina en el celular). Guarda buffer_id.
-- El día que aparezca 'conectado': pasa los YouTube futuros de Buffer a borrador (`edit_post saveToDraft`) y sus filas a 'youtube_api'. TikTok sigue por Buffer automático, 19:30, solo lo que no toque salud.
+- **Paso a la API (conectado el 30-dic-2026)**: primero va solo «pasos» (31-dic) como prueba real. Cuando `cola` diga estado='publicado' y via='youtube_api' en «pasos» (o exista `config.api_publica_verificada`), pasa los YouTube futuros de Buffer a borrador (`edit_post saveToDraft`) y DESPUÉS sus filas a 'youtube_api'. Si falló: déjalos con aviso de Buffer, mira `errores` y corrige; antes de volver a poner «pasos» en Buffer confirma que no haya quedado subido (`youtube_id` vacío y sin rastro en el canal).
+- `config.google_permiso_vence`: si trae una fecha, la app de Google está en modo «Prueba» y el permiso muere ese día: pide a Santiago «Publicar app» en Google Auth Platform → Público y reconectar.
+- TikTok sigue por Buffer automático, 19:30, solo lo que no toque salud.
 Nunca digas «publicado» sin ver el video en el canal (RSS, API o `fetch_platform_posts`).
 
 ## OPERAR (cada día)
