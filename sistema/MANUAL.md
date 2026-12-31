@@ -49,7 +49,7 @@ Subir el MP4: `sistema/subir.sh <clave> "<archivo.mp4>"` → URL pública gratis
 - **Si `config.google_estado` = 'conectado'**: via='youtube_api'. El motor sube, evita duplicados, reintenta 3 veces y verifica que quedó público. No la pongas también en Buffer.
 - **Si no**: via='buffer_aviso' y Buffer YouTube con `schedulingType:"notification"` (a Santiago le llega un aviso y termina en el celular). Guarda buffer_id.
 - **Paso a la API (conectado el 30-dic-2026)**: primero va solo «pasos» (31-dic) como prueba real. Cuando `cola` diga estado='publicado' y via='youtube_api' en «pasos» (o exista `config.api_publica_verificada`), pasa los YouTube futuros de Buffer a borrador (`edit_post saveToDraft`) y DESPUÉS sus filas a 'youtube_api'. Si falló: déjalos con aviso de Buffer, mira `errores` y corrige; antes de volver a poner «pasos» en Buffer confirma que no haya quedado subido (`youtube_id` vacío y sin rastro en el canal).
-- `config.google_permiso_vence`: si trae una fecha, la app de Google está en modo «Prueba» y el permiso muere ese día: pide a Santiago «Publicar app» en Google Auth Platform → Público y reconectar.
+- `config.google_permiso_vence`: si trae una fecha, la app de Google está en modo «Prueba» y el permiso muere ese día: pide a Santiago «Publicar app» en Google Auth Platform → Público y reconectar (código nuevo de un solo uso en `codigo_huella`/`codigo_vence`; la página reutiliza el ID y el secreto guardados). El 30-dic vencía el 7-ene-2027: ya se le pidió; recordárselo solo si el 3-ene sigue con fecha.
 - TikTok sigue por Buffer automático, 19:30, solo lo que no toque salud.
 Nunca digas «publicado» sin ver el video en el canal (RSS, API o `fetch_platform_posts`).
 
