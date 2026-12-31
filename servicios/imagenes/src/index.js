@@ -103,7 +103,7 @@ export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(reloj(env)); },
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname.startsWith("/ah/")) return rutas(req, env, url);
+    if (url.pathname === "/ah" || url.pathname.startsWith("/ah/")) return rutas(req, env, url);
     if (!env.KEY || !url.pathname.startsWith("/" + env.KEY + "/")) {
       return new Response("No encontrado", { status: 404 });
     }
