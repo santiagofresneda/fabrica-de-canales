@@ -87,5 +87,9 @@ def miedo():
 def regreso():
     a=fondo('#5f8dff','#1a2368',.25,.55,0);b=fondo('#ffc93a','#f2600c',.75,.55);m=Image.new('L',(W,H));ImageDraw.Draw(m).polygon([(620,0),(W,0),(W,H),(460,H)],fill=255);im=Image.composite(b,a,m);motas(im,'#ffffff',40);ImageDraw.Draw(im).line([(620,-10),(460,H+10)],fill=(255,255,255,255),width=14)
     pon(im,texto(['IDA'],400,('#ffffff',),'#121a4c'),275,350);pon(im,texto(['VUELTA'],430,('#ffffff',),'#7a2a02',4),812,375);s=sujeto(6,1.03,4,190);aura(im,s,'#ffffff',36,.55,4);im.alpha_composite(s);return vineta(im)
+def burbuja():
+    im=fondo('#a6ec3f','#0a6b45',.5,.55);motas(im,'#f2ffd0');s=sujeto(7,1,0,225);pon(im,texto(['MAL','INVENTO'],930,ext='#0b3a24',tope=300,sep=34),540,115);aura(im,s,'#eaffc0',42,.8,4);im.alpha_composite(s);return vineta(im)
+def voz():
+    im=fondo('#ff6fb5','#7a0f55',.5,.55);motas(im,'#ffd9ee');s=sujeto(8,1,0,262);pon(im,texto(['¿ESE','SOY YO?'],860,ext='#430a30',tope=290,sep=30),540,110);aura(im,s,'#ffd9ee',42,.8,4);im.alpha_composite(s);return vineta(im)
 if __name__=='__main__':
     k,o=sys.argv[1:3];globals()[k]().convert('RGB').save(o,quality=94)

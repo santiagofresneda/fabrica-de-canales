@@ -1,0 +1,1112 @@
+{
+ "titulo": "Esto que revientas iba a decorar tu sala",
+ "voces": "em_alex",
+ "vel": 1.08,
+ "inicio": 0.12,
+ "final": 0.12,
+ "semilla": 21,
+ "musica": [
+  [
+   0,
+   "curiosidad"
+  ],
+  [
+   5,
+   "comedia"
+  ],
+  [
+   8,
+   "suspenso"
+  ],
+  [
+   9,
+   "ciencia"
+  ],
+  [
+   11,
+   "descubrimiento"
+  ],
+  [
+   12,
+   "comedia"
+  ]
+ ],
+ "ambiente": [
+  [
+   0,
+   "sala"
+  ],
+  [
+   3,
+   "oficina"
+  ],
+  [
+   5,
+   "sala"
+  ],
+  [
+   6,
+   "frio"
+  ],
+  [
+   7,
+   "oficina"
+  ],
+  [
+   12,
+   "sala"
+  ]
+ ],
+ "planos": [
+  {
+   "n": 1,
+   "voz": "Esto que revientas… iba a decorar tu sala.",
+   "sub": "Esto que *revientas…|iba a *decorar|tu *sala",
+   "objetivo": "Gesto que todos conocen: el dedo revienta burbujas",
+   "set": "sala",
+   "k": 0.62,
+   "toma": {
+    "caja": [
+     0.55,
+     1.65
+    ],
+    "fov": 30,
+    "el": 0.52,
+    "az": -0.5,
+    "mov": "dolly_in",
+    "f": 0.1,
+    "bl": 0.6,
+    "x": -0.02
+   },
+   "sfx": [
+    [
+     "pop",
+     0.34,
+     1.3
+    ],
+    [
+     "pop",
+     0.92,
+     1.2,
+     1.2
+    ],
+    [
+     "brillo",
+     1.7,
+     0.4
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "voz": "Dos inventores querían papel de pared.",
+   "sub": "Dos *inventores|querían *papel|de *pared",
+   "objetivo": "Los dos ayudantes con su rollo elegante",
+   "set": "sala",
+   "toma": {
+    "caja": [
+     0.2,
+     2.3
+    ],
+    "fov": 29,
+    "mov": "dolly_in",
+    "f": 0.1
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": -0.47,
+      "ry": 0.25
+     },
+     "emo": [
+      [
+       0,
+       "orgullo",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "sostener",
+       0,
+       99,
+       {
+        "a": [
+         0.4,
+         1.12,
+         0.42
+        ]
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0.5,
+        0
+       ]
+      ],
+      [
+       1.2,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "pos": {
+      "x": 0.47,
+      "ry": -0.25
+     },
+     "emo": [
+      [
+       0,
+       "concentracion",
+       0.8
+      ],
+      [
+       1.1,
+       "felicidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "sostener",
+       0,
+       99,
+       {
+        "a": [
+         0.1,
+         1.12,
+         0.46
+        ],
+        "dos": 1
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        -0.6,
+        -0.2
+       ]
+      ],
+      [
+       1.2,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "tela",
+     0.1,
+     0.7
+    ]
+   ],
+   "k": 0.78
+  },
+  {
+   "n": 3,
+   "voz": "Pegaron dos cortinas de baño con calor…",
+   "sub": "Pegaron dos|*cortinas de baño|con *calor…",
+   "pausa": 0.02,
+   "objetivo": "Las dos cortinas entran a los rodillos calientes",
+   "set": "laboratorio",
+   "luz": "dramatica",
+   "toma": {
+    "caja": [
+     0.55,
+     2.3
+    ],
+    "fov": 30,
+    "az": 0.75,
+    "el": 0.28,
+    "mov": "orbita",
+    "f": -0.3,
+    "bl": 0.6
+   },
+   "fx": [
+    [
+     "calor",
+     0.5,
+     {
+      "k": 0.35
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "zumbido",
+     0.1,
+     0.6,
+     1.4
+    ],
+    [
+     "fiu",
+     0.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "voz": "y quedaron llenas de burbujas.",
+   "sub": "y quedaron|llenas de|*burbujas{crece}",
+   "objetivo": "Sorpresa: el error sale por el otro lado",
+   "set": "laboratorio",
+   "toma": {
+    "caja": [
+     0.5,
+     2.15
+    ],
+    "fov": 29,
+    "az": -0.12,
+    "mov": "golpe",
+    "t": 0.7,
+    "f": 0.2
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": 0,
+      "z": 0
+     },
+     "emo": [
+      [
+       0,
+       "curiosidad",
+       1
+      ],
+      [
+       0.55,
+       "sorpresa",
+       1,
+       0.15
+      ]
+     ],
+     "acc": [
+      [
+       "levantar",
+       0,
+       99,
+       {
+        "d": 0.2
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        -0.6
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.55,
+     0.8
+    ],
+    [
+     "pop",
+     0.68,
+     0.8,
+     1.2
+    ],
+    [
+     "pop",
+     0.8,
+     0.8,
+     1.4
+    ],
+    [
+     "boing",
+     0.95,
+     0.5
+    ]
+   ],
+   "k": 0.85
+  },
+  {
+   "n": 5,
+   "voz": "¿En la pared? Un fracaso.",
+   "sub": "¿En la *pared?|Un *fracaso",
+   "objetivo": "Se recuesta en la pared y suena a petardos",
+   "set": "sala",
+   "toma": {
+    "caja": [
+     0.2,
+     2.3
+    ],
+    "fov": 29,
+    "az": 0.42,
+    "mov": "golpe",
+    "t": 0.85,
+    "f": 0.14
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": 0.05,
+      "z": -0.62,
+      "ry": 0.35
+     },
+     "emo": [
+      [
+       0,
+       "orgullo",
+       1
+      ],
+      [
+       0.85,
+       "verguenza",
+       1,
+       0.15
+      ]
+     ],
+     "acc": [
+      [
+       "sorprenderse",
+       0.85
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.9,
+       [
+        -0.8,
+        0.2
+       ]
+      ],
+      [
+       1.5,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.8,
+     1
+    ],
+    [
+     "pop",
+     0.9,
+     1,
+     1.3
+    ],
+    [
+     "pop",
+     0.98,
+     1,
+     0.9
+    ],
+    [
+     "pop",
+     1.1,
+     0.9,
+     1.5
+    ],
+    [
+     "error",
+     1.25,
+     0.6
+    ]
+   ],
+   "k": 0.78
+  },
+  {
+   "n": 6,
+   "voz": "¿Para abrigar invernaderos? Otro fracaso.",
+   "sub": "¿Para abrigar|*invernaderos?|*Otro fracaso",
+   "objetivo": "Dentro del invernadero, tiritando",
+   "set": "parque",
+   "luz": "frio",
+   "toma": {
+    "caja": [
+     0.0,
+     2.75
+    ],
+    "fov": 30,
+    "az": -0.25,
+    "mov": "dolly_in",
+    "f": 0.2,
+    "bl": 0.7
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": -0.05,
+      "z": -0.1
+     },
+     "emo": [
+      [
+       0,
+       "incredulidad",
+       0.8
+      ],
+      [
+       1.2,
+       "miedo",
+       0.7,
+       0.3
+      ]
+     ],
+     "acc": [
+      [
+       "asustarse",
+       0.9
+      ],
+      [
+       "paralizado",
+       0.9,
+       99,
+       {
+        "k": 1.4
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0.6,
+        0.2
+       ]
+      ],
+      [
+       1.2,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "nieve",
+     0,
+     {
+      "n": 170,
+      "tam": 0.055,
+      "vel": 0.9
+     }
+    ],
+    [
+     "vaho",
+     1.0,
+     {
+      "n": 6,
+      "esc": 0.5
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "hielo",
+     0.9,
+     0.8
+    ],
+    [
+     "error",
+     1.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "voz": "Anotaron más de cuatrocientos usos.",
+   "sub": "Anotaron más de|*cuatrocientos{crece}|*usos",
+   "objetivo": "La lista no termina: rueda hasta la cámara",
+   "set": "oficina",
+   "toma": {
+    "caja": [
+     0.15,
+     2.3
+    ],
+    "fov": 30,
+    "el": 0.22,
+    "az": -0.2,
+    "mov": "dolly_out",
+    "f": 0.22
+   },
+   "actores": [
+    {
+     "id": "d",
+     "pos": {
+      "x": -0.28,
+      "z": -0.4,
+      "ry": 0.2
+     },
+     "emo": [
+      [
+       0,
+       "concentracion",
+       1
+      ],
+      [
+       1.2,
+       "incredulidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "sostener",
+       0,
+       99,
+       {
+        "a": [
+         0.38,
+         1.25,
+         0.42
+        ]
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0.5,
+        -0.2
+       ]
+      ],
+      [
+       1.2,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "teclas",
+     0.1,
+     0.6
+    ],
+    [
+     "tela",
+     0.5,
+     0.8
+    ],
+    [
+     "teclas",
+     0.9,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "voz": "Hasta que hubo que enviar un computador carísimo.",
+   "sub": "Hasta que hubo|que *enviar|un *computador|*carísimo",
+   "objetivo": "Aparece el problema que sí necesitaba burbujas",
+   "set": "laboratorio",
+   "luz": "interior",
+   "toma": {
+    "caja": [
+     0.0,
+     2.35
+    ],
+    "fov": 30,
+    "az": 0.35,
+    "mov": "orbita",
+    "f": -0.35,
+    "bl": 0.6
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": -0.62,
+      "z": 0.45,
+      "ry": 0.7
+     },
+     "esc": 0.72,
+     "emo": [
+      [
+       0,
+       "curiosidad",
+       1
+      ],
+      [
+       1.5,
+       "sorpresa",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "inspeccionar",
+       0,
+       1.4
+      ],
+      [
+       "sorprenderse",
+       1.5
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0.7,
+        0.3
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "teclas",
+     0.1,
+     0.7
+    ],
+    [
+     "brillo",
+     1.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "voz": "Lo envolvieron en burbujas:",
+   "sub": "Lo *envolvieron|en *burbujas",
+   "pausa": 0.04,
+   "objetivo": "La hoja da la vuelta al computador y cae",
+   "set": "laboratorio",
+   "luz": "interior",
+   "toma": {
+    "caja": [
+     -0.02,
+     2.55
+    ],
+    "fov": 31,
+    "az": -0.12,
+    "el": 0.12,
+    "mov": "golpe",
+    "t": 1.0,
+    "f": 0.12,
+    "bl": 0.6
+   },
+   "actores": [
+    {
+     "id": "d",
+     "pos": {
+      "x": 0.72,
+      "z": 0.75,
+      "ry": -0.5
+     },
+     "esc": 0.66,
+     "emo": [
+      [
+       0,
+       "concentracion",
+       1
+      ],
+      [
+       1.0,
+       "miedo",
+       1,
+       0.15
+      ]
+     ],
+     "acc": [
+      [
+       "empujar",
+       0,
+       0.7
+      ],
+      [
+       "asustarse",
+       0.95
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        -0.7,
+        0.1
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "tela",
+     0.05,
+     0.9
+    ],
+    [
+     "fiu",
+     0.55,
+     0.7
+    ],
+    [
+     "golpe",
+     1.02,
+     1.2
+    ],
+    [
+     "boing",
+     1.1,
+     0.6
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "voz": "el golpe se lo lleva el aire.",
+   "sub": "el *golpe|se lo lleva|el *aire",
+   "objetivo": "Corte de cerca: el peso cae y el aire de cada burbuja cede y lo devuelve",
+   "set": "estudio",
+   "setOp": {
+    "color": "#155e75"
+   },
+   "toma": {
+    "caja": [
+     0.8,
+     1.75
+    ],
+    "fov": 28,
+    "az": 0.3,
+    "el": 0.2,
+    "mov": "dolly_in",
+    "f": 0.18,
+    "bl": 0.5
+   },
+   "sfx": [
+    [
+     "golpe",
+     0.45,
+     1.1
+    ],
+    [
+     "boing",
+     0.55,
+     0.5
+    ],
+    [
+     "golpe",
+     1.12,
+     0.5
+    ]
+   ],
+   "k": 0.62
+  },
+  {
+   "n": 11,
+   "voz": "Y llegó entero.",
+   "sub": "Y llegó *entero",
+   "objetivo": "Encendido y feliz",
+   "set": "oficina",
+   "toma": {
+    "caja": [
+     0.02,
+     2.25
+    ],
+    "fov": 30,
+    "az": 0.15,
+    "mov": "dolly_in",
+    "f": 0.12
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": -0.62,
+      "z": 0.35,
+      "ry": 0.3
+     },
+     "esc": 0.72,
+     "emo": [
+      [
+       0,
+       "felicidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "celebrar",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "pos": {
+      "x": 0.56,
+      "z": 0.35,
+      "ry": -0.3
+     },
+     "esc": 0.72,
+     "emo": [
+      [
+       0,
+       "alivio",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "celebrar",
+       0.2
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "confeti",
+     0,
+     {}
+    ]
+   ],
+   "sfx": [
+    [
+     "brillo",
+     0.05,
+     0.8
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "voz": "Ah, por eso existe: falló en la pared… y triunfó en la caja.",
+   "sub": "*Ah, *por *eso|existe:|*falló en la pared…|y *triunfó|en la *caja",
+   "objetivo": "Recompensa: el fracaso cambió de lugar",
+   "set": "estudio",
+   "setOp": {
+    "color": "#e07a2f"
+   },
+   "toma": {
+    "tipo": "pm",
+    "mov": "dolly_in",
+    "f": 0.12
+   },
+   "actores": [
+    {
+     "id": "p",
+     "pos": {
+      "x": 0
+     },
+     "habla": true,
+     "emo": [
+      [
+       0,
+       "descubrimiento",
+       1
+      ],
+      [
+       1.5,
+       "picardia",
+       1,
+       0.3
+      ]
+     ],
+     "acc": [
+      [
+       "descubrir",
+       0,
+       1.1
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       1.5,
+       [
+        0.2,
+        -0.5
+       ]
+      ],
+      [
+       2.3,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "estrellas",
+     0.15,
+     {
+      "d": 0.9
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "ahporeso",
+     0,
+     1.1
+    ],
+    [
+     "pop",
+     2.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "voz": "¿Y reventarlas? Ese uso lo pusiste tú.",
+   "sub": "¿Y *reventarlas?|Ese uso|lo *pusiste tú",
+   "pausa": 0.35,
+   "objetivo": "Remate con complicidad: vuelve al gesto del inicio (bucle)",
+   "set": "sala",
+   "k": 0.72,
+   "toma": {
+    "caja": [
+     0.78,
+     1.95
+    ],
+    "fov": 30,
+    "az": -0.18,
+    "el": 0.2,
+    "mov": "dolly_in",
+    "f": 0.14,
+    "bl": 0.6
+   },
+   "actores": [
+    {
+     "id": "p",
+     "esc": 0.5,
+     "emo": [
+      [
+       0,
+       "picardia",
+       1
+      ],
+      [
+       0.9,
+       "felicidad",
+       1
+      ]
+     ],
+     "acc": [
+      [
+       "saltar",
+       0.55,
+       1.35,
+       {
+        "k": 0.42
+       }
+      ],
+      [
+       "senalar",
+       1.55,
+       99,
+       {
+        "a": [
+         0.12,
+         1.45,
+         0.6
+        ]
+       }
+      ]
+     ],
+     "mira": [
+      [
+       0,
+       [
+        0,
+        -0.4
+       ]
+      ],
+      [
+       1.4,
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     1.12,
+     1.1
+    ],
+    [
+     "pop",
+     1.18,
+     1,
+     1.3
+    ],
+    [
+     "pop",
+     1.26,
+     1,
+     0.8
+    ],
+    [
+     "pop",
+     1.36,
+     0.8,
+     1.5
+    ],
+    [
+     "risa",
+     1.6,
+     0.4
+    ]
+   ]
+  }
+ ]
+}

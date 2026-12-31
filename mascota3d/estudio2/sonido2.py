@@ -55,7 +55,7 @@ def error(a=1):x=np.zeros(int(.8*sr));[suma(x,fil(np.sign(s2(f,T(.26)))*np.exp(-
 def brillo(a=1):
     x=np.zeros(int(1.7*sr));[suma(x,campana(f*a,1.2),i*.055,.35) for i,f in enumerate((784,988,1175,1568))];return x
 @fx
-def suspenso(a=1):t=T(1.6*a);return (s2(73.4,t)+.6*s2(77.8,t)+.3*fil(R(t),100,500))*np.sin(np.pi*t/t[-1])**.7*.7
+def suspenso(a=1):t=T(1.6*a);return (s2(73.4,t)+.6*s2(77.8,t)+.3*fil(R(t),100,500))*np.maximum(0,np.sin(np.pi*t/t[-1]))**.7*.7
 @fx
 def tela(a=1):t=T(.3);return fil(R(t),1200,6500)*np.sin(np.pi*t/.3)**2*.6
 @fx
@@ -128,5 +128,7 @@ def main(V):
             x=E[n](ar);suma(ef,x/max(1e-6,np.abs(x).max()),B[i]+t,g*.42);ev.append((n,round(B[i]+t,2)))
     nv=np.sqrt(np.maximum(0,fil(v*v,b=5)));nv/=max(1e-6,np.percentile(nv,95));du=1-.62*np.clip(nv*1.3,0,1)   # la voz baja la música
     r=lambda x:np.sqrt((x**2).mean())+1e-9;mu*=.052/r(mu)*du;am*=.0085/r(am);ef*=1-.25*np.clip(nv,0,1)
-    x=v+mu+am+ef;x=np.tanh(x*1.05)/1.05;sf.write(f'mezcla_{V}.wav',np.stack([x,x],1)*.92,sr,subtype='PCM_24');print('mezcla',V,'efectos',len(ev))
+    x=v+mu+am+ef;x=np.tanh(x*1.05)/1.05
+    if not np.isfinite(x).all():raise SystemExit('el sonido tiene valores inválidos: revisa el último efecto agregado')
+    sf.write(f'mezcla_{V}.wav',np.stack([x,x],1)*.92,sr,subtype='PCM_24');print('mezcla',V,'efectos',len(ev))
 if __name__=='__main__':main(sys.argv[1])

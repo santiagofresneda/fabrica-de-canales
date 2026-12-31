@@ -1,7 +1,7 @@
 // Portadas (miniaturas) · escenas propias, sin escenario: el fondo se compone después en portada.py. Una escena por segundo, en este orden:
-// 0 dedo · 1 boli · 2 punto · 3 rosca · 4 pasos · 5 miedo · 6 regreso
-import {arrancar,V,PI,sin,cos,liso,mat} from './estudio2.js';import {mano} from './mano.js';import {mesa} from './mesa.js';import {extras} from '../estudio/extras.js';
-const v={T:[0,1,2,3,4,5,6].map(i=>[i,i+1,'']),dur:7,palabras:[],hdri:['lobby','studio','lab','sunset','warehouse','dawn','night','apartment'],elenco:{},montar:X=>{const T=X.THREE,E=v.elenco,p=E.p=X.actor(),q=E.q=X.actor(),ex=extras(X),A1=mano(X),me=mesa(X,{d:4.6}),az=liso('brillante',0x1273c9);
+// 0 dedo · 1 boli · 2 punto · 3 rosca · 4 pasos · 5 miedo · 6 regreso · 7 burbuja · 8 voz
+import {arrancar,V,PI,sin,cos,liso,mat} from './estudio2.js';import {mano} from './mano.js';import {mesa} from './mesa.js';import {hoja} from './burbujas.js';import {celular} from './oido.js';import {extras} from '../estudio/extras.js';
+const v={T:[0,1,2,3,4,5,6,7,8].map(i=>[i,i+1,'']),dur:9,palabras:[],hdri:['lobby','studio','lab','sunset','warehouse','dawn','night','apartment'],elenco:{},montar:X=>{const T=X.THREE,E=v.elenco,p=E.p=X.actor(),q=E.q=X.actor(),ex=extras(X),A1=mano(X),HB=hoja(X,{nx:6,ny:5,r:.19,op:1.5,color:0x49c8ff}),CE=celular(X),me=mesa(X,{d:4.6}),az=liso('brillante',0x1273c9);
  const so=X.M(new T.CylinderGeometry(.022,.022,1,14),mat('tela','#f1d9a0',{rep:[2,14],bump:3}),0,0,0,X.grupo()),sg=so.parent,an=X.M(new T.TorusGeometry(.128,.020,12,40),mat('tela','#f1d9a0',{rep:[8,2],bump:3}),0,0,0,sg);an.rotation.x=PI/2;
  const F=['indice','medio','anular','menique'],DOB=[1.22,1.78,.95],tv=V(0,0,0),Y=.86;
  // luz de portada: cara clara y dos contraluces de color que recortan la silueta
@@ -36,5 +36,11 @@ const v={T:[0,1,2,3,4,5,6].map(i=>[i,i+1,'']),dur:7,palabras:[],hdri:['lobby','s
   mover(p,{rz:.20,p:[.36,0,0]});X.S.children.forEach(o=>{if(o.userData.fondo)o.visible=false});X.foco=[0,1.5,0];X.camLibre([.1,4.35,2.65],[.03,1.40,.12],{fov:34,mano:0,bl:0})},
  // 6 · la ida y la vuelta: mismo viaje, dos caras
  ()=>{act('p',{emo:'tristeza',esc:.92,pos:{x:-.42,z:-.1,ry:.12},mira:[0,-.1],pose:{mi:[-.3,.8,.2],md:[.2,.8,.3],sudor:1.3,en:.55,cab:[.05,.14,.16],bo:{abre:.25,risa:-.8,ancho:1.05}}})(1,.5,1,1);act('q',{emo:'felicidad',esc:.92,pos:{x:.44,z:.05,ry:-.12},mira:[0,.05],pose:{md:[.42,1.9,.12],mi:[-.2,.95,.42],ded:[[.8,.8,.8,.5],[.95,.9,.95,.8]],cab:[-.05,-.08,-.12],bo:{abre:.7,risa:1,ancho:1.15}}})(1,.5,1,1);luz(0xffd48a,0x8fc4ff,1,6);
-  X.pon(mal,-.62,.60,.35,.6,0,.2,.08);X.pon(mal2,.24,.60,.45,.6,0,-.2,-.05);X.foco=[0,1.5,0];X.camLibre([0,1.5,5.3],[0,1.36,0],{fov:30,mano:0,bl:0})}];
+  X.pon(mal,-.62,.60,.35,.6,0,.2,.08);X.pon(mal2,.24,.60,.45,.6,0,-.2,-.05);X.foco=[0,1.5,0];X.camLibre([0,1.5,5.3],[0,1.36,0],{fov:30,mano:0,bl:0})},
+ // 7 · burbujas gigantes: una revienta en su cara
+ ()=>{act('p',{emo:'sorpresa',mira:[.35,-.75],pose:{mi:[-.50,1.30,.62],md:[.34,1.36,.62],ded:[[.2,.2,.2,.2],[.02,.95,.95,.7]],cab:[.06,.02,-.10],gr:.9,pu:.75,ce:[1.6,.3,1.6,.3],bo:{abre:.9,redondo:.6,risa:.2,ancho:1.1,dientes:.7}}})(1,.5,1,1);luz(0xeaff9a,0x9affea,1,6);
+  HB.visible=true;HB.pon((a,b)=>[(a-.5)*2.35,.02+b*1.30+.04*sin(a*6),.70+.12*sin(b*3)-.35*(a-.5)**2],()=>1.2);X.foco=[0,1.5,0];X.camLibre([0,1.66,3.9],[0,1.50,0],{fov:30,mano:0,bl:0})},
+ // 8 · oye su propio audio
+ ()=>{act('p',{emo:'asco',mira:[.75,-.05],pose:{mi:[-.45,1.60,.16],md:[.62,1.12,.52],ded:[[.3,.3,.3,.2],[.8,.8,.8,.5]],mu:[[-.35,.7,.25],[0,0,0]],cab:[-.16,.02,-.12],gr:.9,pu:.6,ce:[1.3,1.0,1.7,.9],sudor:1.3,bo:{abre:.75,risa:-.9,ancho:1.25,dientes:1}}})(1,.5,1,1);luz(0xffc0e6,0x9fd8ff,1,6);
+  CE.pinta(1.35,1.15,true);X.pon(CE,.46,1.36,.72,.86,-.04,-.38,-.14);X.foco=[0,1.5,0];X.camLibre([.06,1.66,3.9],[.06,1.52,0],{fov:30,mano:0,bl:0})}];
  return S}};arrancar(v);
