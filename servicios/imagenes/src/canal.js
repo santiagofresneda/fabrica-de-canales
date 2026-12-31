@@ -221,11 +221,13 @@ export async function rutas(req, env, url) {
     if (req.method === "GET") {
       const c = url.searchParams.get("c") || "";
       if (!(await codigoValido(env, c))) return pagina("Enlace vencido", "<p>Pídele a Claude un enlace nuevo.</p>");
+      if (await leer(env, "g_secreto")) return pagina("Reconectar YouTube", `<p>Tu ID y tu secreto ya están guardados. Solo falta renovar el permiso.</p><form method="post"><input type="hidden" name="c" value="${c.replace(/[^\w-]/g, "")}"><input type="hidden" name="guardado" value="1"><button>Continuar con Google</button></form>`);
       return pagina("Conectar YouTube", `<p>Dirección de vuelta que debes pegar en Google (URI de redireccionamiento autorizado):</p><p><code>${vuelta}</code></p><form method="post" autocomplete="off"><input type="hidden" name="c" value="${c.replace(/[^\w-]/g, "")}"><label for="i">ID de cliente</label><input id="i" name="id" required><label for="s">Secreto de cliente</label><input id="s" name="secreto" type="password" required><button>Continuar con Google</button></form>`);
     }
     const f = await req.formData(), c = String(f.get("c") || "");
     if (!(await codigoValido(env, c))) return pagina("Enlace vencido", "<p>Pídele a Claude un enlace nuevo.</p>");
-    const id = String(f.get("id") || "").trim(), sec = String(f.get("secreto") || "").trim();
+    const guardado = f.get("guardado") === "1" && (await leer(env, "g_id")) && (await leer(env, "g_secreto"));
+    const id = guardado ? await descifrar(env, await leer(env, "g_id")) : String(f.get("id") || "").trim(), sec = guardado ? await descifrar(env, await leer(env, "g_secreto")) : String(f.get("secreto") || "").trim();
     if (!id.endsWith(".apps.googleusercontent.com") || !sec) return pagina("Revisa los datos", "<p>El ID debe terminar en <code>.apps.googleusercontent.com</code>. Vuelve atrás e inténtalo.</p>");
     const est = b64(crypto.getRandomValues(new Uint8Array(24))).replace(/[+/=]/g, "x");
     await poner(env, "g_id", await cifrar(env, id)); await poner(env, "g_secreto", await cifrar(env, sec)); await poner(env, "g_estado_oauth", (await huella(est)) + "|" + iso(new Date(Date.now() + 9e5)));
