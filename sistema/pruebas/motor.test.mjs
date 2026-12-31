@@ -9,13 +9,16 @@ const db = new DatabaseSync(":memory:"), res = new DatabaseSync(":memory:"); db.
 const env = { KEY: "prueba", DB: d1(db), RESPALDO: d1(res) };
 const uno = (q) => db.prepare(q).get(); const RD = Date; let ahora = RD.parse("2027-01-02T12:31:00Z");
 globalThis.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(ahora); } static now() { return ahora; } };
-let subidas = 0, falla = false, publicos = [], priv = "public", proc = "processed";
+let minis = 0, fallaMini = false, procMini = "processing"; let subidas = 0, falla = false, publicos = [], priv = "public", proc = "processed";
 const J = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: h });
 globalThis.fetch = async (u, o = {}) => { u = String(u);
   if (u.includes("oauth2.googleapis.com/token")) return J({ access_token: "tk", refresh_token: "rf", scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly" });
   if (u.includes("channels?part=id")) return J({ items: [{ id: "UCeiTt9C6FVkccoKLZ-3gfdg" }] });
   if (u.includes("channels?part=statistics")) return J({ items: [{ statistics: { subscriberCount: "19", viewCount: "12455", videoCount: "24" } }] });
   if (u.includes("playlistItems")) return J({ items: publicos.map((p) => ({ snippet: { title: p.t, description: p.d, resourceId: { videoId: p.id } } })) });
+  if (u.includes("part=processingDetails")) return J({ items: [{ processingDetails: { processingStatus: procMini } }] });
+  if (u.endsWith("/mini.jpg")) return new Response(new Uint8Array(50));
+  if (u.includes("thumbnails/set")) { minis++; return fallaMini ? J({ error: 1 }, 403) : J({ items: [{ ok: 1 }] }); }
   if (u.endsWith(".mp4")) return new Response(new Uint8Array(1000), { headers: { "content-length": "1000" } });
   if (u.includes("uploadType=resumable")) return falla ? J({ e: 1 }, 500) : new Response("", { headers: { location: "https://subida/x" } }) && Object.assign(new Response(""), {}) && new Response("", { status: 200, headers: { location: "https://subida/x" } });
   if (u === "https://subida/x") { const n = (await new Response(o.body).arrayBuffer()).byteLength; assert.equal(n, 1000); subidas++; publicos.push({ id: "NUEVO" + subidas, t: "T", d: "ref:c" + subidas }); return J({ id: "NUEVO" + subidas }); }
@@ -58,4 +61,8 @@ db.exec("UPDATE videos SET duracion_s=30 WHERE clave='c1'"); ahora = RD.parse("2
 const a = uno("SELECT * FROM mediciones WHERE fuente='YouTube Analytics API'"); assert.equal(a.pct_medio, 71.5); assert.equal(a.r3, 0.8); assert.equal(a.se_quedo, null); assert.ok(res.prepare("SELECT count(*) n FROM copias").get().n >= 10);
 ahora = RD.parse("2027-01-06T12:46:00Z"); await reloj(env); assert.equal(uno("SELECT titulo t FROM videos WHERE clave='v-x'").t, "X"); assert.equal(uno("SELECT youtube_id y FROM videos WHERE clave='c1'").y, "NUEVO1");
 assert.throws(() => db.exec("UPDATE mediciones SET vistas=1")); assert.ok(toca(5, 7) && !toca(100, 7) && toca(100, 6) && !toca(500, 6) && toca(500, 12)); assert.equal(enSegundos([], 30).r3, null); assert.equal(leerFeed("<feed></feed>").length, 0);
+// miniatura: espera el procesamiento, reintenta máximo 4 y no se repite
+db.exec("UPDATE cola SET miniatura_url='https://m/mini.jpg' WHERE clave='c1'"); assert.equal(uno("SELECT estado e FROM cola WHERE clave='c1'").e, "publicado");
+await reloj(env); assert.equal(minis, 0); procMini = "succeeded"; fallaMini = true; for (let i = 0; i < 6; i++) await reloj(env); assert.equal(minis, 4);
+fallaMini = false; db.exec("UPDATE cola SET miniatura_intentos=0"); await reloj(env); await reloj(env); assert.equal(minis, 5); assert.ok(uno("SELECT miniatura_utc u FROM cola WHERE clave='c1'").u);
 console.log("OK: motor de publicación, verificación, métricas y respaldo");

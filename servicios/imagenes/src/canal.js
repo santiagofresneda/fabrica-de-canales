@@ -74,6 +74,24 @@ async function subir(env, tk, v) {
   if (!fin.ok || !j.id) throw new Error("Subida " + fin.status + ": " + JSON.stringify(j).slice(0, 300));
   return j.id;
 }
+// Miniatura propia (también en Shorts desde el 3-nov-2026): solo cuando YouTube terminó de procesar; hasta 4 intentos.
+export async function miniaturas(env, tk) {
+  if (!tk) return;
+  const vs = (await env.DB.prepare("SELECT clave,youtube_id,miniatura_url,miniatura_intentos FROM cola WHERE estado='publicado' AND youtube_id IS NOT NULL AND miniatura_url IS NOT NULL AND miniatura_utc IS NULL AND miniatura_intentos<4 LIMIT 3").all()).results;
+  for (const v of vs) {
+    try {
+      const p = (await api(tk, "https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id=" + v.youtube_id)).items?.[0]?.processingDetails?.processingStatus;
+      if (p === "processing") continue;
+      await env.DB.prepare("UPDATE cola SET miniatura_intentos=miniatura_intentos+1 WHERE clave=?").bind(v.clave).run();
+      const m = await fetch(v.miniatura_url);
+      if (!m.ok) throw new Error("no pude leer la imagen: " + m.status);
+      const r = await fetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?uploadType=media&videoId=" + v.youtube_id, { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": "image/jpeg" }, body: await m.arrayBuffer() });
+      const t = await r.text();
+      if (!r.ok) throw new Error(r.status + " " + t.slice(0, 300));
+      await env.DB.prepare("UPDATE cola SET miniatura_utc=?, miniatura_respuesta=? WHERE clave=?").bind(iso(), t.slice(0, 1500), v.clave).run();
+    } catch (e) { await anotar(env, "miniatura", v.clave + ": " + e.message); }
+  }
+}
 export async function publicar(env, tk) {
   if (!tk) return;
   // Subidas colgadas (>30 min): vuelven a la cola; yaSubido evita duplicarlas.
@@ -86,11 +104,6 @@ export async function publicar(env, tk) {
         env.DB.prepare("UPDATE cola SET estado='publicado', publicado_utc=?, verificado_utc=?, error=NULL, actualizado=datetime('now') WHERE clave=?").bind(it.snippet.publishedAt, iso(), v.clave),
         env.DB.prepare("UPDATE videos SET youtube_id=?, url=?, publicado_utc=?, titulo=? WHERE clave=?").bind(v.youtube_id, "https://www.youtube.com/shorts/" + v.youtube_id, it.snippet.publishedAt, it.snippet.title, v.clave)]);
       await poner(env, "api_publica_verificada", iso());
-      if (v.miniatura_url) try { // YouTube acepta miniatura propia en Shorts por la API desde nov-2026
-        const m = await fetch(v.miniatura_url);
-        const r = await fetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + v.youtube_id, { method: "POST", headers: { authorization: "Bearer " + tk, "content-type": m.headers.get("content-type") || "image/jpeg" }, body: await m.arrayBuffer() });
-        if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 200));
-      } catch (e) { await anotar(env, "miniatura", v.clave + ": " + e.message); }
     } else if (!it || ["failed", "rejected", "deleted"].includes(it.status.uploadStatus) || it.status.privacyStatus !== "public") {
       if (Date.now() - Date.parse(v.bloqueo_utc) > 36e5) {
         await env.DB.prepare("UPDATE cola SET estado='error', error=?, actualizado=datetime('now') WHERE clave=?").bind("No quedó público: " + (it ? it.status.uploadStatus + "/" + it.status.privacyStatus : "no existe"), v.clave).run();
@@ -202,6 +215,7 @@ export async function reloj(env) {
   let tk = null;
   try { tk = await token(env); } catch (e) { await anotar(env, "google", e); }
   try { await publicar(env, tk); } catch (e) { await anotar(env, "publicador", e); }
+  try { await miniaturas(env, tk); } catch (e) { await anotar(env, "miniatura", e); }
   const cuarto = Math.floor(m.getUTCMinutes() / 15);
   if (cuarto === 0) { try { await medir(env, tk); } catch (e) { await anotar(env, "metricas", e); } }
   if (cuarto === 1 && tk) { try { await analitica(env, tk); } catch (e) { await anotar(env, "analitica", e); } }
