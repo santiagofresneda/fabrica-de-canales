@@ -13,3 +13,5 @@
 | FFmpeg | montaje | LGPL/GPL (herramienta, no se distribuye) |
 | Personaje, escenarios, texturas, música, efectos y firma sonora | hechos en código para el canal | propios |
 Regla: ningún recurso nuevo entra sin fila aquí con licencia comprobada.
+
+- `fuentes/Poppins-Black.ttf`: Poppins, SIL Open Font License 1.1 (Indian Type Foundry), vía @fontsource/poppins.
