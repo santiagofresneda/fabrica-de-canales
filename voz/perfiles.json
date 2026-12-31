@@ -1,0 +1,107 @@
+{
+ "activo": "anterior",
+ "respaldo": [
+  "kokoro_plus",
+  "anterior"
+ ],
+ "perfiles": {
+  "canal": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M1": 0.55,
+    "M5": 0.3,
+    "M4": 0.15
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Identidad propia del canal: viva, cálida y cercana (mezcla de tres voces; no es la voz de nadie)."
+  },
+  "canal_grave": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M5": 0.55,
+    "M1": 0.35,
+    "M3": 0.1
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "La misma familia, más grave y tranquila."
+  },
+  "canal_joven": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M4": 0.5,
+    "M1": 0.5
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Más joven y ligera."
+  },
+  "kokoro_plus": {
+   "motor": "kokoro",
+   "mezcla": {
+    "em_alex": 0.6,
+    "am_michael": 0.4
+   },
+   "idioma": "es-419",
+   "vel": 1.12,
+   "tomas": 1,
+   "nota": "Kokoro con acento latino, bloques completos y mezcla más cálida."
+  },
+  "anterior": {
+   "motor": "kokoro",
+   "mezcla": {
+    "em_alex": 1
+   },
+   "idioma": "es",
+   "vel": 1.08,
+   "tomas": 1,
+   "fraseado": "frase",
+   "nota": "La voz usada hasta el 31-dic-2026, tal como era."
+  },
+  "supertonic_m1": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M1": 1
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Voz pura del motor, para comparar."
+  },
+  "supertonic_m3": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M3": 1
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Voz pura del motor, para comparar."
+  },
+  "supertonic_m4": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M4": 1
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Voz pura del motor, para comparar."
+  },
+  "supertonic_m5": {
+   "motor": "supertonic",
+   "mezcla": {
+    "M5": 1
+   },
+   "vel": 1.05,
+   "pasos": 32,
+   "tomas": 4,
+   "nota": "Voz pura del motor, para comparar."
+  }
+ },
+ "nota": "\"activo\" es la voz de producción. NO cambiarla hasta que Santiago escuche y elija."
+}

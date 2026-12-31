@@ -1,105 +1,76 @@
-# Narración gratis con Kokoro (Apache 2.0): frases con tiempos para animar al ritmo de la voz.
-# Uso: python3 narracion.py guion.json   -> narracion.wav + tiempos.json en la carpeta actual
+# Narración del canal: bloques completos, dirección emocional, control de calidad y tiempos por frase (y por palabra) para animar.
+# Uso: python3 narracion.py guion.json   -> narracion.wav + tiempos.json + voz_informe.json en la carpeta actual
 #
 # guion.json:
-# {"voz": "em_alex", "velocidad": 1.05,
-#  "secciones": [{"id": "hook", "parrafos": ["Texto...", {"voz": "ef_dora", "texto": "Otra voz..."}]}],
-#  "pronunciacion": [["2026", "dos mil veintiséis"], ["WiFi", "guaifai"]]}
+# {"voz": "canal", "ritmo": 1.0,
+#  "secciones": [{"id": "hook", "parrafos": ["[INCRÉDULO] ¿Este señor está vistiendo sus uvas? [PAUSA BREVE] [DIVERTIDO] Sí… una por una.",
+#                                             {"voz": "ef_dora", "texto": "Otra voz (personaje)..."}]}],
+#  "pronunciacion": [["Siffre", "sifr"]]}
 #
-# Voces en español: em_alex (hombre), ef_dora (mujer), em_santa (Papá Noel, solo Navidad).
-# Mezcla de voces: "em_alex*0.65+am_onyx*0.35" (más grave). Úsala solo si alguien la escuchó antes.
-import sys, os, re, json, subprocess
-MODEL_DIR = os.path.expanduser("~/kokoro")
-URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-
-
-def setup():
-    try:
-        import kokoro_onnx, soundfile  # noqa: F401
-    except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages",
-                        "kokoro-onnx", "soundfile"], check=True)
-    os.makedirs(MODEL_DIR, exist_ok=True)
-    for f in ["kokoro-v1.0.onnx", "voices-v1.0.bin"]:
-        p = os.path.join(MODEL_DIR, f)
-        if not os.path.exists(p) or os.path.getsize(p) < 1000:
-            subprocess.run(["curl", "-sSL", "-m", "900", "-o", p, URL + f], check=True)
-
-
-setup()
+# "voz": un perfil de voz/perfiles.json (canal, canal_grave, canal_joven, kokoro_plus, anterior). Sin "voz", o con "em_alex" (proyectos
+#        viejos), usa el perfil activo. Una voz o mezcla de Kokoro ("ef_dora", "em_alex*0.65+am_onyx*0.35") sirve para personajes.
+# Etiquetas de interpretación (nunca se pronuncian): [CURIOSIDAD] [INTRIGA] [SORPRESA] [INCRÉDULO] [SUSPENSO] [DIVERTIDO] [IRONÍA] [ASOMBRO]
+#        [EXPLICACIÓN] [REVELACIÓN] [COMPLICIDAD] y [PAUSA BREVE] [PAUSA] [PAUSA LARGA]. Sin etiqueta, la emoción se decide sola.
+# Números, fechas, %, unidades, siglas y marcas se leen solos (voz/normaliza.py y voz/pronunciacion.json).
+import sys, os, json
+AQ = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(AQ), "voz"))
+_g = json.load(open(sys.argv[1], encoding="utf-8"))
+_a = json.load(open(os.path.join(sys.path[0], "perfiles.json"), encoding="utf-8"))
+if (_g["voz"] if _g.get("voz") in _a["perfiles"] else _a["activo"]) == "anterior":   # la voz en uso hasta que el dueño elija otra
+    import runpy
+    if _g.get("voz") == "anterior":
+        _g["voz"] = "em_alex"
+        json.dump(_g, open("guion_anterior.json", "w"), ensure_ascii=False)
+        sys.argv[1] = "guion_anterior.json"
+    runpy.run_path(os.path.join(sys.path[0], "narracion_anterior.py"), run_name="__main__")
+    raise SystemExit
+import motor  # noqa: E402
+motor.paquetes(("numpy", "numpy"), ("soundfile", "soundfile"), ("scipy", "scipy"))
 import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
-from kokoro_onnx import Kokoro  # noqa: E402
+import narrador as N  # noqa: E402
+import maestro  # noqa: E402
 
 g = json.load(open(sys.argv[1], encoding="utf-8"))
-SAY = g.get("pronunciacion", [])
-VOZ = g.get("voz", "em_alex")
-VEL = g.get("velocidad", 1.05)
-k = Kokoro(os.path.join(MODEL_DIR, "kokoro-v1.0.onnx"), os.path.join(MODEL_DIR, "voices-v1.0.bin"))
-_cache = {}
-
-
-def voice(spec):
-    """'em_alex' o una mezcla 'em_alex*0.65+am_onyx*0.35'."""
-    if spec in _cache:
-        return _cache[spec]
-    if "+" in spec or "*" in spec:
-        v = None
-        for part in spec.split("+"):
-            name, _, w = part.strip().partition("*")
-            s = k.get_voice_style(name.strip()) * float(w or 1)
-            v = s if v is None else v + s
-    else:
-        v = spec
-    _cache[spec] = v
-    return v
-
-
-def spoken(t):
-    for a, b in SAY:
-        t = t.replace(a, b)
-    return t
-
-
-def sentences(p):
-    return [s for s in re.split(r"(?<=[.?!…])\s+(?=[¿¡A-ZÁÉÍÓÚÑ])", p) if s.strip()]
-
-
-SR = 24000
-audio, segs, t = [], [], 0.0
-
-
-def silence(sec):
-    global t
-    audio.append(np.zeros(int(SR * sec), dtype=np.float32))
-    t += sec
-
-
-silence(0.4)
-for sec in g["secciones"]:
-    st = t
-    for p in sec["parrafos"]:
-        texto, vz = (p["texto"], p.get("voz", VOZ)) if isinstance(p, dict) else (p, VOZ)
-        for s in sentences(texto):
-            a, _ = k.create(spoken(s), voice=voice(vz), speed=VEL, lang="es")
-            a = a.astype(np.float32)
-            idx = np.where(np.abs(a) > 0.01)[0]
-            if len(idx):
-                a = a[max(0, idx[0] - 240):idx[-1] + 480]
-            segs.append({"section": sec["id"], "text": s, "voz": vz,
-                         "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
-            audio.append(a)
-            t += len(a) / SR
-            silence(0.28)
-        silence(0.35)
-    segs.append({"section": sec["id"], "marker": "end", "start": round(st, 3), "end": round(t, 3)})
-    silence(0.6)
-
-full = np.concatenate(audio)
+vz = g.get("voz")
+vz = None if vz in (None, "em_alex") else vz
+perfil = vz if vz in N.PF["perfiles"] else None
+base = vz if vz and not perfil else None            # proyecto viejo con otra voz de Kokoro en todo el video
+ritmo = g.get("ritmo", 1.0)                         # >1 = pausas más largas
+extra = {a: b for a, b in g.get("pronunciacion", [])}
+F, marcas = [], []
+for i, sec in enumerate(g["secciones"]):
+    for j, p in enumerate(sec["parrafos"]):
+        texto, v = (p["texto"], p.get("voz", base)) if isinstance(p, dict) else (p, base)
+        for k, f in enumerate(N.dirige(texto, p.get("emo") if isinstance(p, dict) else None)):
+            f["sec"] = sec["id"]
+            f["voz"] = v or perfil or N.perfil()[0]
+            if v and v not in ("em_alex", *N.PF["perfiles"]):
+                f["personaje"] = {"voces": v, "vel": g.get("velocidad", 1.05)}
+            if k == 0 and F and f["antes"] is None:
+                f["antes"] = (0.95 if j == 0 else 0.5) * ritmo
+            F.append(f)
+r = N.narra(F, perfil, ritmo, extra)
+sr, T0 = r["sr"], 0.4
+x = maestro.voz(r["x"], sr, -16)
+full = np.concatenate([np.zeros(int(T0 * sr), "float32"), x, np.zeros(int(0.95 * sr), "float32")])
 full = full / np.max(np.abs(full)) * 0.89
-sf.write("narracion.wav", full, SR)
+segs, ini = [], None
+for i, f in enumerate(r["frases"]):
+    ini = f["ini"] + T0 if ini is None else ini
+    segs.append({"section": f["sec"], "text": f["texto"], "voz": f["voz"], "emo": f["emo"], "start": round(f["ini"] + T0, 3), "end": round(f["fin"] + T0, 3),
+                 "palabras": [[w, round(a + T0, 3), round(b + T0, 3)] for w, a, b in f["palabras"]]})
+    if i + 1 == len(r["frases"]) or r["frases"][i + 1]["sec"] != f["sec"]:
+        segs.append({"section": f["sec"], "marker": "end", "start": round(ini, 3), "end": round(f["fin"] + T0 + 0.35, 3)})
+        ini = None
+sf.write("narracion.wav", full, sr)
 json.dump(segs, open("tiempos.json", "w"), ensure_ascii=False, indent=1)
-print("duracion", round(t, 1), "s")
+json.dump(r["informe"], open("voz_informe.json", "w"), ensure_ascii=False, indent=1)
+inf = r["informe"]
+print("duracion", round(len(full) / sr, 1), "s · perfil", inf["perfil"], "· error", inf["error_total"], "· voz aprobada" if inf["aprobado"] else "· REVISAR voz_informe.json")
 for s in segs:
     if s.get("marker"):
         print(s["section"], s["start"], s["end"])
+if inf["error_total"] > 0.22:
+    raise SystemExit("La voz no pasó el control: cambia la frase o agrega la palabra a voz/pronunciacion.json")
