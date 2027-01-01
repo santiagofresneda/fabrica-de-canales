@@ -1,0 +1,12 @@
+voz-p
+burbuja-p
+punto-p
+boli-p
+dedo-p
+rosca-p
+voz
+burbuja
+boli
+helado_b
+helado_a
+punto
