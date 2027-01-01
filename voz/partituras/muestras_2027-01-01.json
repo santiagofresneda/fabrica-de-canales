@@ -1,7 +1,7 @@
 {
  "motor": "@cf/deepgram/aura-2-es",
  "encoding": "flac",
- "sample_rate": 48000,
+ "sample_rate": 24000,
  "lufs": -16,
  "muestras": {
   "A": {
