@@ -113,7 +113,9 @@ def ambiente(n,d):
     return x*np.minimum(1,t/.15)*np.minimum(1,(d-t)/.15)
 def main(V):
     J=json.load(open(V+'.json'));sb=json.load(open(V+'.sb.json'));D=J['dur'];N=int(D*sr);B=[a for a,*_ in J['T']]+[D];v=np.zeros(N);mu=np.zeros(N);am=np.zeros(N);ef=np.zeros(N)
-    a,q=sf.read(V+'.wav');a=resample_poly(a,sr//np.gcd(sr,q),q//np.gcd(sr,q));a=fil(a,75);a=a+.22*fil(a,2600,5200)-.12*fil(a,220,420);e=np.sqrt(np.maximum(1e-9,fil(a*a,b=18)));a*=np.minimum(1.6,(.11/np.maximum(e,.03))**.38);suma(v,a,0,1/np.abs(a).max()*.82)
+    a,q=sf.read(V+'.wav');a=resample_poly(a,sr//np.gcd(sr,q),q//np.gcd(sr,q))
+    if not J.get('maestro'):a=fil(a,75);a=a+.22*fil(a,2600,5200)-.12*fil(a,220,420);e=np.sqrt(np.maximum(1e-9,fil(a*a,b=18)));a*=np.minimum(1.6,(.11/np.maximum(e,.03))**.38)   # la voz nueva ya viene masterizada
+    suma(v,a,0,1/np.abs(a).max()*.82)
     def tramos(L):
         for i,(p,n) in enumerate(L):yield n,B[p],B[L[i+1][0]] if i+1<len(L) else D
     for i,(n,x,y) in enumerate(tramos(sb.get('musica',[[0,'curiosidad']]))):

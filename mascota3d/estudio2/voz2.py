@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Studio 2.0 · Voz + alineación real.  voz2.py <video>   Lee <video>.sb.json y escribe <video>.wav y <video>.json
-Cada plano: {"voz":"texto hablado","sub":"texto en *pantalla* (| corta bloque, palabra{frio} efecto)","vel":1.0,"tono":0,"pausa":0.12}
+La voz del canal sale de voz/narrador.py: genera bloques completos con dirección emocional, elige la mejor toma y revisa palabras omitidas.
+Cada plano: {"voz":"[INTRIGA] texto hablado","emo_voz":"intriga","sub":"texto en *pantalla* (| corta bloque, palabra{frio} efecto)","vel":1.0,"tono":0,"pausa":0.12}
 La alineación la hace un reconocedor de voz local (sherpa-onnx): sirve para subtítulos, visemas y para revisar la pronunciación."""
 import sys,json,os,re,unicodedata,difflib,numpy as np,soundfile as sf
 AQ=os.path.dirname(os.path.abspath(__file__))
@@ -78,7 +79,8 @@ def nivel(v,sr,dur):
     for i in range(n):
         s=v[int(i/30*sr):int((i+1)/30*sr)];e.append(float(np.sqrt((s**2).mean())) if len(s) else 0)
     m=np.percentile([q for q in e if q>.005] or [1],92);return [round(min(1,q/m),3) for q in e]
-def main(V):
+def main_anterior(V):
+    """La voz en uso hasta que el dueño elija otra (perfil "anterior"). No tocar."""
     from kokoro_onnx import Kokoro
     from scipy.signal import resample_poly
     sb=json.load(open(V+'.sb.json'));R=[AQ,'/home/claude/tts','/home/claude'];k=Kokoro(busca('kokoro-v1.0.onnx',R),busca('voices-v1.0.bin',R))
@@ -94,4 +96,44 @@ def main(V):
     for s,w,i in pend:sub+=subt(s,w,T[i+1][0]-.02 if i+1<len(T) else dur)
     sf.write(V+'.wav',v,sr);json.dump({'T':T,'dur':dur,'env':nivel(v,sr,dur),'palabras':pal,'sub':sub,'pron':rep},open(V+'.json','w'),ensure_ascii=False)
     print(V,'dur',dur,'palabras',len(pal));[print('  ¿pronunciación?',x['parecido'],'|',x['dice'],'→',x['oido']) for x in rep if x['parecido']<.86]
+def main(V):
+    """La voz la hace voz/narrador.py (perfil activo en voz/perfiles.json). Un plano con "voces" distinto de la voz del canal es un personaje (Kokoro)."""
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(AQ)),'voz'));import json as _j;pf=_j.load(open(os.path.join(sys.path[0],'perfiles.json')))
+    sb=json.load(open(V+'.sb.json'))
+    if (sb.get('voz_perfil') or os.environ.get('VOZ_PERFIL') or pf['activo'])=='anterior':return main_anterior(V)
+    import narrador as N,maestro;canal={None,'em_alex',sb.get('voces')} if sb.get('voces') in(None,'em_alex') else {None};F=[];ini=sb.get('inicio',.12);ant=0;arr=[]
+    for i,P in enumerate(sb['planos']):
+        if not P.get('voz'):ant+=P.get('dur',1);continue
+        vz=P.get('voces',sb.get('voces'));ff=N.dirige(P['voz'],P.get('emo_voz'))
+        for j,f in enumerate(ff):
+            f['plano']=i;f['vel']=P.get('vel',1);f['historia']=sb.get('historia');f['actua']=P.get('actua');f['perfil']=P.get('perfil_voz')
+            if vz not in canal:f['personaje']={'voces':vz,'tono':P.get('tono',0),'vel':sb.get('vel',1.08)}
+            if j==0 and (ant or f.get('antes') is not None):f['antes']=(f.get('antes') or 0)+ant if F else f.get('antes');arr.append((i,ant));ant=0
+        F+=ff
+        if 'pausa' in P and i+1<len(sb['planos']):ant+=P['pausa']
+    import actor
+    if pf['perfiles'].get(sb.get('voz_perfil') or os.environ.get('VOZ_PERFIL') or pf['activo'],{}).get('motor')=='actor' and not sb.get('sin_critica'):
+        m=actor.critica([dict(f,firma=actor.es_firma(f['texto'])) for f in F],sb.get('historia'))
+        if m:raise SystemExit('PARTITURA PLANA: '+' · '.join(m)+'. Reescribe emo_voz/actua en el storyboard (ver voz/PERSONAJE.md)')
+    mudo0=0
+    for P in sb['planos']:
+        if P.get('voz'):break
+        mudo0+=P.get('dur',1)
+    r=N.narra(F,sb.get('voz_perfil'),extra=sb.get('pronunciacion'));sr=r['sr'];x=maestro.voz(r['x'],sr,-16);off=ini+mudo0;T=[None]*len(sb['planos']);pal=[];rep=[]
+    for f in r['frases']:
+        i=f['plano'];a,b=round(off+f['ini'],3),round(off+f['fin'],3);T[i]=[a,b,''] if T[i] is None else [T[i][0],b,''];pal.append((i,[[w,round(off+u,3),round(off+v,3)] for w,u,v in f['palabras']]))
+    for b in r['informe']['bloques']:rep.append({'dice':b['texto'],'oido':b['oido'],'parecido':round(1-b['error'],3)})
+    t=ini
+    for i,P in enumerate(sb['planos']):   # planos sin voz: ocupan su duración justo antes del siguiente que habla
+        if T[i]:T[i][2]=P['voz'];t=T[i][1];continue
+        d=P.get('dur',1);n=next((T[j][0] for j in range(i+1,len(T)) if T[j]),None);q=sum(sb['planos'][j].get('dur',1) for j in range(i,next((j for j in range(i,len(T)) if T[j]),len(T))));a=round(n-q,3) if n is not None else round(t+.02,3);T[i]=[a,round(a+d,3),''];t=a+d
+    dur=round(max(T[-1][1],off+len(x)/sr)+sb.get('final',.15),3);v=np.concatenate([np.zeros(int(off*sr),'float32'),x]);v=np.pad(v,(0,max(0,int(dur*sr)-len(v))))[:int(dur*sr)];v*=.9/np.abs(v).max();sub=[]
+    for i,P in enumerate(sb['planos']):
+        w=[q for j,L in pal if j==i for q in L]
+        if w:sub+=subt(P.get('sub') or re.sub(r'\[[^\]]*\]','',P['voz']),w,T[i+1][0]-.02 if i+1<len(T) else dur)
+    sf.write(V+'.wav',v,sr);inf=r['informe'];json.dump({'T':T,'dur':dur,'env':nivel(v,sr,dur),'palabras':[q for _,L in pal for q in L],'sub':sub,'pron':rep,'maestro':1,'voz':inf},open(V+'.json','w'),ensure_ascii=False)
+    print(V,'dur',dur,'palabras',sum(len(L) for _,L in pal),'· perfil',inf['perfil'],'· error',inf['error_total'],'· '+('voz aprobada' if inf['aprobado'] else 'REVISAR VOZ'),'·',inf['segundos_generar'],'s')
+    for b in inf['bloques']:
+        if b['error']>.05 or b['avisos']:print('  ¿revisar?',b['error'],b['avisos'],'faltan',b['faltan'],'sobran',b['sobran'],'|',b['texto'],'→',b['oido'])
+    if inf['error_total']>.22:raise SystemExit('La voz no pasó el control: cambia la frase o agrega la palabra a voz/pronunciacion.json')
 if __name__=='__main__':main(sys.argv[1])
