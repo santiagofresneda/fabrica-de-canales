@@ -26,7 +26,7 @@ export async function voces(env) {
       if (hoy.n + f.texto.length > TOPE_DIARIO) return;   // sigue mañana
       const r = await env.DB.prepare("UPDATE voz_pedidos SET estado='en curso',hecho=datetime('now') WHERE id=? AND estado='pendiente'").bind(f.id).run();
       if (!r.meta.changes) continue;
-      const o = { text: f.texto, speaker: f.voz, encoding: "flac", sample_rate: 24000 };
+      const o = { text: f.texto, speaker: f.voz, encoding: "linear16", container: "wav", sample_rate: 24000 };
       if (f.velocidad) o.speed = Math.min(Math.max(Number(f.velocidad), 0.9), 1.5);   // rango recomendado en español
       const a = await env.AI.run(MODELO, o, { returnRawResponse: true });
       if (!a.ok) throw new Error(a.status + " " + (await a.text()).slice(0, 300));
