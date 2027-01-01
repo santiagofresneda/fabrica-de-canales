@@ -1,0 +1,49 @@
+{
+ "motor": "@cf/deepgram/aura-2-es",
+ "encoding": "flac",
+ "sample_rate": 48000,
+ "lufs": -16,
+ "muestras": {
+  "A": {
+   "personalidad": "El amigo curioso",
+   "voz": "javier",
+   "pedido": 2,
+   "partitura": "asombro abierto; energía 4; ágil; énfasis: décadas, otra, ninguna; pausas cortas"
+  },
+  "B": {
+   "personalidad": "El sarcástico inteligente",
+   "voz": "sirio",
+   "pedido": 3,
+   "frase1": "pedido 9",
+   "partitura": "ironía seca; energía 2; lento; silencio antes de cada remate; sin exclamaciones"
+  },
+  "C": {
+   "personalidad": "El contador de historias",
+   "voz": "javier",
+   "pedido": 4,
+   "partitura": "intriga creciente; energía 3; pausas dramáticas antes de la revelación"
+  },
+  "D": {
+   "personalidad": "El científico rebelde",
+   "voz": "aquila",
+   "pedido": 5,
+   "frase_artritis": "pedido 1",
+   "partitura": "indignación divertida; energía 5; rápido; énfasis: décadas, ninguna"
+  },
+  "E": {
+   "personalidad": "El personaje de Ah, por eso",
+   "voz": "javier",
+   "pedido": 6,
+   "apertura": "pedido 4",
+   "frase_quieta": "pedido 2",
+   "partitura": "incredulidad → complicidad → suspenso → revelación → burla cariñosa; energía 3-4-2-4-2"
+  },
+  "E extra": {
+   "personalidad": "El personaje, con reacciones y risas",
+   "voz": "javier",
+   "pedido": 7,
+   "partitura": "igual que E, con «espera», «ja», «mmm», «o sea»"
+  }
+ },
+ "textos": "tabla D1 voz_pedidos (ah-por-eso), ids 1-9"
+}
