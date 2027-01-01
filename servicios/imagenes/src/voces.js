@@ -26,7 +26,7 @@ export async function voces(env) {
       if (hoy.n + f.texto.length > TOPE_DIARIO) return;   // sigue mañana
       const r = await env.DB.prepare("UPDATE voz_pedidos SET estado='en curso',hecho=datetime('now') WHERE id=? AND estado='pendiente'").bind(f.id).run();
       if (!r.meta.changes) continue;
-      const a = await env.AI.run(MODELO, { text: f.texto, speaker: f.voz, encoding: "flac", sample_rate: 48000 }, { returnRawResponse: true });
+      const a = await env.AI.run(MODELO, { text: f.texto, speaker: f.voz, encoding: "flac", sample_rate: 24000 }, { returnRawResponse: true });
       if (!a.ok) throw new Error(a.status + " " + (await a.text()).slice(0, 300));
       const s = b64(await a.arrayBuffer());
       const q = [];
