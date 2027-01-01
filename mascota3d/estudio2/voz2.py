@@ -106,11 +106,15 @@ def main(V):
         if not P.get('voz'):ant+=P.get('dur',1);continue
         vz=P.get('voces',sb.get('voces'));ff=N.dirige(P['voz'],P.get('emo_voz'))
         for j,f in enumerate(ff):
-            f['plano']=i;f['vel']=P.get('vel',1)
+            f['plano']=i;f['vel']=P.get('vel',1);f['historia']=sb.get('historia');f['actua']=P.get('actua');f['perfil']=P.get('perfil_voz')
             if vz not in canal:f['personaje']={'voces':vz,'tono':P.get('tono',0),'vel':sb.get('vel',1.08)}
             if j==0 and (ant or f.get('antes') is not None):f['antes']=(f.get('antes') or 0)+ant if F else f.get('antes');arr.append((i,ant));ant=0
         F+=ff
         if 'pausa' in P and i+1<len(sb['planos']):ant+=P['pausa']
+    import actor
+    if pf['perfiles'].get(sb.get('voz_perfil') or os.environ.get('VOZ_PERFIL') or pf['activo'],{}).get('motor')=='actor' and not sb.get('sin_critica'):
+        m=actor.critica([dict(f,firma=actor.es_firma(f['texto'])) for f in F],sb.get('historia'))
+        if m:raise SystemExit('PARTITURA PLANA: '+' · '.join(m)+'. Reescribe emo_voz/actua en el storyboard (ver voz/PERSONAJE.md)')
     mudo0=0
     for P in sb['planos']:
         if P.get('voz'):break
