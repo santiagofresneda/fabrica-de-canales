@@ -1,0 +1,4 @@
+from dirige import *
+LT="A ver, ¡espera! ¿Este tipo se pasó cincuenta años tronándose los dedos, de una sola mano? ¿Y la otra? Casi intacta. ¿Y sabes por qué? Porque su mamá le dijo que eso le iba a dar artritis. ¡Y el hombre decidió comprobarlo! Después de cincuenta años, ¿qué encontró? Ninguna diferencia aparente entre sus manos. O sea, ¡cincuenta años de investigación científica para poder decirle a su mamá: ¿Viste?! Ah, por eso."
+LI="Completely spontaneous, relaxed chat between friends, unpredictable. He speeds up when excited, slows down for the joke, mumbles a little, emphasizes odd words, amused and ironic. Not reading, not announcing."
+sd=int(sys.argv[1]);A=Actor();c=A.cod(LT,LI,[],sd,temperature=1.05);print('tokens',len(c),flush=True);sf.write(f'q/j/L_{sd}.wav',A.oye([c]),24000);print('L',sd,flush=True)
