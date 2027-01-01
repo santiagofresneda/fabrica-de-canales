@@ -6,6 +6,7 @@ sin=lambda s:unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').dec
 EMO={'explicacion':dict(m=(0,0,0),k=1.12,v=1.03,p=0),'curiosidad':dict(m=(.12,0,.03),k=1.22,v=1.02,p=0),'intriga':dict(m=(-.10,.22,0),k=1.18,v=.95,p=.06),'suspenso':dict(m=(-.18,.32,0),k=1.18,v=.91,p=.12),
  'sorpresa':dict(m=(.30,-.10,0),k=1.32,v=1.03,p=0),'incredulidad':dict(m=(.24,-.05,0),k=1.30,v=.97,p=0),'asombro':dict(m=(.20,0,0),k=1.28,v=.96,p=.05),'humor':dict(m=(.16,-.05,.10),k=1.25,v=1.03,p=.10),
  'ironia':dict(m=(0,.08,.10),k=1.28,v=.97,p=.12),'revelacion':dict(m=(.10,.10,0),k=1.27,v=.96,p=.34),'complicidad':dict(m=(-.08,.12,.12),k=1.10,v=.98,p=.05)}
+for _e,_b in dict(ternura='complicidad',asco='incredulidad',miedo='suspenso',reto='complicidad',instruccion='explicacion',frustracion='incredulidad',orgullo='humor',nostalgia='complicidad').items():EMO[_e]=EMO[_b]   # solo el personaje (actor.py) las actúa distinto
 SIN={'incredulo':'incredulidad','incredula':'incredulidad','divertido':'humor','comico':'humor','gracioso':'humor','burla':'ironia','ironico':'ironia','misterio':'intriga','intrigado':'intriga','tension':'suspenso','sorprendido':'sorpresa','asombrado':'asombro','curioso':'curiosidad','explica':'explicacion','explicando':'explicacion','revela':'revelacion','complice':'complicidad','secreto':'complicidad','felicidad':'humor','miedo':'suspenso','duda':'incredulidad'}
 PAU={'pausa breve':.28,'pausa':.5,'pausa larga':.8,'pausa dramatica':.6}
 def clave(e):
@@ -42,5 +43,6 @@ def dirige(texto,emo=None):
             continue
         for f in frases(tr):r.append({'texto':f,'emo':e,'antes':pa});pa=None
         if tr.strip():e=None
+    for f in r:f['dirigida']=bool(f['emo'] or clave(emo or ''))
     for i,f in enumerate(r):f['emo']=f['emo'] or clave(emo or '') or auto(f['texto'],i,len(r))
     return r

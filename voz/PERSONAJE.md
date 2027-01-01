@@ -1,16 +1,30 @@
-# El narrador de «Ah, por eso» (EN PRUEBA: no usar en producción hasta que Santiago elija)
-Hombre de unos 30, latino, cálido, algo grave, pícaro. Le cuenta algo increíble a un amigo; no lee, reacciona.
+# El narrador de «Ah, por eso» (voz elegida por Santiago el 1-ene-2027: M, con la firma 3)
+**Quién es:** el amigo inteligente, curioso y un poco sarcástico que acaba de descubrir algo y no aguanta las ganas de contártelo. Unos 30 años, latino, grave, cálido. No lee: reacciona.
+Perfil `personaje` en `perfiles.json` → `actor.py`. Identidad fija: `qwen/id.pt`. Firma fija: `firma.wav` (la misma grabación en todos los videos; no se regenera).
+
+## Cada historia se actúa distinto (obligatorio)
+El director, que ya leyó la historia, escribe la partitura en el storyboard. El análisis automático es solo un respaldo.
+1. En la raíz, `"historia"`: absurdo · misterio · reto · ironia · asombro · ternura · asco · fracaso. ¿Qué siente él por ESTA historia?
+2. En cada plano con voz, `"emo_voz"`: explicacion curiosidad intriga suspenso sorpresa incredulidad asombro humor ironia revelacion complicidad ternura asco miedo reto instruccion frustracion orgullo nostalgia.
+3. En los planos clave, `"actua"`: una frase en inglés con el SUBTEXTO, no con el adjetivo. Bien: «Deadpan, barely holding the laugh», «sticking up for the poor finger». Mal: «happy».
+4. Pregúntate en cada frase: ¿qué piensa él que no está diciendo? ¿Se lo esperaba? ¿De quién se está riendo? Si dos frases seguidas tienen la misma respuesta, una sobra.
+5. La curva cambia según la historia: misterio empieza bajito; fracaso se seca con cada intento; reto provoca y luego se burla; ternura defiende a alguien. No repetir la curva del video anterior.
+`voz2.py` no graba si la partitura es plana (menos de 5 emociones, 4 seguidas iguales, una sola > 40 %, sin revelación o sin humor).
 
 ## Cómo se escribe para él
-- Primero la reacción, luego el dato: «Espera. ¿Este señor le está poniendo ropa a las uvas?».
-- Frases de tamaños muy distintos. Máximo una idea por frase. Preguntas que se contesta él mismo.
-- Opina sobre lo absurdo, nunca inventa datos ni vivencias propias («a mí me pasó…» está prohibido).
-- Una broma cada 15–20 s como mucho; se calla antes y después del remate. Nada de gritos ni entusiasmo fijo.
-- Prohibido: «descubre», «sabías que», «en este video», «increíble pero cierto».
+- Primero la reacción, luego el dato. Frases de tamaños muy distintos; una idea por frase; preguntas que se contesta él mismo.
+- Opina sobre lo absurdo; nunca inventa datos ni vivencias propias.
+- Máximo 75 palabras (esta voz habla con pausas: 75 palabras ≈ 30 s).
+- Cierra con «Ah, por eso.» como frase propia al final, o con «… dile: Ah, por eso.». Nunca a mitad de oración («Ah, por eso existe» la rompe). Sin el efecto `ahporeso` encima.
+- No escribir risas, «mmm» ni puntos suspensivos de adorno. Prohibido «descubre», «sabías que», «en este video».
 
-## Partitura (por frase, nunca se pronuncia)
-emoción · intención · energía 1–5 · velocidad relativa · palabras con énfasis · pausa antes/después · transición · humor.
+## Lecciones del motor (Qwen3-TTS CustomVoice)
+- La instrucción influye poco con la identidad fija: la actuación sale de elegir entre tomas (`tomas`: 3, hasta 7 si falla) por ritmo, tono y rango. Bloques muy cortos sueltos pierden parecido: el contexto lo arregla.
+- Tarda 10–20 min por Short en 2 núcleos. Si se corta, volver a correr `voz2.py`: retoma lo hecho. No correr a la vez que un render.
+- Necesita huggingface.co, *.huggingface.co y *.hf.co. Si no hay red o falla, entra sola la voz anterior: en ese caso NO publicar el video; déjalo en reserva y anótalo en `errores`.
+- Licencia: Apache 2.0 (código y pesos). En la descripción de cada video: «Voz generada con IA».
 
+# Historia: pruebas con otros motores
 ## Cómo se traduce a Aura-2 (no acepta etiquetas: actúa según el texto)
 - EVITAR «…»: en Aura-2 genera respiros audibles (E extra: 24 respiros, ~12 de 39 s). Usar coma o punto. «. » corta = remate seco; «¡ !» solo donde de verdad sube; coma antes de la palabra clave = énfasis.
 - PROHIBIDO escribir risas o «mmm»: se leen. La sonrisa sale de «¡ !» en la palabra justa.

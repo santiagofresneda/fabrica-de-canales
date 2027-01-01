@@ -87,6 +87,31 @@ def hueco(f,ant,rit):
     if f.get('antes') is not None:return f['antes']
     if ant is None:return 0
     b={'…':.30,'?':.20,'!':.14,'.':.11,':':.14}.get(ant['texto'].rstrip()[-1:],.05);return min(.62,(b+EMO[f['emo']]['p']*(1 if ant['emo']!=f['emo'] else .3))*rit)
+def _firma(F):
+    """«Ah, por eso» va aparte: es la firma grabada del canal"""
+    import actor;r=[]
+    Q=[]
+    for f in F:   # «…dile: Ah, por eso.» también separa la firma
+        m=re.match(r'^(.+?[:,…])\s*(a+h+\W+por\s+eso+[.…!]*)$',f['texto'],re.I|re.S);Q+=[dict(f,texto=m[1]),dict(f,texto=m[2],antes=.3)] if m else [f]
+    for f in Q:
+        m=re.match(r'^(\W*a+h+\W+por\s+eso+)\s*[:.…!]+\s*(.+)$',f['texto'],re.I|re.S)
+        if m:r+=[dict(f,texto=m[1]+'.',emo='revelacion'),dict(f,texto=m[2][0].upper()+m[2][1:],emo='humor',antes=None)]
+        else:r.append(f)
+    for f in r:
+        f['firma']=actor.es_firma(f['texto'])
+        if f['firma'] and f.get('antes') is None:f['antes']=.42
+    return r
+def _actua(F,p,inf):
+    """el personaje: voz/actor.py genera los bloques; aquí se bajan respiros y se alinean"""
+    import actor,personaje;par=[]
+    if any(f.get('personaje') for f in F):raise ValueError('el perfil actor no mezcla otros personajes todavía')
+    for x,ix,papel,q in actor.bloques(F,p.get('tomas',3),p.get('semilla',7),F[0].get('historia')):
+        fr=[F[i] for i in ix];tx=' '.join(f['dicho'] for f in fr);q.setdefault('avisos',[]);q['emociones']=[papel];inf.append(q)
+        if papel=='firma':par.append((x,fr,[['Ah,',0,.42],['por',.5,.72],['eso.',.72,1.33]]));continue
+        x=recorta(personaje.limpia(x,48000,baja=12,largo=(.03,.8)),48000);par.append((x,fr,oido.alinea(tx.split(),x,48000)))
+    mal=[q['texto'] for q in inf if q['error']>.14 or q['repite']]
+    if mal:raise RuntimeError('bloques que no pasaron el control: '+' | '.join(mal))
+    return par
 def narra(F,nombre=None,rit=1.0,extra=None):
     """→ dict(x, sr, frases=[{texto,dicho,emo,ini,fin,palabras}], informe)"""
     cola=[nombre or perfil()[0]]+[q for q in PF['respaldo'] if q!=(nombre or perfil()[0])];err=[]
@@ -95,13 +120,15 @@ def narra(F,nombre=None,rit=1.0,extra=None):
         except Exception as e:err.append(f'{n}: {type(e).__name__}: {e}'[:300]);print('AVISO voz:',err[-1],'→ uso el respaldo',file=sys.stderr)
     raise RuntimeError('Ningún motor de voz funcionó: '+' | '.join(err))
 def _narra(F,n,rit,extra,err):
-    t0=time.time();_,p=perfil(n);M=_motor(p);sr=M.sr;inf=[]
+    t0=time.time();_,p=perfil(n);act=p['motor']=='actor';M=None if act else _motor(p);sr=48000 if act else M.sr;inf=[]
+    if act:F=_firma(F)
     for f in F:
         f['dicho']=normaliza(f['texto'],extra)
         if not re.search(r'\w',f['dicho']):raise ValueError('frase vacía: '+f['texto'])
     ref=None;rp=f'{AQ}/identidad_{n}.json'
     if os.path.exists(rp):ref=np.array(json.load(open(rp)))
     B=[[i] for i in range(len(F))] if p.get('fraseado')=='frase' else bloques(F);par=[]
+    if act:par=_actua(F,p,inf);B=[]
     for b,ix in enumerate(B):
         q=F[ix[0]].get('personaje')
         if not q:par+=_bloque(M,p,[F[i] for i in ix],ref,b,inf);continue

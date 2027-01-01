@@ -1,10 +1,15 @@
 {
  "activo": "anterior",
  "respaldo": [
-  "kokoro_plus",
   "anterior"
  ],
  "perfiles": {
+  "personaje": {
+   "motor": "actor",
+   "tomas": 3,
+   "semilla": 7,
+   "nota": "Voz M con firma 3, elegida por Santiago el 1-ene-2027. Identidad propia diseñada con Qwen3-TTS (Apache 2.0)."
+  },
   "canal": {
    "motor": "supertonic",
    "mezcla": {
