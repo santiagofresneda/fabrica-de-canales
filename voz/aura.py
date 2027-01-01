@@ -5,7 +5,7 @@ El audio lo genera el Worker servicios/imagenes (src/voces.js) a partir de la ta
 Tope: 3.600 caracteres al día (10.000 neuronas gratis, compartidas con las imágenes)."""
 import sys,json,base64,subprocess,tempfile,os,re,numpy as np,soundfile as sf
 def lee(j):
-    r=sorted(json.load(open(j))[0]['results'],key=lambda x:x['n']);b=base64.b64decode(''.join(x['datos'] for x in r));sr=48000  # pedir 24 kHz: a 48 kHz el servicio interpola en línea recta y mete siseo. El FLAC llega en flujo, sin duración: se decodifica con ffmpeg
+    r=sorted(json.load(open(j))[0]['results'],key=lambda x:x['n']);b=base64.b64decode(''.join(x['datos'] for x in r));sr=48000  # pedir 24 kHz: a 48 kHz el servicio interpola en línea recta y mete siseo. El FLAC llega en flujo, sin duración; desde el 1-ene se pide WAV de 24 kHz: se decodifica con ffmpeg
     return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','-','-ac','1','-ar',str(sr),'-f','f32le','-'],input=b,capture_output=True,check=True).stdout,'<f4').copy(),sr
 def pausas(x,sr,tope=.7,borde=.12):
     """Acorta solo silencios reales; nunca toca la voz (deja 60 ms a cada lado)."""
