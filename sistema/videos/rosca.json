@@ -4,9 +4,10 @@
  "categoria": "Tradición",
  "tipo": "Short",
  "tipo_contenido": "historias",
- "duracion_s": 38.3,
+ "duracion_s": 49.9,
  "grupo": "linea_base",
  "motor_version": "1.x",
  "formato_visual": "3D real",
- "notas": "Producido antes del sistema autónomo; cuenta como línea base, no entra al experimento"
+ "notas": "Producido antes del sistema autónomo; cuenta como línea base, no entra al experimento",
+ "voz": "personaje (Qwen3-TTS, voz M, firma 3)"
 }
