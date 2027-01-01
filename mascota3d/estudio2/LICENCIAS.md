@@ -6,7 +6,8 @@
 | @pmndrs/assets · HDRI de Poly Haven | luz ambiente y reflejos | CC0 |
 | @dimforge/rapier3d-compat | física (evaluada) | Apache-2.0 |
 | Poppins (Indian Type Foundry) | subtítulos y letras 3D | OFL 1.1 |
-| Kokoro 82M + kokoro-onnx | voz | Apache-2.0 / MIT |
+| Qwen3-TTS 1.7B CustomVoice (código y pesos) | voz del canal; identidad sintética propia, sin imitar a nadie | Apache-2.0 |
+| Kokoro 82M + kokoro-onnx | voz de respaldo | Apache-2.0 / MIT |
 | sherpa-onnx | escuchar la voz y sacar tiempos | Apache-2.0 |
 | Modelo zipformer español «kroko» | reconocimiento | revisar la ficha del modelo; solo se usa para medir, no queda en el video |
 | OpenCV, NumPy, SciPy, soundfile, Playwright | acabado y sonido | Apache-2.0 / BSD |

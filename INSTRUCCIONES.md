@@ -39,7 +39,7 @@ Antes: `bash scripts/revisar_red.sh`. Trabaja en una carpeta nueva; copia ahí `
 2. **Guion** (`references/guion_ejemplo.md` como modelo de calidad): gancho ≤ 15 s que abre con clip real, 5 partes con
    mini-cliffhangers, cierre con suscripción y pregunta. 900–1.500 palabras, español neutro hablado. 3 títulos, concepto
    de miniatura, 3 momentos para Shorts, fuentes.
-3. **Voz**: `guion.json` (formato en `scripts/narracion.py`; voz por párrafo para formato a dos voces; `pronunciacion`
+3. **Voz** (en «Ah, por eso» manda `sistema/MANUAL.md` → LA VOZ; lo siguiente es para otros canales): `guion.json` (formato en `scripts/narracion.py`; voz por párrafo para formato a dos voces; `pronunciacion`
    con años en letras y marcas/siglas en inglés como suenan) → `python3 scripts/narracion.py guion.json` → narracion.wav
    y tiempos.json. Si el dueño revisa antes, envíale el MP3.
 4. **Clips reales** (1/3 a 1/2 del tiempo): `python3 scripts/clips.py buscar "<tema en inglés>"`, elige candidatos sin

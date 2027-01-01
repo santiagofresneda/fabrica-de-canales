@@ -95,7 +95,9 @@
      1.7,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "incredulidad",
+   "actua": "Can't believe the original plan, amused."
   },
   {
    "n": 2,
@@ -215,7 +217,9 @@
      0.7
     ]
    ],
-   "k": 0.78
+   "k": 0.78,
+   "emo_voz": "explicacion",
+   "actua": "Setting up the joke, innocent tone."
   },
   {
    "n": 3,
@@ -258,7 +262,9 @@
      0.3,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "curiosidad",
+   "actua": "Mock admiration for a very dumb idea."
   },
   {
    "n": 4,
@@ -342,7 +348,9 @@
      0.5
     ]
    ],
-   "k": 0.85
+   "k": 0.85,
+   "emo_voz": "sorpresa",
+   "actua": "Of course it went wrong, laughing inside."
   },
   {
    "n": 5,
@@ -443,7 +451,9 @@
      0.6
     ]
    ],
-   "k": 0.78
+   "k": 0.78,
+   "emo_voz": "humor",
+   "actua": "Dry, instant verdict."
   },
   {
    "n": 6,
@@ -545,7 +555,9 @@
      1.6,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "ironia",
+   "actua": "Even drier, savoring the second failure."
   },
   {
    "n": 7,
@@ -632,7 +644,9 @@
      0.9,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "frustracion",
+   "actua": "Comic exhaustion at the endless list."
   },
   {
    "n": 8,
@@ -706,7 +720,9 @@
      1.7,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "suspenso",
+   "actua": "Something valuable is at stake, tense."
   },
   {
    "n": 9,
@@ -794,7 +810,9 @@
      1.1,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "complicidad",
+   "actua": "Simple, warm, here it comes."
   },
   {
    "n": 10,
@@ -834,7 +852,9 @@
      0.5
     ]
    ],
-   "k": 0.62
+   "k": 0.62,
+   "emo_voz": "asombro",
+   "actua": "Admiring how elegant it is."
   },
   {
    "n": 11,
@@ -911,12 +931,14 @@
      0.05,
      0.8
     ]
-   ]
+   ],
+   "emo_voz": "orgullo",
+   "actua": "Quiet triumph after so many failures."
   },
   {
    "n": 12,
-   "voz": "Ah, por eso existe: falló en la pared… y triunfó en la caja.",
-   "sub": "*Ah, *por *eso|existe:|*falló en la pared…|y *triunfó|en la *caja",
+   "voz": "Ah, por eso: falló en la pared… y triunfó en la caja.",
+   "sub": "*Ah, *por *eso:|*falló en la pared…|y *triunfó|en la *caja",
    "objetivo": "Recompensa: el fracaso cambió de lugar",
    "set": "estudio",
    "setOp": {
@@ -990,16 +1012,13 @@
    ],
    "sfx": [
     [
-     "ahporeso",
-     0,
-     1.1
-    ],
-    [
      "pop",
      2.7,
      0.7
     ]
-   ]
+   ],
+   "emo_voz": "revelacion",
+   "actua": "Savors the contrast: failed there, won here."
   },
   {
    "n": 13,
@@ -1106,7 +1125,10 @@
      1.6,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "ironia",
+   "actua": "Pointing at the listener, caught you, smiling."
   }
- ]
+ ],
+ "historia": "fracaso"
 }

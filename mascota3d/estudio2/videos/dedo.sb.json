@@ -3,7 +3,7 @@
  "voces": "em_alex",
  "vel": 1.08,
  "inicio": 0.12,
- "final": 0.1,
+ "final": 0.35,
  "semilla": 11,
  "reto": {
   "planos": [
@@ -117,7 +117,9 @@
      0.75,
      0.7
     ]
-   ]
+   ],
+   "emo_voz": "reto",
+   "actua": "Provocative, like betting a friend he can't do it; the last word lands with a smirk."
   },
   {
    "n": 2,
@@ -143,7 +145,8 @@
      0.28,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "instruccion"
   },
   {
    "n": 3,
@@ -171,7 +174,8 @@
      0.7,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "instruccion"
   },
   {
    "n": 4,
@@ -211,7 +215,9 @@
      0.7,
      1.2
     ]
-   ]
+   ],
+   "emo_voz": "complicidad",
+   "actua": "Quick check, teasing: 'nice and close together'."
   },
   {
    "n": 5,
@@ -267,7 +273,9 @@
      0.9,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "explicacion",
+   "actua": "Casual, dismissive: too easy."
   },
   {
    "n": 6,
@@ -314,7 +322,9 @@
       ]
      ]
     }
-   ]
+   ],
+   "emo_voz": "ironia",
+   "actua": "Falsely impressed, sing-song: 'that one too'."
   },
   {
    "n": 7,
@@ -343,7 +353,9 @@
      1.2,
      0.5
     ]
-   ]
+   ],
+   "emo_voz": "suspenso",
+   "actua": "Slows down, mischievous, he already knows it will fail."
   },
   {
    "n": 8,
@@ -493,7 +505,9 @@
      0.6,
      0.35
     ]
-   ]
+   ],
+   "emo_voz": "humor",
+   "actua": "Deadpan, barely holding the laugh: 'nothing?'"
   },
   {
    "n": 11,
@@ -526,7 +540,9 @@
      0.9
     ]
    ],
-   "k": 0.55
+   "k": 0.55,
+   "emo_voz": "revelacion",
+   "actua": "Defends the finger first, then delighted reveal on 'amarrado'."
   },
   {
    "n": 12,
@@ -554,7 +570,9 @@
      0.6
     ]
    ],
-   "k": 0.55
+   "k": 0.55,
+   "emo_voz": "intriga",
+   "actua": "Leans in, fascinated by the hidden mechanism."
   },
   {
    "n": 13,
@@ -586,7 +604,8 @@
      0.4
     ]
    ],
-   "k": 0.55
+   "k": 0.55,
+   "emo_voz": "frustracion"
   },
   {
    "n": 14,
@@ -623,12 +642,14 @@
      0.7
     ]
    ],
-   "k": 0.55
+   "k": 0.55,
+   "emo_voz": "asombro",
+   "actua": "Fascinated but quick, two lucky ones."
   },
   {
    "n": 15,
-   "voz": "Ah, por eso: tu dedo no es flojo. Está mal acompañado.",
-   "sub": "Ah, por *eso:|tu dedo|no es *flojo|Está *mal|*acompañado",
+   "voz": "Tu dedo no es flojo. Está mal acompañado.",
+   "sub": "Tu dedo|no es *flojo|Está *mal|*acompañado",
    "set": "sala",
    "k": 0.76,
    "toma": {
@@ -677,21 +698,18 @@
    ],
    "sfx": [
     [
-     "ahporeso",
-     0,
-     0.9
-    ],
-    [
      "boing",
-     2.2,
+     1.3,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "ternura",
+   "actua": "Tender and amused, sticking up for the poor finger, then dry punchline."
   },
   {
    "n": 16,
-   "voz": "Pónselo a alguien. A ver si el suyo sube.",
-   "sub": "Pónselo a *alguien|A ver si|el suyo *sube",
+   "voz": "Pónselo a alguien. Y cuando no le suba, dile: Ah, por eso.",
+   "sub": "Pónselo a *alguien|Y cuando *no le suba,|dile:|*Ah, *por *eso",
    "set": "sala",
    "toma": {
     "tipo": "pm",
@@ -707,6 +725,12 @@
        0,
        "picardia",
        1
+      ],
+      [
+       3.2,
+       "descubrimiento",
+       1,
+       0.2
       ]
      ],
      "acc": [
@@ -735,7 +759,11 @@
      0.1,
      0.5
     ]
-   ]
+   ],
+   "emo_voz": "complicidad",
+   "actua": "Conspiratorial, planning a little prank together, smiling."
   }
- ]
+ ],
+ "voz_perfil": "personaje",
+ "historia": "reto"
 }

@@ -81,7 +81,9 @@
      0.7,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "reto",
+   "actua": "Hushed dare, mysterious, smirking."
   },
   {
    "n": 2,
@@ -154,7 +156,9 @@
      1.7,
      0.9
     ]
-   ]
+   ],
+   "emo_voz": "instruccion",
+   "actua": "Close and calm, guiding him through a magic trick."
   },
   {
    "n": 3,
@@ -227,7 +231,9 @@
      0.6,
      1.4
     ]
-   ]
+   ],
+   "emo_voz": "instruccion",
+   "actua": "Slower, careful, building tension."
   },
   {
    "n": 4,
@@ -315,7 +321,9 @@
      4.0,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "suspenso",
+   "actua": "Almost a whisper, holding his breath."
   },
   {
    "n": 5,
@@ -359,7 +367,9 @@
      0.9,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "complicidad",
+   "actua": "Curious, half smile, already knows the answer."
   },
   {
    "n": 6,
@@ -393,7 +403,9 @@
      3.0,
      0.7
     ]
-   ]
+   ],
+   "emo_voz": "intriga",
+   "actua": "Leans in, revealing something slightly unsettling."
   },
   {
    "n": 7,
@@ -437,7 +449,9 @@
      0.7
     ]
    ],
-   "luz": "interior"
+   "luz": "interior",
+   "emo_voz": "asombro",
+   "actua": "Fascinated, a bit creeped out by his own brain."
   },
   {
    "n": 8,
@@ -486,13 +500,9 @@
      {}
     ]
    ],
-   "sfx": [
-    [
-     "ahporeso",
-     0,
-     0.9
-    ]
-   ]
+   "sfx": [],
+   "emo_voz": "revelacion",
+   "actua": "Delighted, then mock outrage on 'inventado'."
   },
   {
    "n": 9,
@@ -570,7 +580,9 @@
      0,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "humor",
+   "actua": "Playful, casual, ready to go again."
   }
  ],
  "estatico_ok": [
@@ -585,5 +597,6 @@
    4
   ],
   "segundos": 5
- }
+ },
+ "historia": "misterio"
 }

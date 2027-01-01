@@ -16,7 +16,7 @@ Ejemplos completos para copiar: `videos/` (dedo, punto, boli, helado_b, burbuja,
 
 ## Storyboard (`clave.sb.json`) = lo que se renderiza
 Raíz: `voces, vel, inicio, final, semilla, musica:[[plano,"curiosidad"]], ambiente:[[plano,"cocina"]], planos:[]`.
-Plano: `voz` (o `dur` si no habla), `sub` (`|` corta, `*palabra` resalta, `{frio|rapido|crece|chico}`), `vel, tono, pausa, objetivo, set, setOp, luz, toma, actores, fx, sfx`.
+Plano: `voz` (o `dur` si no habla), `emo_voz` y `actua` (obligatorios con la voz nueva; `historia` va en la raíz: ver `../../voz/PERSONAJE.md`), `sub` (`|` corta, `*palabra` resalta, `{frio|rapido|crece|chico}`), `vel, tono, pausa, objetivo, set, setOp, luz, toma, actores, fx, sfx`.
 - `toma`: `tipo` gpg pg pe pa pm pp ppp ojos, o `caja:[y0,y1]`; `fov az el x sube zoom tercio sigue bl` (bl = desenfoque); `mov` quieta dolly_in dolly_out orbita paneo tilt golpe mano tiembla holandes, con `f` y `t`. El encuadre deja libre lo que tapa la interfaz de Shorts.
 - `actores`: `id, pos{x,z,ry}, esc, gorro, habla, emo:[[t,emoción,0–1]], acc:[[acción,t0,t1,{}]], mira:[[t,[x,y]]]`.
 
@@ -27,7 +27,7 @@ Plano: `voz` (o `dur` si no habla), `sub` (`|` corta, `*palabra` resalta, `{frio
 - **Luces**: manana mediodia atardecer noche interior laboratorio hospital misterio dramatica comica frio cuerpo descubrimiento tormenta…
 - **Ciencia**: cabezaTransparente neurona ojoCorte ondas pulmones estomago.
 - **Efectos**: escarcha onda estrellas vaho polvo haces confeti nieve destello velo calor vineta pulso.
-- **Sonidos**: paso golpe pop fiu subida mordida masticar hielo latido zumbido chispa boing error brillo suspenso tela puerta agua cristal tic teclas risa **ahporeso** (firma del canal). Música: curiosidad suspenso comedia ciencia descubrimiento silencio…
+- **Sonidos**: paso golpe pop fiu subida mordida masticar hielo latido zumbido chispa boing error brillo suspenso tela puerta agua cristal tic teclas risa ahporeso (retirado: la firma ahora es la voz grabada). Música: curiosidad suspenso comedia ciencia descubrimiento silencio…
 - **Anatomía esculpida** (malla continua hecha con `esculpe_*.py`): `mano.js` (falanges articuladas, uñas, huesos, tendones, bandas, `apoya`, `dedo`, `cara`, `fuerza`), `respira.js` (laringe, tráquea con anillos en C, bronquios, pulmones por lóbulos, `aire`, `respira`), `ojo.js` (corte con retina, vasos, fibras y nervio óptico, `senal`).
 - **Cabeza por dentro**: `oido.js` · `cabeza` (piel de vidrio, cráneo y mandíbula de `esculpe_cabeza.py`, laringe con cuerdas que vibran, conducto, tímpano y cóclea; `habla(t,{ab,aire,hueso,tapado,mira})`: onda azul por el aire, dorada por el hueso) y `celular` (`pinta(t,nivel,reproduce)`).
 - **Utilería**: `mesa.js` (escritorio con taza, libros, lápices, planta y lámpara: `coloca`); `burbujas.js` (`hoja`: plástico de burbujas que se deforma con cualquier función y se revienta burbuja por burbuja; `computador` de los años 60 sin marca; `rodillos` de calor).

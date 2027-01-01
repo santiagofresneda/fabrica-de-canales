@@ -25,10 +25,10 @@ Costo $0. Nada de logos, famosos, personas reales, sangre, guerra ni tragedias. 
 Papeles separados; **quien crea no aprueba**:
 1. *Investigador*: toma de `oportunidades` (estado nueva, puntaje > umbral) o busca nuevas; puntúa con `sistema/puntuar.py`. Respeta la mezcla de bloques, el experimento vigente y no repitas bloque+tema de los 3 anteriores.
 2. *Verificador*: cada afirmación con fuente (mínimo una primaria o dos independientes). Si un reto debe hacerlo el espectador, comprueba que funciona y que no lastima.
-3. *Guionista*: 22–32 s (55–95 palabras). Escribe ≥ 5 ganchos distintos y elige; la primera frase mete a la persona en algo raro sin dar la respuesta; una idea por plano; giro cerca de la mitad; remate con dato nuevo (el «ah, por eso» no repite, sorprende); sin pedir suscripción por costumbre.
+3. *Guionista*: 22–35 s (55–75 palabras: la voz nueva usa más pausas). Leer antes `voz/PERSONAJE.md`: habla el amigo inteligente, curioso y algo sarcástico que acaba de descubrir esto. Escribe ≥ 5 ganchos distintos y elige; la primera frase mete a la persona en algo raro sin dar la respuesta; una idea por plano; giro cerca de la mitad; remate con dato nuevo (el «ah, por eso» no repite, sorprende); sin pedir suscripción por costumbre.
 4. *Crítico ciego*: subagente nuevo con `references/juez_ciego.md`, solo el guion. Pasa con gancho ≥ 7 y lo demás ≥ 6. Máximo 2 rondas; luego otro tema.
-5. *Director*: storyboard `<clave>.sb.json` (es la fuente real del render) y `<clave>.js` solo para objetos. Al menos un recurso visual nuevo por video, que queda en la biblioteca.
-6. *Productor*: `voz2.py` → `corto2.py hoja` (mirar la hoja y corregir) → `render2.sh`.
+5. *Director*: storyboard `<clave>.sb.json` (es la fuente real del render), con la PARTITURA de la voz: `historia` en la raíz y `emo_voz` + `actua` en cada plano con voz (ver `voz/PERSONAJE.md`; ejemplos en `videos/`). `voz2.py` se niega a grabar una partitura plana y `<clave>.js` solo para objetos. Al menos un recurso visual nuevo por video, que queda en la biblioteca.
+6. *Productor*: `voz2.py` en segundo plano (10–20 min; si se corta, repetir: retoma lo hecho; nunca a la vez que un render) → comprobar en `<clave>.json` que `voz.perfil` es `personaje` → `corto2.py hoja` (mirar la hoja y corregir) → `render2.sh`.
 7. *Control de calidad*: `calidad.py` sobre el MP4 terminado + mirar `revision_<clave>.jpg`. Si el problema es de sonido, `remezcla.sh` lo arregla sin volver a renderizar. Hasta 3 arreglos; si no pasa, no se publica. Nota mínima 80.
 8. *Publicador*: ver abajo. Ficha en `sistema/videos/`, `python3 sistema/fichas.py`, commit y push.
 
@@ -43,6 +43,10 @@ Referencia mínima: **Helado B** (`videos/helado_b.*`). Antes de renderizar en p
 7. **Reto**: `reto:{planos,segundos}` con ≥ 4 s y cuenta visible.
 8. **Resolución**: se renderiza a 1080×1920 reales. El chat reduce los videos que muestra: para evaluar, usar el archivo de la rama `entregas`.
 Un segundo par de ojos: subagente que recibe `revision_<clave>.jpg` y la de Helado B y dice cuál se ve más pobre y por qué; si pierde la nueva, se corrige.
+
+## LA VOZ (desde el 1-ene-2027, elegida por Santiago)
+Perfil `personaje` (Qwen3-TTS, identidad propia, $0). No se cambia ni se prueban otras sin que él lo pida. La firma «Ah, por eso» es una grabación fija (`voz/firma.wav`): escribirla como frase propia («Ah, por eso.») o seguida de dos puntos; no poner encima el efecto `ahporeso`. En la descripción de cada video: «Voz generada con IA.».
+Si `voz2.py` cae a la voz `anterior` (sin red a Hugging Face, sin memoria o sin tiempo): NO publicar ese video. Reintentar una vez; si sigue, dejarlo en `reserva`, anotar en `errores` y avisar a Santiago en dos líneas.
 
 ## PUBLICAR
 Subir el MP4: `sistema/subir.sh <clave> "<archivo.mp4>"` → URL pública gratis en la rama `entregas` (Antwork llegó a su tope de 1 GB: no usarlo). Para Buffer: `upload_asset(url)` con esa URL y esperar a que esté lista. Fila en `cola`: clave, titulo (≤ 60, abre curiosidad, no da la respuesta), descripcion (2 líneas + fuentes + #Shorts), url_mp4, bytes, sha256, programado_utc (12:30 UTC = 7:30 Bogotá), estado 'aprobado'.

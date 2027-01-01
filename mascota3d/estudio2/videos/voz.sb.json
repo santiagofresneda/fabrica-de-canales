@@ -169,7 +169,9 @@
      0.1,
      0.3
     ]
-   ]
+   ],
+   "emo_voz": "intriga",
+   "actua": "Like sharing a secret everybody else already knows."
   },
   {
    "n": 2,
@@ -234,7 +236,9 @@
      0.45,
      0.5
     ]
-   ]
+   ],
+   "emo_voz": "humor",
+   "actua": "Dry little stab, deadpan."
   },
   {
    "n": 3,
@@ -289,7 +293,9 @@
     ]
    ],
    "luz": "manana",
-   "k": 0.85
+   "k": 0.85,
+   "emo_voz": "instruccion",
+   "actua": "Close, inviting."
   },
   {
    "n": 4,
@@ -322,7 +328,9 @@
     }
    ],
    "sfx": [],
-   "luz": "manana"
+   "luz": "manana",
+   "emo_voz": "instruccion",
+   "actua": "Soft, short, expectant."
   },
   {
    "n": 5,
@@ -493,7 +501,9 @@
    "setOp": {
     "color": "#2b3f96"
    },
-   "luz": "descubrimiento"
+   "luz": "descubrimiento",
+   "emo_voz": "revelacion",
+   "actua": "Curious, then the unsettling reveal."
   },
   {
    "n": 7,
@@ -538,7 +548,9 @@
    "setOp": {
     "color": "#2b3f96"
    },
-   "luz": "descubrimiento"
+   "luz": "descubrimiento",
+   "emo_voz": "asombro",
+   "actua": "Fascinated, slightly creepy, delighted."
   },
   {
    "n": 8,
@@ -578,7 +590,9 @@
    "setOp": {
     "color": "#2b3f96"
    },
-   "luz": "descubrimiento"
+   "luz": "descubrimiento",
+   "emo_voz": "explicacion",
+   "actua": "Simple and lively, two voices, two characters."
   },
   {
    "n": 9,
@@ -659,7 +673,9 @@
      0.4,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "complicidad",
+   "actua": "Poor them, they only get half."
   },
   {
    "n": 10,
@@ -716,12 +732,14 @@
      0.9,
      0.8
     ]
-   ]
+   ],
+   "emo_voz": "ironia",
+   "actua": "Throwing the phone under the bus."
   },
   {
    "n": 11,
-   "voz": "Ah, por eso odias tus audios: les falta la parte que solo oyes tú.",
-   "sub": "*Ah, *por *eso|odias tus|*audios:|les falta la parte|que *solo *oyes *tú",
+   "voz": "Ah, por eso: a tus audios les falta la parte que solo oyes tú.",
+   "sub": "*Ah, *por *eso:|a tus *audios|les falta la parte|que *solo *oyes *tú",
    "objetivo": "Recompensa: se oye en el celular y sufre",
    "set": "estudio",
    "setOp": {
@@ -826,16 +844,13 @@
    ],
    "sfx": [
     [
-     "ahporeso",
-     0,
-     1.1
-    ],
-    [
      "error",
      1.6,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "ternura",
+   "actua": "Understanding and kind: it was never your fault."
   },
   {
    "n": 12,
@@ -950,7 +965,9 @@
      2.4,
      0.6
     ]
-   ]
+   ],
+   "emo_voz": "curiosidad",
+   "actua": "Gossip tone, telling about a sneaky experiment."
   },
   {
    "n": 13,
@@ -1011,7 +1028,9 @@
      0.8,
      0.8
     ]
-   ]
+   ],
+   "emo_voz": "sorpresa",
+   "actua": "Bursts of amusement at the irony."
   },
   {
    "n": 14,
@@ -1094,7 +1113,10 @@
      2.1,
      0.4
     ]
-   ]
+   ],
+   "emo_voz": "humor",
+   "actua": "Smug, affectionate punchline at the listener."
   }
- ]
+ ],
+ "historia": "ironia"
 }

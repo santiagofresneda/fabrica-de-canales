@@ -33,7 +33,7 @@
 | Pulmones con vía respiratoria y ojo en corte | IMPLEMENTADA Y VERIFICADA |
 | Perfiles preview y producción | IMPLEMENTADA Y VERIFICADA |
 | Perfil cinematográfico | IMPLEMENTADA PENDIENTE DE PRUEBAS en un video completo |
-| Voz con emoción real | PARCIALMENTE IMPLEMENTADA: solo velocidad, tono y pausas |
+| Voz con emoción real | IMPLEMENTADA (1-ene-2027): partitura por historia, voz Qwen3-TTS |
 | Física con Rapier | PARCIALMENTE IMPLEMENTADA: instalada; se usan resortes propios porque el render va por trozos |
 | Blender para videos completos | BLOQUEADA POR LIMITACIÓN TÉCNICA: más de 80 s por fotograma sin tarjeta gráfica |
 
